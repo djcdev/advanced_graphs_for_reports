@@ -35,12 +35,22 @@ if ($report_id == null) {
     exit;
 }
 
+// Only the fields the charts use are sent to the browser, and never identifier fields. This is also
+// checked when saving, but a field can be marked as an identifier after the dashboard was made public.
+$chart_fields = $module->getDashboardFields($dashboard['body']);
+if (count($module->getIdentifierFields($project_id, $chart_fields))) {
+    echo "<h1>Advanced Graphs</h1><h2 style='color: red;'>" . $module::escape($module->tt('public_dashboard_identifier_fields')) . "</h2>";
+    exit(0);
+}
+
 define('SUPER_USER', true);
 
-// Get the report, data dictionary and report fields grouped by repeating instrument
-$report = $module->getReport($report_id);
-$data_dictionary = $module->getDataDictionary($project_id);
-$report_fields_by_reapeat_instrument = $module->getReportFieldsByRepeatInstrument($project_id, $report_id);
+// Get the report, data dictionary and report fields grouped by repeating instrument,
+// each restricted to the chart fields
+$report = $module->restrictReportToFields($module->getReport($report_id), $chart_fields);
+$data_dictionary = array_intersect_key($module->getDataDictionary($project_id), array_flip($chart_fields));
+$report_fields_by_reapeat_instrument = $module->restrictReportFieldsToFields(
+    $module->getReportFieldsByRepeatInstrument($project_id, $report_id), $chart_fields);
 
 $js_module = $module->initializeJavascriptModuleObject();
 

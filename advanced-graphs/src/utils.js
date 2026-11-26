@@ -244,6 +244,43 @@ export function truncateString(str, maxWidth) {
 let uuid = 0;
 // The database returns flags such as is_public as the strings "1" / "0".
 // "0" is truthy in JavaScript, so compare explicitly.
+// Chart parameters whose value is a single field name. Keep in sync with
+// AdvancedGraphsInteractive::CHART_FIELD_KEYS / getDashboardFields(), which is the authoritative check.
+const CHART_FIELD_KEYS = ['categorical_field', 'categorical_field_one', 'categorical_field_two',
+    'numeric_field', 'numeric_field_y', 'location_identifier'];
+
+// Returns the unique field names used by the charts in a dashboard body (rows of {type, parameters} cells)
+export function getDashboardFields(body) {
+    const fields = new Set();
+    const add = (field) => { if (typeof field === 'string' && field !== '') fields.add(field); };
+
+    for (const row of Array.isArray(body) ? body : []) {
+        for (const cell of Array.isArray(row) ? row : []) {
+            const parameters = cell && cell.parameters;
+            if (!parameters || typeof parameters !== 'object') continue;
+
+            CHART_FIELD_KEYS.forEach(key => add(parameters[key]));
+            if (Array.isArray(parameters.category_fields)) parameters.category_fields.forEach(add);
+
+            if (typeof parameters.coordinate_selector === 'string') {
+                try {
+                    const coordinates = JSON.parse(parameters.coordinate_selector.replace(/&quot;/g, '"'));
+                    add(coordinates?.latitude?.field_name);
+                    add(coordinates?.longitude?.field_name);
+                } catch (e) {
+                    // Not valid JSON: no coordinate fields
+                }
+            }
+        }
+    }
+    return [...fields];
+}
+
+// Returns the fields used by a dashboard's charts that the data dictionary marks as identifiers
+export function getDashboardIdentifierFields(body, data_dictionary) {
+    return getDashboardFields(body).filter(field => data_dictionary?.[field]?.identifier === 'y');
+}
+
 export function isFlagSet(value) {
     return value === true || value === 1 || value === '1' || value === 'true';
 }

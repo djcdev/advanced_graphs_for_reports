@@ -4,7 +4,8 @@
       <h1 class="AG-editor-heading">Dashboard Editor</h1>
       <DashboardOptions 
       :title="title" 
-      :isPublic="isPublic" 
+      :isPublic="isPublic"
+      :identifierFields="identifierFields"
       @updateTitle="updateTitle($event)"
       @updatePublic="updatePublic($event)"/>
       <editor-table
@@ -15,6 +16,7 @@
         @removeRow="removeDashboardRow($event)"
         @addRow="addDashboardRow"
       ></editor-table>
+      <div v-if="saveError" class="alert alert-danger mt-3" role="alert">{{ saveError }}</div>
       <div class="AG-editor-final-buttons">
         <button type="button" @click="cancel()" class="btn btn-outline-secondary">{{ module.tt('dbe_cancel') }}</button>
         <button type="button" @click="saveDashboard" class="btn btn-primary">
@@ -39,7 +41,7 @@
   import SavedModal from './components/SavedModal.vue';
   import ConfirmationModal from './components/ConfirmationModal.vue';
   import { reactive } from 'vue';
-  import { getUuid, isFlagSet } from './utils.js';
+  import { getUuid, isFlagSet, getDashboardIdentifierFields } from './utils.js';
 
   export default {
     name: "DashboardEditor",
@@ -62,6 +64,11 @@
       };
     },
     computed: {
+      // Recomputed as charts are added or changed, so the warning appears before saving
+      identifierFields() {
+        return getDashboardIdentifierFields(this.body, this.data_dictionary);
+      },
+
       sanitized_data_dictionary() {
         const stripFields = ['label', 'note', 'description'];
         return this.sanitizeDeep(this.data_dictionary, stripFields);
@@ -83,6 +90,7 @@
             ),
             localDashboard: this.dashboard,
             savedModal: null,
+            saveError: null,
         }
     },
     methods: {
@@ -138,9 +146,21 @@
           this.localDashboard.body = this.body;
           this.localDashboard.title = this.title;
           this.localDashboard.is_public = this.isPublic;
+          this.saveError = null;
           this.module.ajax('saveDashboard', this.localDashboard).then(function (result) {
             console.log('saveDashboard', result);
-            var new_dash = JSON.parse(result)[0];
+            var parsed;
+            try {
+              parsed = JSON.parse(result);
+            } catch (e) {
+              parsed = null;
+            }
+            // The server refuses to save e.g. a public dashboard that charts identifier fields
+            if (!Array.isArray(parsed) || !parsed.length) {
+              this.saveError = (parsed && parsed.error) || this.module.tt('dbe_save_error');
+              return;
+            }
+            var new_dash = parsed[0];
             this.savedModal = {
               name: new_dash.title,
               list_link: this.module.getUrl('advanced_graphs.php'),
@@ -148,8 +168,9 @@
           + '&dash_id=' + new_dash.dash_id,
             };
           }.bind(this)).catch(function (error) {
-            console.log(error);
-          });
+            console.error('saveDashboard failed', error);
+            this.saveError = this.module.tt('dbe_save_error');
+          }.bind(this));
       },
       async newDashboard() {
         try {

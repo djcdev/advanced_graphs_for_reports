@@ -27,6 +27,9 @@
                 <span class="AG-public-description">{{ module.tt('dbo_is_public_description') }}</span>
               </label>
             </div>
+            <div v-if="isPublicVal && identifierFields.length" class="alert alert-warning AG-public-warning mb-0" role="alert">
+              {{ module.tt('dbo_public_identifier_warning', identifierFields.join(', ')) }}
+            </div>
           </div>
         </div>
       </div>
@@ -45,7 +48,12 @@
       isPublic: {
         type: Boolean,
         required: true,
-      }
+      },
+      // Identifier fields used by the dashboard's charts; a public dashboard can't be saved with any
+      identifierFields: {
+        type: Array,
+        default: () => [],
+      },
     },
     data() {
       return {
@@ -76,6 +84,12 @@
 
     .AG-public-switch {
       margin-bottom: 0.4rem;
+    }
+
+    .AG-public-warning {
+      margin-top: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
     }
 
     .AG-public-label {

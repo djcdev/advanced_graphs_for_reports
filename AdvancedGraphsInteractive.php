@@ -276,6 +276,81 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		return $flattened_report;
 	}
 
+	// Chart parameters whose value is a single report field name
+	const CHART_FIELD_KEYS = ['categorical_field', 'categorical_field_one', 'categorical_field_two',
+		'numeric_field', 'numeric_field_y', 'location_identifier'];
+
+	// Columns added by getReport() that charts use to filter rows by instrument/event
+	const REPORT_ROW_KEYS = ['redcap_repeat_instrument', 'redcap_repeat_instance', 'redcap_event_name'];
+
+	// Returns the unique field names used by the charts in a dashboard body
+	// (an array of rows, each an array of cells {type, parameters, layout}).
+	public function getDashboardFields($body) {
+		$fields = [];
+		if (!is_array($body)) return $fields;
+
+		foreach ($body as $row) {
+			if (!is_array($row)) continue;
+			foreach ($row as $cell) {
+				$parameters = is_array($cell) ? ($cell['parameters'] ?? null) : null;
+				if (!is_array($parameters)) continue;
+
+				foreach (self::CHART_FIELD_KEYS as $key) {
+					if (is_string($parameters[$key] ?? null) && $parameters[$key] !== '') {
+						$fields[] = $parameters[$key];
+					}
+				}
+
+				// Likert charts: a list of field names
+				if (is_array($parameters['category_fields'] ?? null)) {
+					foreach ($parameters['category_fields'] as $field) {
+						if (is_string($field) && $field !== '') $fields[] = $field;
+					}
+				}
+
+				// Maps: a JSON string {"latitude": {"field_name": ...}, "longitude": {...}}, which may
+				// have been stored HTML-escaped
+				if (is_string($parameters['coordinate_selector'] ?? null)) {
+					$coordinates = json_decode(html_entity_decode($parameters['coordinate_selector'], ENT_QUOTES), true);
+					foreach (['latitude', 'longitude'] as $axis) {
+						$field = is_array($coordinates) ? ($coordinates[$axis]['field_name'] ?? null) : null;
+						if (is_string($field) && $field !== '') $fields[] = $field;
+					}
+				}
+			}
+		}
+
+		return array_values(array_unique($fields));
+	}
+
+	// Returns those of $fields that the data dictionary marks as identifiers
+	public function getIdentifierFields($project_id, $fields) {
+		$data_dictionary = $this->getDataDictionary($project_id);
+		return array_values(array_filter($fields, function ($field) use ($data_dictionary) {
+			return ($data_dictionary[$field]['identifier'] ?? '') === 'y';
+		}));
+	}
+
+	// Keeps only $fields (plus the instrument/event columns) in each report row
+	public function restrictReportToFields($report, $fields) {
+		$keep = array_flip(array_merge($fields, self::REPORT_ROW_KEYS));
+		return array_map(function ($row) use ($keep) {
+			return array_intersect_key($row, $keep);
+		}, $report);
+	}
+
+	// Keeps only $fields in the output of getReportFieldsByRepeatInstrument, dropping empty instruments
+	public function restrictReportFieldsToFields($report_fields_by_repeat_instrument, $fields) {
+		$restricted = [];
+		foreach ($report_fields_by_repeat_instrument as $instrument => $info) {
+			$info['fields'] = array_values(array_filter($info['fields'], function ($field) use ($fields) {
+				return in_array($field['field_name'], $fields, true);
+			}));
+			if (count($info['fields'])) $restricted[$instrument] = $info;
+		}
+		return $restricted;
+	}
+
 
 	// A function that creates a new dashboard and returns the corresponding dashboard object
 	public function newDash($pid, $report_id) {
@@ -339,6 +414,14 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 
 		// Store exactly 1 or 0 whatever form the flag arrives in (true, "1", false, "0", ...)
 		$is_public = filter_var($dashboard['is_public'] ?? false, FILTER_VALIDATE_BOOLEAN) ? 1 : 0;
+
+		// A public dashboard must not chart identifier fields: their values would be sent to anyone with the link
+		if ($is_public) {
+			$identifiers = $this->getIdentifierFields($pid, $this->getDashboardFields($dashboard['body'] ?? null));
+			if (count($identifiers)) {
+				return ['error' => $this->tt('public_identifier_fields_error', implode(', ', $identifiers))];
+			}
+		}
 
 		// Update dashboard
 		$sql = "update $dashboard_table_name set 
