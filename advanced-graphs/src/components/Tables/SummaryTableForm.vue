@@ -81,8 +81,9 @@
             </helpful-parameter>
         </div>
         <div>
-            <!-- Percents or Totals -->
+            <!-- Percents or Totals (percents of a mean, minimum or maximum have no meaning) -->
             <helpful-parameter
+                v-if="hasSum(formData)"
                 :label-text="module.tt('table_percents_or_totals')"
                 :help-text="module.tt('table_percents_or_totals_help')"
             >
@@ -103,6 +104,7 @@
     import RadioComponent from "@/components/RadioComponent.vue";
     import CategoricalFieldSelector from "@/components/CategoricalFieldSelector.vue";
     import NumericFieldSelector from "@/components/NumericFieldSelector.vue"; 
+    import { hasSum } from "@/aggregate.js";
 
     export default {
         name: "SummaryTableForm",
@@ -141,6 +143,7 @@
             },
         },
         methods: {
+            hasSum,
             updateCellData(data) {
                 this.formData = { ...this.formData, ...data };
                 this.$emit("updateCellData", this.formData);

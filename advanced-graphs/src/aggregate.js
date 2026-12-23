@@ -14,10 +14,14 @@ export function rollupNumeric(rows, aggregation_function, getValue, ...keys) {
     return d3.rollup(rows.filter(row => Number.isFinite(toNumber(row))), group => d3[aggregation_function](group, toNumber), ...keys);
 }
 
-// Results of these functions can't be added together: the sum of two means is not a mean of anything
-export function isAdditive(aggregation_function) {
-    return !['mean', 'min', 'max'].includes(aggregation_function);
+// Whether a table's values can be added up and shown as shares of their total. True for counts and sums, but
+// not for means, minimums and maximums: the sum of two means is not a mean of anything.
+export function hasSum({ is_count, numeric_field, aggregation_function }) {
+    return !!is_count || !numeric_field || !['mean', 'min', 'max'].includes(aggregation_function);
 }
+
+// Shown where there are no records to work out a mean, minimum or maximum from
+export const NO_VALUE = '–';
 
 // Applies a d3 function to all the rows as one group. Returns undefined if none of them has a number.
 // A record with several checkbox choices ticked has a row for each of them, but is only used once here.

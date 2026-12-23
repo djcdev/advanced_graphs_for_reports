@@ -118,8 +118,9 @@
               </helpful-parameter>
         </div>
         <div>
-            <!-- Percents or Totals -->
+            <!-- Percents or Totals (percents of a mean, minimum or maximum have no meaning) -->
             <helpful-parameter
+                v-if="hasSum(formData)"
                 :label-text="module.tt('table_percents_or_totals')"
                 :help-text="module.tt('table_percents_or_totals_help')"
             >
@@ -133,7 +134,7 @@
             </helpful-parameter>
             <!-- Row Column or Table -->
             <helpful-parameter
-                v-if="formData.percents_or_totals === 'both' || formData.percents_or_totals === 'percents'"
+                v-if="hasSum(formData) && (formData.percents_or_totals === 'both' || formData.percents_or_totals === 'percents')"
                 :label-text="module.tt('table_row_column_or_table')"
                 :help-text="module.tt('table_row_column_or_table_help')"
                 >
@@ -154,6 +155,7 @@
     import NumericFieldSelector from "@/components/NumericFieldSelector.vue";
     import RadioComponent from "@/components/RadioComponent.vue";
     import HelpfulParameter from "@/components/HelpfulParameter.vue";
+    import { hasSum } from "@/aggregate.js";
 
     export default {
         name: "CrosstabTableForm",
@@ -192,6 +194,7 @@
             },
         },
         methods: {
+            hasSum,
             updateCellData(data) {
                 this.formData = { ...this.formData, ...data };
                 this.$emit("updateCellData", this.formData);

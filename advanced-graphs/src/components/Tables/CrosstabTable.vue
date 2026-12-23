@@ -53,7 +53,7 @@
     import * as d3 from "d3";
 
     import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, sortSetByArrayOrder, cleanLabel } from "@/utils.js";
-    import { rollupNumeric, isAdditive, aggregateAll } from '@/aggregate.js';
+    import { rollupNumeric, hasSum, aggregateAll, NO_VALUE } from '@/aggregate.js';
 
     export default {
         name: "CrosstabTable",
@@ -190,6 +190,7 @@
                 }
             }
 
+            const has_sum = hasSum(this.parameters);
             var totalColumn = {};
 
             // Update the loops for creating tableData and calculating rowTotal and columnTotal
@@ -217,8 +218,8 @@
                         continue;
                     }
 
-                    // Add the row and column to the nested counts with a value of 0
-                    tableData[row].set(column, {value: '0', rowPercent: 0, columnPercent: 0, totalPercent: 0}); // Format '0' as '0' with commas
+                    // There are no records for this row and column
+                    tableData[row].set(column, {value: has_sum ? '0' : NO_VALUE, rowPercent: 0, columnPercent: 0, totalPercent: 0});
                 }
 
                 totalColumn[row] = {value: rowTotal.toLocaleString(), rowPercent: 1, columnPercent: rowTotal / total, totalPercent: rowTotal / total};
@@ -239,13 +240,12 @@
             var grandTotal = total;
 
             // Means, minimums and maximums can't be added up, so their totals are worked out from the records
-            // in that row, column or the whole table. The percents still use the sums above.
-            const has_sum = this.parameters.is_count || this.parameters.numeric_field == '' || isAdditive(this.parameters.aggregation_function);
+            // in that row, column or the whole table. Their percents aren't shown.
             if (!has_sum) {
                 const field_one = this.parameters.categorical_field_one;
                 const field_two = this.parameters.categorical_field_two;
                 const shown = filteredReport.filter(d => rows.has(d[field_one]) && columns.has(d[field_two]));
-                const overall = report => aggregateAll(report, this.parameters.aggregation_function, barHeightFunction) ?? 0;
+                const overall = report => aggregateAll(report, this.parameters.aggregation_function, barHeightFunction) ?? NO_VALUE;
 
                 for (const row of rows) {
                     totalColumn[row].value = overall(shown.filter(d => d[field_one] === row)).toLocaleString();
@@ -270,7 +270,7 @@
                 column_categories: Array.from(columns, value => value),
                 category_one: this.data_dictionary[this.parameters.categorical_field_one].field_label,
                 category_two: this.data_dictionary[this.parameters.categorical_field_two].field_label,
-                percents_or_totals: this.parameters.percents_or_totals,
+                percents_or_totals: has_sum ? this.parameters.percents_or_totals : 'totals',
                 d3: d3,
                 attributeType: attributeType,
                 totalRow: totalRow,

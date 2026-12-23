@@ -27,7 +27,7 @@
     import * as d3 from "d3";
 
     import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, cleanLabel } from "@/utils.js";
-    import { rollupNumeric, isAdditive, aggregateAll } from '@/aggregate.js';
+    import { rollupNumeric, hasSum, aggregateAll, NO_VALUE } from '@/aggregate.js';
 
     export default {
         name: "CrosstabTable",
@@ -92,20 +92,21 @@
             var countsArray = Array.from(counts, ([category, count]) => ({ category: choices[category], count, percent: count / d3.sum(Array.from(counts, ([, count]) => count)) }));
 
 
+            const has_sum = hasSum(this.parameters);
+
             // If there are choices that are not in the report and unused categories is set to keep add them to the counts array
             if (this.parameters.unused_categories == 'keep') {
                 for (var choice in choices) {
                     if (!countsArray.some(d => d.category == choices[choice])) {
-                        countsArray.push({ category: choices[choice], count: 0, percent: 0 });
+                        countsArray.push({ category: choices[choice], count: has_sum ? 0 : NO_VALUE, percent: 0 });
                     }
                 }
             }
 
             // Add a total row. Means, minimums and maximums can't be added up, so theirs is worked out from all the records.
-            const has_sum = this.parameters.is_count || this.parameters.numeric_field == '' || isAdditive(this.parameters.aggregation_function);
             countsArray.push({
                 category: this.module.tt(has_sum ? "table_total" : "table_overall"),
-                count: has_sum ? d3.sum(countsArray, d => d.count) : aggregateAll(filteredReport, this.parameters.aggregation_function, barHeightFunction) ?? 0,
+                count: has_sum ? d3.sum(countsArray, d => d.count) : aggregateAll(filteredReport, this.parameters.aggregation_function, barHeightFunction) ?? NO_VALUE,
                 percent: 1
             });
 
@@ -119,7 +120,7 @@
                 tableData: countsArray,
                 category: this.data_dictionary[this.parameters.categorical_field].field_label,
                 numeric: this.parameters.is_count ? this.module.tt("table_count") : this.data_dictionary[this.parameters.numeric_field].field_label,
-                percents_or_totals: this.parameters.percents_or_totals,
+                percents_or_totals: has_sum ? this.parameters.percents_or_totals : 'totals',
                 d3: d3,
             }
         }
