@@ -32760,6 +32760,7 @@ var esnext_set_union_v2 = __webpack_require__(1784);
 
 
 
+
 // Utils.js
 
 // A function that gets the text from an HTML string 
@@ -33008,6 +33009,26 @@ function getDashboardFields(body) {
     }
   }
   return [...fields];
+}
+
+// Returns the report rows a chart should use: those of its instrument in which at least one of its fields is asked.
+// The server leaves a field out of rows where it is never asked (another event of a longitudinal project), so
+// those rows don't count as N/A. In the rows returned, any other field that isn't asked is blank.
+function getChartRows(report, parameters) {
+  const fields = getDashboardFields([[{
+    parameters
+  }]]);
+  const rows = [];
+  for (const row of report) {
+    if (row['redcap_repeat_instrument'] != (parameters.instrument ?? '')) continue;
+    const missing = fields.filter(field => row[field] === undefined);
+    if (fields.length && missing.length === fields.length) continue;
+    rows.push(missing.length ? {
+      ...row,
+      ...Object.fromEntries(missing.map(field => [field, '']))
+    } : row);
+  }
+  return rows;
 }
 
 // Returns the fields used by a dashboard's charts that the data dictionary marks as identifiers
@@ -58512,32 +58533,32 @@ const PaletteSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Pa
 const BarGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphFormvue_type_script_lang_js, [['render',BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render],['__scopeId',"data-v-5d0fdc88"]])
 
 /* harmony default export */ var BarGraphForm = (BarGraphForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraph.vue?vue&type=template&id=63f1975f&scoped=true
-/* unused harmony import specifier */ var BarGraphvue_type_template_id_63f1975f_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var BarGraphvue_type_template_id_63f1975f_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraph.vue?vue&type=template&id=03b55e27&scoped=true
+/* unused harmony import specifier */ var BarGraphvue_type_template_id_03b55e27_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var BarGraphvue_type_template_id_03b55e27_scoped_true_popScopeId;
 
-const BarGraphvue_type_template_id_63f1975f_scoped_true_withScopeId = n => (BarGraphvue_type_template_id_63f1975f_scoped_true_pushScopeId("data-v-63f1975f"), n = n(), BarGraphvue_type_template_id_63f1975f_scoped_true_popScopeId(), n);
-const BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_1 = {
+const BarGraphvue_type_template_id_03b55e27_scoped_true_withScopeId = n => (BarGraphvue_type_template_id_03b55e27_scoped_true_pushScopeId("data-v-03b55e27"), n = n(), BarGraphvue_type_template_id_03b55e27_scoped_true_popScopeId(), n);
+const BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_2 = {
+const BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_3 = {
+const BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_4 = {
+const BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function BarGraphvue_type_template_id_63f1975f_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_3, null, 512), createBaseVNode("div", BarGraphvue_type_template_id_63f1975f_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function BarGraphvue_type_template_id_03b55e27_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_3, null, 512), createBaseVNode("div", BarGraphvue_type_template_id_03b55e27_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/BarGraph/BarGraph.vue?vue&type=template&id=63f1975f&scoped=true
+;// ./src/components/BarGraph/BarGraph.vue?vue&type=template&id=03b55e27&scoped=true
 
 ;// ./node_modules/isoformat/src/format.js
 function format(date, fallback) {
@@ -65858,44 +65879,44 @@ function aggregateAll(rows, aggregation_function, getValue) {
   const unique = [...new Map(rows.map(row => [row[SOURCE_ROW] || row, row])).values()];
   return rollupNumeric(unique, aggregation_function, getValue, () => '').get('');
 }
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=71a15037&scoped=true
-/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_71a15037_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_71a15037_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=402af4db&scoped=true
+/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_402af4db_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_402af4db_scoped_true_popScopeId;
 
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_withScopeId = n => (BarGraphOptionsvue_type_template_id_71a15037_scoped_true_pushScopeId("data-v-71a15037"), n = n(), BarGraphOptionsvue_type_template_id_71a15037_scoped_true_popScopeId(), n);
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_1 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_withScopeId = n => (BarGraphOptionsvue_type_template_id_402af4db_scoped_true_pushScopeId("data-v-402af4db"), n = n(), BarGraphOptionsvue_type_template_id_402af4db_scoped_true_popScopeId(), n);
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_1 = {
   class: "AG-bar-graph-options"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_2 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_2 = {
   class: "AG-bar-graph-options-row"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_3 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_3 = {
   class: "AG-bar-graph-options-block"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_4 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_4 = {
   class: "AG-bar-graph-options-row"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_5 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_5 = {
   class: "AG-bar-graph-options-block"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_6 = ["max"];
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_7 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_6 = ["max"];
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_7 = {
   class: "AG-bar-graph-options-block"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_8 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_8 = {
   class: "AG-bar-graph-options-row"
 };
-const BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_9 = {
+const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_9 = {
   class: "AG-bar-graph-options-block"
 };
-function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_radio_component = resolveComponent("radio-component");
-  return openBlock(), createElementBlock("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_2, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
+  return openBlock(), createElementBlock("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_2, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
     ref: "show_legend",
     type: "checkbox",
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.show_legend = $event),
     onChange: _cache[1] || (_cache[1] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("bar_show_legend")), 1)])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_4, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("bar_show_legend")), 1)])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_4, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.bottom_margin = $event),
@@ -65909,7 +65930,7 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
     max: $data.bottom_margin,
     "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => $data.x_title_offset = $event),
     onInput: _cache[5] || (_cache[5] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 40, BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
+  }, null, 40, BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_x_title_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "x_title_size",
@@ -65953,7 +65974,7 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
     onInput: _cache[14] || (_cache[14] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.x_rotate, void 0, {
     number: true
-  }]])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[15] || (_cache[15] = $event => $data.left_margin = $event),
@@ -66011,7 +66032,7 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
     onInput: _cache[27] || (_cache[27] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.y_rotate, void 0, {
     number: true
-  }]])])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_8, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_71a15037_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_8, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bar_label_size",
     type: "range",
     min: "0",
@@ -66032,7 +66053,7 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
     number: true
   }]])])])])]);
 }
-;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=71a15037&scoped=true
+;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=402af4db&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=script&lang=js
 
@@ -66063,17 +66084,13 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
     for (const [key, value] of Object.entries(choices)) {
       choices[key] = cleanLabel(value);
     }
-    var this_report = this.report;
+    var this_report = getChartRows(this.report, this.parameters);
 
     // If the category is a checkbox field, get a checkbox field report
     if (isCheckboxField(this.parameters.categorical_field)) {
       this_report = getCheckboxReport(this.parameters.categorical_field);
     }
-
-    // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-    var filteredReport = this_report.filter(function (d) {
-      return d['redcap_repeat_instrument'] == this.parameters.instrument;
-    }.bind(this));
+    var filteredReport = this_report;
 
     // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
     if (this.parameters.na_category == 'drop') {
@@ -66250,10 +66267,10 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
 });
 ;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=71a15037&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=402af4db&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=71a15037&scoped=true&lang=css
+;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=402af4db&scoped=true&lang=css
 
 ;// ./src/components/BarGraph/BarGraphOptions.vue
 
@@ -66263,7 +66280,7 @@ function BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render(_ctx, _
 ;
 
 
-const BarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphOptionsvue_type_script_lang_js, [['render',BarGraphOptionsvue_type_template_id_71a15037_scoped_true_render],['__scopeId',"data-v-71a15037"]])
+const BarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphOptionsvue_type_script_lang_js, [['render',BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render],['__scopeId',"data-v-402af4db"]])
 
 /* harmony default export */ var BarGraphOptions = (BarGraphOptions_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/PieGraphOptions.vue?vue&type=template&id=6665c51e&scoped=true
@@ -66499,17 +66516,13 @@ const PieGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Pi
       for (const [key, value] of Object.entries(choices)) {
         choices[key] = cleanLabel(value);
       }
-      var this_report = this.report;
+      var this_report = getChartRows(this.report, parameters);
 
       // If the category is a checkbox field, get a checkbox field report
       if (isCheckboxField(theField)) {
         this_report = getCheckboxReport(this_report, theField);
       }
-
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this_report.filter(function (d) {
-        return d['redcap_repeat_instrument'] == parameters.instrument;
-      });
+      var filteredReport = this_report;
 
       // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
       if (parameters.na_category == 'drop') {
@@ -66871,10 +66884,10 @@ const PieGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Pi
 });
 ;// ./src/components/BarGraph/BarGraph.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraph.vue?vue&type=style&index=0&id=63f1975f&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraph.vue?vue&type=style&index=0&id=03b55e27&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/BarGraph/BarGraph.vue?vue&type=style&index=0&id=63f1975f&scoped=true&lang=css
+;// ./src/components/BarGraph/BarGraph.vue?vue&type=style&index=0&id=03b55e27&scoped=true&lang=css
 
 ;// ./src/components/BarGraph/BarGraph.vue
 
@@ -66884,7 +66897,7 @@ const PieGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Pi
 ;
 
 
-const BarGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphvue_type_script_lang_js, [['render',BarGraphvue_type_template_id_63f1975f_scoped_true_render],['__scopeId',"data-v-63f1975f"]])
+const BarGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphvue_type_script_lang_js, [['render',BarGraphvue_type_template_id_03b55e27_scoped_true_render],['__scopeId',"data-v-03b55e27"]])
 
 /* harmony default export */ var BarGraph = (BarGraph_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraphForm.vue?vue&type=template&id=3584a69a&scoped=true
@@ -67216,73 +67229,73 @@ function GroupedBarGraphFormvue_type_template_id_3584a69a_scoped_true_render(_ct
 const GroupedBarGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphFormvue_type_script_lang_js, [['render',GroupedBarGraphFormvue_type_template_id_3584a69a_scoped_true_render],['__scopeId',"data-v-3584a69a"]])
 
 /* harmony default export */ var GroupedBarGraphForm = (GroupedBarGraphForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=template&id=147375cc&scoped=true
-/* unused harmony import specifier */ var GroupedBarGraphvue_type_template_id_147375cc_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var GroupedBarGraphvue_type_template_id_147375cc_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=template&id=d7153fec&scoped=true
+/* unused harmony import specifier */ var GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_popScopeId;
 
-const GroupedBarGraphvue_type_template_id_147375cc_scoped_true_withScopeId = n => (GroupedBarGraphvue_type_template_id_147375cc_scoped_true_pushScopeId("data-v-147375cc"), n = n(), GroupedBarGraphvue_type_template_id_147375cc_scoped_true_popScopeId(), n);
-const GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_1 = {
+const GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_withScopeId = n => (GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_pushScopeId("data-v-d7153fec"), n = n(), GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_popScopeId(), n);
+const GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_2 = {
+const GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_3 = {
+const GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_4 = {
+const GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function GroupedBarGraphvue_type_template_id_147375cc_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_1, [createBaseVNode("div", GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_3, null, 512), createBaseVNode("div", GroupedBarGraphvue_type_template_id_147375cc_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_1, [createBaseVNode("div", GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_3, null, 512), createBaseVNode("div", GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=template&id=147375cc&scoped=true
+;// ./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=template&id=d7153fec&scoped=true
 
 // EXTERNAL MODULE: ./node_modules/core-js/modules/esnext.iterator.reduce.js
 var esnext_iterator_reduce = __webpack_require__(9471);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=template&id=0d88d0fa&scoped=true
-/* unused harmony import specifier */ var GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=template&id=405b2bd7&scoped=true
+/* unused harmony import specifier */ var GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_popScopeId;
 
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_withScopeId = n => (GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_pushScopeId("data-v-0d88d0fa"), n = n(), GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_popScopeId(), n);
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_1 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_withScopeId = n => (GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_pushScopeId("data-v-405b2bd7"), n = n(), GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_popScopeId(), n);
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_1 = {
   class: "AG-bar-graph-options"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_2 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_2 = {
   class: "AG-bar-graph-options-row"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_3 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_3 = {
   class: "AG-bar-graph-options-block"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_4 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_4 = {
   class: "AG-bar-graph-options-row"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_5 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_5 = {
   class: "AG-bar-graph-options-block"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_6 = ["max"];
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_7 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_6 = ["max"];
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_7 = {
   class: "AG-bar-graph-options-block"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_8 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_8 = {
   class: "AG-bar-graph-options-row"
 };
-const GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_9 = {
+const GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_9 = {
   class: "AG-bar-graph-options-block"
 };
-function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_radio_component = resolveComponent("radio-component");
-  return openBlock(), createElementBlock("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_1, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_2, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
+  return openBlock(), createElementBlock("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_1, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_2, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
     ref: "show_legend",
     type: "checkbox",
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.show_legend = $event),
     onChange: _cache[1] || (_cache[1] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("grouped_show_legend")), 1)])])]), createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_4, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("grouped_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("grouped_show_legend")), 1)])])]), createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_4, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("grouped_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.bottom_margin = $event),
@@ -67296,7 +67309,7 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
     max: $data.bottom_margin,
     "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => $data.x_title_offset = $event),
     onInput: _cache[5] || (_cache[5] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 40, GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
+  }, null, 40, GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_x_title_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "x_title_size",
@@ -67373,7 +67386,7 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
     onInput: _cache[21] || (_cache[21] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.color_label_rotate, void 0, {
     number: true
-  }]])])]), createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("grouped_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])]), createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("grouped_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[22] || (_cache[22] = $event => $data.left_margin = $event),
@@ -67431,7 +67444,7 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
     onInput: _cache[34] || (_cache[34] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.y_rotate, void 0, {
     number: true
-  }]])])])]), createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_8, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("grouped_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])])]), createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_8, [createBaseVNode("div", GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("grouped_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("grouped_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bar_label_size",
     type: "range",
     min: "0",
@@ -67452,7 +67465,7 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
     number: true
   }]])])])])]);
 }
-;// ./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=template&id=0d88d0fa&scoped=true
+;// ./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=template&id=405b2bd7&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=script&lang=js
 
@@ -67487,7 +67500,7 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
     for (const [key, value] of Object.entries(choices_two)) {
       choices_two[key] = cleanLabel(value);
     }
-    var this_report = this.report;
+    var this_report = getChartRows(this.report, this.parameters);
 
     // If the category is a checkbox field, get a checkbox field report
     // if (isCheckboxField(this.parameters.categorical_field_one)) {
@@ -67498,10 +67511,7 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
     //     this_report = getCheckboxReport(this.parameters.categorical_field_one);
     // }
 
-    // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-    var filteredReport = this_report.filter(function (d) {
-      return d['redcap_repeat_instrument'] == this.parameters.instrument;
-    }.bind(this));
+    var filteredReport = this_report;
 
     // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
     if (this.parameters.na_category_one == 'drop') {
@@ -67705,10 +67715,10 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
 });
 ;// ./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=style&index=0&id=0d88d0fa&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=style&index=0&id=405b2bd7&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=style&index=0&id=0d88d0fa&scoped=true&lang=css
+;// ./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue?vue&type=style&index=0&id=405b2bd7&scoped=true&lang=css
 
 ;// ./src/components/GroupedBarGraph/GroupedBarGraphOptions.vue
 
@@ -67718,47 +67728,47 @@ function GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render(
 ;
 
 
-const GroupedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphOptionsvue_type_script_lang_js, [['render',GroupedBarGraphOptionsvue_type_template_id_0d88d0fa_scoped_true_render],['__scopeId',"data-v-0d88d0fa"]])
+const GroupedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphOptionsvue_type_script_lang_js, [['render',GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_render],['__scopeId',"data-v-405b2bd7"]])
 
 /* harmony default export */ var GroupedBarGraphOptions = (GroupedBarGraphOptions_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=e96674fc&scoped=true
-/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=30001f06&scoped=true
+/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_popScopeId;
 
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_withScopeId = n => (StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_pushScopeId("data-v-e96674fc"), n = n(), StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_popScopeId(), n);
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_1 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_withScopeId = n => (StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_pushScopeId("data-v-30001f06"), n = n(), StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_popScopeId(), n);
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_1 = {
   class: "AG-bar-graph-options"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_2 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_2 = {
   class: "AG-bar-graph-options-row"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_3 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_3 = {
   class: "AG-bar-graph-options-block"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_4 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_4 = {
   class: "AG-bar-graph-options-row"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_5 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_5 = {
   class: "AG-bar-graph-options-block"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_6 = ["max"];
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_7 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_6 = ["max"];
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_7 = {
   class: "AG-bar-graph-options-block"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_8 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_8 = {
   class: "AG-bar-graph-options-row"
 };
-const StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_9 = {
+const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_9 = {
   class: "AG-bar-graph-options-block"
 };
-function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_radio_component = resolveComponent("radio-component");
-  return openBlock(), createElementBlock("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_1, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_2, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
+  return openBlock(), createElementBlock("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_1, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_2, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
     ref: "show_legend",
     type: "checkbox",
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.show_legend = $event),
     onChange: _cache[1] || (_cache[1] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("stacked_show_legend")), 1)])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_4, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("stacked_show_legend")), 1)])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_4, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.bottom_margin = $event),
@@ -67772,7 +67782,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
     max: $data.bottom_margin,
     "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => $data.x_title_offset = $event),
     onInput: _cache[5] || (_cache[5] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 40, StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
+  }, null, 40, StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_x_title_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "x_title_size",
@@ -67816,7 +67826,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
     onInput: _cache[14] || (_cache[14] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.x_rotate, void 0, {
     number: true
-  }]])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "left_margin",
     type: "number",
     "onUpdate:modelValue": _cache[15] || (_cache[15] = $event => $data.left_margin = $event),
@@ -67874,7 +67884,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
     onInput: _cache[27] || (_cache[27] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.y_rotate, void 0, {
     number: true
-  }]])])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_8, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_8, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bar_label_size",
     type: "range",
     min: "0",
@@ -67895,7 +67905,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
     number: true
   }]])])])])]);
 }
-;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=e96674fc&scoped=true
+;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=30001f06&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=script&lang=js
 
@@ -67930,7 +67940,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
     for (const [key, value] of Object.entries(choices_two)) {
       choices_two[key] = cleanLabel(value);
     }
-    var this_report = this.report;
+    var this_report = getChartRows(this.report, this.parameters);
 
     // If the category is a checkbox field, get a checkbox field report
     // if (isCheckboxField(this.parameters.categorical_field_one)) {
@@ -67941,10 +67951,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
     //     this_report = getCheckboxReport(this.parameters.categorical_field_one);
     // }
 
-    // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-    var filteredReport = this_report.filter(function (d) {
-      return d['redcap_repeat_instrument'] == this.parameters.instrument;
-    }.bind(this));
+    var filteredReport = this_report;
 
     // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
     if (this.parameters.na_category_one == 'drop') {
@@ -68137,10 +68144,10 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
 });
 ;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=e96674fc&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=30001f06&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=e96674fc&scoped=true&lang=css
+;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=30001f06&scoped=true&lang=css
 
 ;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue
 
@@ -68150,7 +68157,7 @@ function StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render(
 ;
 
 
-const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(StackedBarGraphOptionsvue_type_script_lang_js, [['render',StackedBarGraphOptionsvue_type_template_id_e96674fc_scoped_true_render],['__scopeId',"data-v-e96674fc"]])
+const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(StackedBarGraphOptionsvue_type_script_lang_js, [['render',StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render],['__scopeId',"data-v-30001f06"]])
 
 /* harmony default export */ var StackedBarGraphOptions = (StackedBarGraphOptions_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=script&lang=js
@@ -68237,7 +68244,7 @@ const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default *
       for (const [key, value] of Object.entries(choices_two)) {
         choices_two[key] = cleanLabel(value);
       }
-      var this_report = this.report;
+      var this_report = getChartRows(this.report, parameters);
 
       // If the category is a checkbox field, get a checkbox field report
       if (isCheckboxField(this.data_dictionary[parameters.categorical_field_one])) {
@@ -68246,11 +68253,7 @@ const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default *
       if (isCheckboxField(this.data_dictionary[parameters.categorical_field_two])) {
         this_report = getCheckboxReport(this_report, this.data_dictionary[parameters.categorical_field_two]);
       }
-
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this_report.filter(function (d) {
-        return d['redcap_repeat_instrument'] == parameters.instrument;
-      });
+      var filteredReport = this_report;
 
       // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
       if (parameters.na_category_one == 'drop') {
@@ -68574,10 +68577,10 @@ const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default *
 });
 ;// ./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=style&index=0&id=147375cc&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=style&index=0&id=d7153fec&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=style&index=0&id=147375cc&scoped=true&lang=css
+;// ./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=style&index=0&id=d7153fec&scoped=true&lang=css
 
 ;// ./src/components/GroupedBarGraph/GroupedBarGraph.vue
 
@@ -68587,7 +68590,7 @@ const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default *
 ;
 
 
-const GroupedBarGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphvue_type_script_lang_js, [['render',GroupedBarGraphvue_type_template_id_147375cc_scoped_true_render],['__scopeId',"data-v-147375cc"]])
+const GroupedBarGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphvue_type_script_lang_js, [['render',GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_render],['__scopeId',"data-v-d7153fec"]])
 
 /* harmony default export */ var GroupedBarGraph = (GroupedBarGraph_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraphForm.vue?vue&type=template&id=aa231426&scoped=true
@@ -69045,32 +69048,32 @@ const LikertCategoryCheckbox_exports_ = /*#__PURE__*/(0,exportHelper/* default *
 const LikertGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphFormvue_type_script_lang_js, [['render',LikertGraphFormvue_type_template_id_aa231426_scoped_true_render],['__scopeId',"data-v-aa231426"]])
 
 /* harmony default export */ var LikertGraphForm = (LikertGraphForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraph.vue?vue&type=template&id=261fa47e&scoped=true
-/* unused harmony import specifier */ var LikertGraphvue_type_template_id_261fa47e_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var LikertGraphvue_type_template_id_261fa47e_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraph.vue?vue&type=template&id=93466964&scoped=true
+/* unused harmony import specifier */ var LikertGraphvue_type_template_id_93466964_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LikertGraphvue_type_template_id_93466964_scoped_true_popScopeId;
 
-const LikertGraphvue_type_template_id_261fa47e_scoped_true_withScopeId = n => (LikertGraphvue_type_template_id_261fa47e_scoped_true_pushScopeId("data-v-261fa47e"), n = n(), LikertGraphvue_type_template_id_261fa47e_scoped_true_popScopeId(), n);
-const LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_1 = {
+const LikertGraphvue_type_template_id_93466964_scoped_true_withScopeId = n => (LikertGraphvue_type_template_id_93466964_scoped_true_pushScopeId("data-v-93466964"), n = n(), LikertGraphvue_type_template_id_93466964_scoped_true_popScopeId(), n);
+const LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_2 = {
+const LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_3 = {
+const LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_4 = {
+const LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function LikertGraphvue_type_template_id_261fa47e_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_1, [createBaseVNode("div", LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_3, null, 512), createBaseVNode("div", LikertGraphvue_type_template_id_261fa47e_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function LikertGraphvue_type_template_id_93466964_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_1, [createBaseVNode("div", LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_3, null, 512), createBaseVNode("div", LikertGraphvue_type_template_id_93466964_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Likert/LikertGraph.vue?vue&type=template&id=261fa47e&scoped=true
+;// ./src/components/Likert/LikertGraph.vue?vue&type=template&id=93466964&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraphOptions.vue?vue&type=template&id=b0fab938&scoped=true
 /* unused harmony import specifier */ var LikertGraphOptionsvue_type_template_id_b0fab938_scoped_true_pushScopeId;
@@ -69317,7 +69320,6 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
     },
     getGraph() {
       console.log('getGraph');
-      var this_report = this.report;
       var choices = stripChoicesOrCalculations(this.parameters.likert_choices);
 
       // Parse the choices or calculations
@@ -69328,16 +69330,16 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
       // Get the field labels
       // var fieldLabels = this.parameters.category_fields.map(field => this.data_dictionary[field].field_label);
 
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this_report.filter(function (d) {
-        return d['redcap_repeat_instrument'] == this.parameters.instrument;
-      }.bind(this));
-
       // Create an array that for each pair of field and choice, contains the number of times that choice was selected for that field
-      var getLikertCounts = function (report, fieldNames) {
+      var getLikertCounts = function (fieldNames) {
         var likertCounts = [];
         for (var i = 0; i < fieldNames.length; i++) {
           var fieldName = fieldNames[i];
+          // The questions may be asked in different events, so each has its own rows
+          var report = getChartRows(this.report, {
+            instrument: this.parameters.instrument,
+            category_fields: [fieldName]
+          });
           var fieldChoices = Object.keys(choices);
           if (this.parameters.na_category == 'keep') {
             fieldChoices = ['', ...fieldChoices];
@@ -69355,7 +69357,7 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
         }
         return likertCounts;
       }.bind(this);
-      var likertCounts = getLikertCounts(filteredReport, fieldNames);
+      var likertCounts = getLikertCounts(fieldNames);
 
       // If there are some NA entries for the category in the filtered report
       if (likertCounts.some(d => d.choice == ""))
@@ -69481,10 +69483,10 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
 });
 ;// ./src/components/Likert/LikertGraph.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraph.vue?vue&type=style&index=0&id=261fa47e&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraph.vue?vue&type=style&index=0&id=93466964&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Likert/LikertGraph.vue?vue&type=style&index=0&id=261fa47e&scoped=true&lang=css
+;// ./src/components/Likert/LikertGraph.vue?vue&type=style&index=0&id=93466964&scoped=true&lang=css
 
 ;// ./src/components/Likert/LikertGraph.vue
 
@@ -69494,7 +69496,7 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
 ;
 
 
-const LikertGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphvue_type_script_lang_js, [['render',LikertGraphvue_type_template_id_261fa47e_scoped_true_render],['__scopeId',"data-v-261fa47e"]])
+const LikertGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphvue_type_script_lang_js, [['render',LikertGraphvue_type_template_id_93466964_scoped_true_render],['__scopeId',"data-v-93466964"]])
 
 /* harmony default export */ var LikertGraph = (LikertGraph_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=34c5231c&scoped=true
@@ -69818,32 +69820,32 @@ const ScatterFieldSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.
 const ScatterPlotForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotFormvue_type_script_lang_js, [['render',ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render],['__scopeId',"data-v-34c5231c"]])
 
 /* harmony default export */ var ScatterPlotForm = (ScatterPlotForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=72dfe1a6&scoped=true
-/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=d7d27596&scoped=true
+/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_d7d27596_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_d7d27596_scoped_true_popScopeId;
 
-const ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_withScopeId = n => (ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_pushScopeId("data-v-72dfe1a6"), n = n(), ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_popScopeId(), n);
-const ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_1 = {
+const ScatterPlotvue_type_template_id_d7d27596_scoped_true_withScopeId = n => (ScatterPlotvue_type_template_id_d7d27596_scoped_true_pushScopeId("data-v-d7d27596"), n = n(), ScatterPlotvue_type_template_id_d7d27596_scoped_true_popScopeId(), n);
+const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_2 = {
+const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_3 = {
+const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_4 = {
+const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_1, [createBaseVNode("div", ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_3, null, 512), createBaseVNode("div", ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function ScatterPlotvue_type_template_id_d7d27596_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_1, [createBaseVNode("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_3, null, 512), createBaseVNode("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=72dfe1a6&scoped=true
+;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=d7d27596&scoped=true
 
 ;// ./node_modules/@observablehq/plot/src/marks/dot.js
 /* unused harmony import specifier */ var dot_identity;
@@ -70807,17 +70809,14 @@ function sortValuesByDate(xValues, yValues) {
       for (const [key, value] of Object.entries(choices)) {
         choices[key] = cleanLabel(value);
       }
-      var this_report = this.report;
+      var this_report = getChartRows(this.report, parameters);
 
       // If the category is a checkbox field, get a checkbox field report
       // if (isCheckboxField(parameters.categorical_field)) {
       //     this_report = getCheckboxReport(parameters.categorical_field);
       // }
 
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this_report.filter(function (d) {
-        return d['redcap_repeat_instrument'] == parameters.instrument;
-      });
+      var filteredReport = this_report;
 
       // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
       if (parameters.na_category == 'drop') {
@@ -71124,10 +71123,10 @@ function sortValuesByDate(xValues, yValues) {
 });
 ;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=72dfe1a6&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=d7d27596&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=72dfe1a6&scoped=true&lang=css
+;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=d7d27596&scoped=true&lang=css
 
 ;// ./src/components/ScatterPlot/ScatterPlot.vue
 
@@ -71137,7 +71136,7 @@ function sortValuesByDate(xValues, yValues) {
 ;
 
 
-const ScatterPlot_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotvue_type_script_lang_js, [['render',ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_render],['__scopeId',"data-v-72dfe1a6"]])
+const ScatterPlot_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotvue_type_script_lang_js, [['render',ScatterPlotvue_type_template_id_d7d27596_scoped_true_render],['__scopeId',"data-v-d7d27596"]])
 
 /* harmony default export */ var ScatterPlot = (ScatterPlot_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=template&id=28429bfa&scoped=true
@@ -71421,33 +71420,33 @@ const withPalette = data => {
 const LineGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphFormvue_type_script_lang_js, [['render',LineGraphFormvue_type_template_id_28429bfa_scoped_true_render],['__scopeId',"data-v-28429bfa"]])
 
 /* harmony default export */ var LineGraphForm = (LineGraphForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=template&id=a0a282bc&scoped=true
-/* unused harmony import specifier */ var LineGraphvue_type_template_id_a0a282bc_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var LineGraphvue_type_template_id_a0a282bc_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=template&id=0100fff5&scoped=true
+/* unused harmony import specifier */ var LineGraphvue_type_template_id_0100fff5_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LineGraphvue_type_template_id_0100fff5_scoped_true_popScopeId;
 
-const LineGraphvue_type_template_id_a0a282bc_scoped_true_withScopeId = n => (LineGraphvue_type_template_id_a0a282bc_scoped_true_pushScopeId("data-v-a0a282bc"), n = n(), LineGraphvue_type_template_id_a0a282bc_scoped_true_popScopeId(), n);
-const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_1 = {
+const LineGraphvue_type_template_id_0100fff5_scoped_true_withScopeId = n => (LineGraphvue_type_template_id_0100fff5_scoped_true_pushScopeId("data-v-0100fff5"), n = n(), LineGraphvue_type_template_id_0100fff5_scoped_true_popScopeId(), n);
+const LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_2 = {
+const LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_3 = {
+const LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_4 = {
+const LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function LineGraphvue_type_template_id_a0a282bc_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function LineGraphvue_type_template_id_0100fff5_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_line_graph_options = resolveComponent("line-graph-options");
-  return openBlock(), createElementBlock("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_1, [createBaseVNode("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_3, null, 512), createBaseVNode("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(_component_line_graph_options, {
+  return openBlock(), createElementBlock("div", LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_1, [createBaseVNode("div", LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_3, null, 512), createBaseVNode("div", LineGraphvue_type_template_id_0100fff5_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(_component_line_graph_options, {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 8, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Line/LineGraph.vue?vue&type=template&id=a0a282bc&scoped=true
+;// ./src/components/Line/LineGraph.vue?vue&type=template&id=0100fff5&scoped=true
 
 ;// ./src/components/Line/lineChartData.js
 
@@ -71729,11 +71728,10 @@ const formatY = value => Number.isInteger(value) ? defaultLocale_format(',')(val
       }
       const options = getLineOptions(parameters);
       const is_date = isDateField(x_field);
-      let rows = this.report;
+      let rows = getChartRows(this.report, parameters);
       if (group_field && isCheckboxField(group_field)) {
         rows = getCheckboxReport(rows, group_field);
       }
-      rows = rows.filter(d => d['redcap_repeat_instrument'] == parameters.instrument);
       if (group_field && parameters.na_category === 'drop') {
         rows = rows.filter(d => d[parameters.categorical_field] !== '');
       }
@@ -71940,10 +71938,10 @@ const formatY = value => Number.isInteger(value) ? defaultLocale_format(',')(val
 });
 ;// ./src/components/Line/LineGraph.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=style&index=0&id=a0a282bc&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=style&index=0&id=0100fff5&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Line/LineGraph.vue?vue&type=style&index=0&id=a0a282bc&scoped=true&lang=css
+;// ./src/components/Line/LineGraph.vue?vue&type=style&index=0&id=0100fff5&scoped=true&lang=css
 
 ;// ./src/components/Line/LineGraph.vue
 
@@ -71953,7 +71951,7 @@ const formatY = value => Number.isInteger(value) ? defaultLocale_format(',')(val
 ;
 
 
-const LineGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphvue_type_script_lang_js, [['render',LineGraphvue_type_template_id_a0a282bc_scoped_true_render],['__scopeId',"data-v-a0a282bc"]])
+const LineGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphvue_type_script_lang_js, [['render',LineGraphvue_type_template_id_0100fff5_scoped_true_render],['__scopeId',"data-v-0100fff5"]])
 
 /* harmony default export */ var LineGraph = (LineGraph_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableComponent.vue?vue&type=template&id=63c8ea48&scoped=true
@@ -71983,34 +71981,34 @@ function TableComponentvue_type_template_id_63c8ea48_scoped_true_render(_ctx, _c
 }
 ;// ./src/components/Tables/TableComponent.vue?vue&type=template&id=63c8ea48&scoped=true
 
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=template&id=91455e30&scoped=true
-/* unused harmony import specifier */ var SummaryTablevue_type_template_id_91455e30_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var SummaryTablevue_type_template_id_91455e30_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=template&id=0318c2cc&scoped=true
+/* unused harmony import specifier */ var SummaryTablevue_type_template_id_0318c2cc_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var SummaryTablevue_type_template_id_0318c2cc_scoped_true_popScopeId;
 
-const SummaryTablevue_type_template_id_91455e30_scoped_true_withScopeId = n => (SummaryTablevue_type_template_id_91455e30_scoped_true_pushScopeId("data-v-91455e30"), n = n(), SummaryTablevue_type_template_id_91455e30_scoped_true_popScopeId(), n);
-const SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_1 = {
+const SummaryTablevue_type_template_id_0318c2cc_scoped_true_withScopeId = n => (SummaryTablevue_type_template_id_0318c2cc_scoped_true_pushScopeId("data-v-0318c2cc"), n = n(), SummaryTablevue_type_template_id_0318c2cc_scoped_true_popScopeId(), n);
+const SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_1 = {
   class: "tableContainer"
 };
-const SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_2 = {
+const SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_2 = {
   class: "header"
 };
-const SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_3 = {
+const SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_3 = {
   key: 0
 };
-const SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_4 = {
+const SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_4 = {
   key: 1
 };
-const SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_5 = {
+const SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_5 = {
   key: 2
 };
-function SummaryTablevue_type_template_id_91455e30_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_1, [createBaseVNode("table", null, [createBaseVNode("tr", SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_2, [createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.category), 1)]), createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.numeric), 1)])]), (openBlock(true), createElementBlock(Fragment, null, renderList($data.tableData, (row, index) => {
+function SummaryTablevue_type_template_id_0318c2cc_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_1, [createBaseVNode("table", null, [createBaseVNode("tr", SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_2, [createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.category), 1)]), createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.numeric), 1)])]), (openBlock(true), createElementBlock(Fragment, null, renderList($data.tableData, (row, index) => {
     return openBlock(), createElementBlock("tr", {
       key: index
-    }, [createBaseVNode("td", null, [createBaseVNode("p", null, toDisplayString(row['category']), 1)]), createBaseVNode("td", null, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_3, toDisplayString(row['count']), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_4, toDisplayString($data.d3.format(".0%")(row['percent'])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_91455e30_scoped_true_hoisted_5, toDisplayString(row['count']) + " (" + toDisplayString($data.d3.format(".0%")(row['percent'])) + ")", 1)) : createCommentVNode("", true)])]);
+    }, [createBaseVNode("td", null, [createBaseVNode("p", null, toDisplayString(row['category']), 1)]), createBaseVNode("td", null, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_3, toDisplayString(row['count']), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_4, toDisplayString($data.d3.format(".0%")(row['percent'])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_0318c2cc_scoped_true_hoisted_5, toDisplayString(row['count']) + " (" + toDisplayString($data.d3.format(".0%")(row['percent'])) + ")", 1)) : createCommentVNode("", true)])]);
   }), 128))])]);
 }
-;// ./src/components/Tables/SummaryTable.vue?vue&type=template&id=91455e30&scoped=true
+;// ./src/components/Tables/SummaryTable.vue?vue&type=template&id=0318c2cc&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=script&lang=js
 
@@ -72039,17 +72037,13 @@ function SummaryTablevue_type_template_id_91455e30_scoped_true_render(_ctx, _cac
     for (const [key, value] of Object.entries(choices)) {
       choices[key] = cleanLabel(value);
     }
-    var this_report = this.report;
+    var this_report = getChartRows(this.report, this.parameters);
 
     // If the category is a checkbox field, get a checkbox field report
     if (isCheckboxField(theField)) {
       this_report = getCheckboxReport(this_report, theField);
     }
-
-    // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-    var filteredReport = this_report.filter(function (d) {
-      return d['redcap_repeat_instrument'] == this.parameters.instrument;
-    }.bind(this));
+    var filteredReport = this_report;
 
     // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
     if (this.parameters.na_category == 'drop') {
@@ -72130,10 +72124,10 @@ function SummaryTablevue_type_template_id_91455e30_scoped_true_render(_ctx, _cac
 });
 ;// ./src/components/Tables/SummaryTable.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=91455e30&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=0318c2cc&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=91455e30&scoped=true&lang=css
+;// ./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=0318c2cc&scoped=true&lang=css
 
 ;// ./src/components/Tables/SummaryTable.vue
 
@@ -72143,67 +72137,67 @@ function SummaryTablevue_type_template_id_91455e30_scoped_true_render(_ctx, _cac
 ;
 
 
-const SummaryTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SummaryTablevue_type_script_lang_js, [['render',SummaryTablevue_type_template_id_91455e30_scoped_true_render],['__scopeId',"data-v-91455e30"]])
+const SummaryTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SummaryTablevue_type_script_lang_js, [['render',SummaryTablevue_type_template_id_0318c2cc_scoped_true_render],['__scopeId',"data-v-0318c2cc"]])
 
 /* harmony default export */ var SummaryTable = (SummaryTable_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=template&id=b9e5315e&scoped=true
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=template&id=17aa3e12&scoped=true
 
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_withScopeId = n => (pushScopeId("data-v-b9e5315e"), n = n(), popScopeId(), n);
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_1 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_withScopeId = n => (pushScopeId("data-v-17aa3e12"), n = n(), popScopeId(), n);
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_1 = {
   class: "AG-cross-tab"
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_2 = /*#__PURE__*/CrosstabTablevue_type_template_id_b9e5315e_scoped_true_withScopeId(() => /*#__PURE__*/createBaseVNode("th", null, null, -1));
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_3 = ["colspan"];
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_4 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_2 = /*#__PURE__*/CrosstabTablevue_type_template_id_17aa3e12_scoped_true_withScopeId(() => /*#__PURE__*/createBaseVNode("th", null, null, -1));
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_3 = ["colspan"];
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_4 = {
   class: "header"
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_5 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_5 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_6 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_6 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_7 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_7 = {
   key: 2
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_8 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_8 = {
   class: "column-total"
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_9 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_9 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_10 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_10 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_11 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_11 = {
   key: 2
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_12 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_12 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_13 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_13 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_14 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_14 = {
   key: 2
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_15 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_15 = {
   class: "grand-total"
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_16 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_16 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_17 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_17 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_18 = {
+const CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_18 = {
   key: 2
 };
-function CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", null, [createBaseVNode("table", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_1, [createBaseVNode("tr", null, [CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_2, createBaseVNode("th", {
+function CrosstabTablevue_type_template_id_17aa3e12_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", null, [createBaseVNode("table", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_1, [createBaseVNode("tr", null, [CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_2, createBaseVNode("th", {
     class: "header",
     colspan: $data.column_categories.length
-  }, toDisplayString($data.category_two), 9, CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_3)]), createBaseVNode("tr", null, [createBaseVNode("th", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_4, toDisplayString($data.category_one), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
+  }, toDisplayString($data.category_two), 9, CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_3)]), createBaseVNode("tr", null, [createBaseVNode("th", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_4, toDisplayString($data.category_one), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
     return openBlock(), createElementBlock("td", {
       key: index
     }, toDisplayString($data.choices_two[category]), 1);
@@ -72213,16 +72207,16 @@ function CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render(_ctx, _ca
     }, [createBaseVNode("td", null, [createBaseVNode("p", null, toDisplayString($data.choices_one[row_categories]), 1)]), (openBlock(true), createElementBlock(Fragment, null, renderList(row, (value, column) => {
       return openBlock(), createElementBlock("td", {
         key: column
-      }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_5, toDisplayString(value[1].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_6, toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_7, toDisplayString(value[1].value) + " (" + toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
-    }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_8, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_9, toDisplayString($data.totalColumn[row_categories].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_10, toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_11, toDisplayString($data.totalColumn[row_categories].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)])]);
+      }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_5, toDisplayString(value[1].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_6, toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_7, toDisplayString(value[1].value) + " (" + toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
+    }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_8, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_9, toDisplayString($data.totalColumn[row_categories].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_10, toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_11, toDisplayString($data.totalColumn[row_categories].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)])]);
   }), 128)), createBaseVNode("tr", null, [createBaseVNode("th", null, toDisplayString($data.total_label), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
     return openBlock(), createElementBlock("td", {
       class: "row-total",
       key: index
-    }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_12, toDisplayString($data.totalRow[category].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_13, toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_14, toDisplayString($data.totalRow[category].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
-  }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_15, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_16, toDisplayString($data.grandTotal), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_17, toDisplayString($data.d3.format(".0%")(1)), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_b9e5315e_scoped_true_hoisted_18, toDisplayString($data.grandTotal) + " (" + toDisplayString($data.d3.format(".0%")(1)) + ")", 1)) : createCommentVNode("", true)])])])]);
+    }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_12, toDisplayString($data.totalRow[category].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_13, toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_14, toDisplayString($data.totalRow[category].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
+  }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_15, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_16, toDisplayString($data.grandTotal), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_17, toDisplayString($data.d3.format(".0%")(1)), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_17aa3e12_scoped_true_hoisted_18, toDisplayString($data.grandTotal) + " (" + toDisplayString($data.d3.format(".0%")(1)) + ")", 1)) : createCommentVNode("", true)])])])]);
 }
-;// ./src/components/Tables/CrosstabTable.vue?vue&type=template&id=b9e5315e&scoped=true
+;// ./src/components/Tables/CrosstabTable.vue?vue&type=template&id=17aa3e12&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=script&lang=js
 
@@ -72260,7 +72254,7 @@ function CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render(_ctx, _ca
     for (const [key, value] of Object.entries(choices_two)) {
       choices_two[key] = cleanLabel(value);
     }
-    var this_report = this.report;
+    var this_report = getChartRows(this.report, this.parameters);
 
     // If the first category is a checkbox field, get a checkbox field report
     if (isCheckboxField(this.data_dictionary[this.parameters.categorical_field_one])) {
@@ -72271,11 +72265,7 @@ function CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render(_ctx, _ca
     if (isCheckboxField(this.data_dictionary[this.parameters.categorical_field_two])) {
       this_report = getCheckboxReport(this_report, this.data_dictionary[this.parameters.categorical_field_two]);
     }
-
-    // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-    var filteredReport = this_report.filter(function (d) {
-      return d['redcap_repeat_instrument'] == this.parameters.instrument;
-    }.bind(this));
+    var filteredReport = this_report;
 
     // If na_category_one is 'drop', filter out the rows with missing values for the field specified by the category parameter
     if (this.parameters.na_category_one == 'drop') {
@@ -72479,10 +72469,10 @@ function CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render(_ctx, _ca
 });
 ;// ./src/components/Tables/CrosstabTable.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=b9e5315e&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=17aa3e12&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=b9e5315e&scoped=true&lang=css
+;// ./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=17aa3e12&scoped=true&lang=css
 
 ;// ./src/components/Tables/CrosstabTable.vue
 
@@ -72492,7 +72482,7 @@ function CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render(_ctx, _ca
 ;
 
 
-const CrosstabTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CrosstabTablevue_type_script_lang_js, [['render',CrosstabTablevue_type_template_id_b9e5315e_scoped_true_render],['__scopeId',"data-v-b9e5315e"]])
+const CrosstabTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CrosstabTablevue_type_script_lang_js, [['render',CrosstabTablevue_type_template_id_17aa3e12_scoped_true_render],['__scopeId',"data-v-17aa3e12"]])
 
 /* harmony default export */ var CrosstabTable = (CrosstabTable_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableComponent.vue?vue&type=script&lang=js
@@ -73160,32 +73150,32 @@ const CrosstabTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(
 const TableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(TableFormvue_type_script_lang_js, [['render',TableFormvue_type_template_id_7809ae16_scoped_true_render],['__scopeId',"data-v-7809ae16"]])
 
 /* harmony default export */ var TableForm = (TableForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=template&id=4b4eaaba&scoped=true
-/* unused harmony import specifier */ var Mapsvue_type_template_id_4b4eaaba_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var Mapsvue_type_template_id_4b4eaaba_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=template&id=be7fd41e&scoped=true
+/* unused harmony import specifier */ var Mapsvue_type_template_id_be7fd41e_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var Mapsvue_type_template_id_be7fd41e_scoped_true_popScopeId;
 
-const Mapsvue_type_template_id_4b4eaaba_scoped_true_withScopeId = n => (Mapsvue_type_template_id_4b4eaaba_scoped_true_pushScopeId("data-v-4b4eaaba"), n = n(), Mapsvue_type_template_id_4b4eaaba_scoped_true_popScopeId(), n);
-const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_1 = {
+const Mapsvue_type_template_id_be7fd41e_scoped_true_withScopeId = n => (Mapsvue_type_template_id_be7fd41e_scoped_true_pushScopeId("data-v-be7fd41e"), n = n(), Mapsvue_type_template_id_be7fd41e_scoped_true_popScopeId(), n);
+const Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_2 = {
+const Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_3 = {
+const Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_4 = {
+const Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function Mapsvue_type_template_id_4b4eaaba_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_1, [createBaseVNode("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_3, null, 512), createBaseVNode("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function Mapsvue_type_template_id_be7fd41e_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_1, [createBaseVNode("div", Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_3, null, 512), createBaseVNode("div", Mapsvue_type_template_id_be7fd41e_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Maps/Maps.vue?vue&type=template&id=4b4eaaba&scoped=true
+;// ./src/components/Maps/Maps.vue?vue&type=template&id=be7fd41e&scoped=true
 
 // EXTERNAL MODULE: ./node_modules/leaflet/dist/leaflet-src.js
 var leaflet_src = __webpack_require__(3481);
@@ -73501,17 +73491,17 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
       map.addLayer(markers);
     },
     processData() {
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this.report.filter(row => row['redcap_repeat_instrument'] == (this.parameters.instrument ?? ''));
+      var filteredReport = getChartRows(this.report, this.parameters);
       if (this.parameters.na_numeric === 'drop') {
         filteredReport = filteredReport.filter(row => row[this.parameters.numeric_field] !== '');
       }
       if (this.parameters.na_numeric === 'replace') {
         filteredReport = filteredReport.map(row => {
-          if (row[this.parameters.numeric_field] === '') {
-            row[this.parameters.numeric_field] = this.parameters.na_numeric_value;
-          }
-          return row;
+          // Copy the row: the report is shared with the dashboard's other charts
+          return row[this.parameters.numeric_field] === '' ? {
+            ...row,
+            [this.parameters.numeric_field]: this.parameters.na_numeric_value
+          } : row;
         });
       }
       var groupKeys = [];
@@ -73560,10 +73550,10 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
 });
 ;// ./src/components/Maps/Maps.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=style&index=0&id=4b4eaaba&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=style&index=0&id=be7fd41e&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Maps/Maps.vue?vue&type=style&index=0&id=4b4eaaba&scoped=true&lang=css
+;// ./src/components/Maps/Maps.vue?vue&type=style&index=0&id=be7fd41e&scoped=true&lang=css
 
 ;// ./src/components/Maps/Maps.vue
 
@@ -73573,7 +73563,7 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
 ;
 
 
-const Maps_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Mapsvue_type_script_lang_js, [['render',Mapsvue_type_template_id_4b4eaaba_scoped_true_render],['__scopeId',"data-v-4b4eaaba"]])
+const Maps_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Mapsvue_type_script_lang_js, [['render',Mapsvue_type_template_id_be7fd41e_scoped_true_render],['__scopeId',"data-v-be7fd41e"]])
 
 /* harmony default export */ var Maps = (Maps_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=template&id=8484683c&scoped=true
@@ -73801,16 +73791,16 @@ function CoordinateSelectorvue_type_template_id_8d533a9c_scoped_true_render(_ctx
 const CoordinateSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CoordinateSelectorvue_type_script_lang_js, [['render',CoordinateSelectorvue_type_template_id_8d533a9c_scoped_true_render],['__scopeId',"data-v-8d533a9c"]])
 
 /* harmony default export */ var CoordinateSelector = (CoordinateSelector_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=template&id=7ead66db&scoped=true
-/* unused harmony import specifier */ var UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=template&id=492bb64a&scoped=true
+/* unused harmony import specifier */ var UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_popScopeId;
 
-const UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_withScopeId = n => (UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_pushScopeId("data-v-7ead66db"), n = n(), UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_popScopeId(), n);
-const UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_1 = ["label"];
-const UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_2 = ["selected"];
-const UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_3 = ["label"];
-const UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_4 = ["value", "selected"];
-function UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+const UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_withScopeId = n => (UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_pushScopeId("data-v-492bb64a"), n = n(), UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_popScopeId(), n);
+const UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_1 = ["label"];
+const UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_2 = ["selected"];
+const UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_3 = ["label"];
+const UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_4 = ["value", "selected"];
+function UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   return openBlock(), createElementBlock("div", null, [withDirectives(createBaseVNode("select", {
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.currentField = $event)
   }, [createBaseVNode("optgroup", {
@@ -73818,15 +73808,15 @@ function UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_rende
   }, [createBaseVNode("option", {
     value: '',
     selected: $data.currentField == ''
-  }, toDisplayString($options.module.tt('map_none')), 9, UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_2)], 8, UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_1), createBaseVNode("optgroup", {
+  }, toDisplayString($options.module.tt('map_none')), 9, UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_2)], 8, UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_1), createBaseVNode("optgroup", {
     label: $options.module.tt('map_categories')
   }, [(openBlock(true), createElementBlock(Fragment, null, renderList($options.uniqueRadioFields, (field, index) => {
     return openBlock(), createElementBlock("option", {
       key: index,
       value: field.field_name,
       selected: $data.currentField == field
-    }, toDisplayString($data.stripHtml(field.field_label)), 9, UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_4);
-  }), 128))], 8, UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_hoisted_3)], 512), [[vModelSelect, $data.currentField]])]);
+    }, toDisplayString($data.stripHtml(field.field_label)), 9, UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_4);
+  }), 128))], 8, UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_hoisted_3)], 512), [[vModelSelect, $data.currentField]])]);
 }
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=script&lang=js
 
@@ -73900,8 +73890,8 @@ function UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_rende
           }
 
           // If the current value for the radio field is not in the map, add it
-          if (!locationToRadioFields[location][radioField.field_name].includes(row[radioField.field_name])) {
-            locationToRadioFields[location][radioField.field_name].push(row[radioField.field_name]);
+          if (!locationToRadioFields[location][radioField.field_name].includes(row[radioField.field_name] ?? '')) {
+            locationToRadioFields[location][radioField.field_name].push(row[radioField.field_name] ?? '');
           }
         }
       }
@@ -73947,10 +73937,10 @@ function UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_rende
 });
 ;// ./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=style&index=0&id=7ead66db&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=style&index=0&id=492bb64a&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=style&index=0&id=7ead66db&scoped=true&lang=css
+;// ./src/components/Maps/UniqueLocationIdentifier.vue?vue&type=style&index=0&id=492bb64a&scoped=true&lang=css
 
 ;// ./src/components/Maps/UniqueLocationIdentifier.vue
 
@@ -73960,7 +73950,7 @@ function UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_rende
 ;
 
 
-const UniqueLocationIdentifier_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(UniqueLocationIdentifiervue_type_script_lang_js, [['render',UniqueLocationIdentifiervue_type_template_id_7ead66db_scoped_true_render],['__scopeId',"data-v-7ead66db"]])
+const UniqueLocationIdentifier_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(UniqueLocationIdentifiervue_type_script_lang_js, [['render',UniqueLocationIdentifiervue_type_template_id_492bb64a_scoped_true_render],['__scopeId',"data-v-492bb64a"]])
 
 /* harmony default export */ var UniqueLocationIdentifier = (UniqueLocationIdentifier_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=script&lang=js
@@ -74349,32 +74339,32 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
 const NetworkGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphFormvue_type_script_lang_js, [['render',NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render],['__scopeId',"data-v-13e3abdf"]])
 
 /* harmony default export */ var NetworkGraphForm = (NetworkGraphForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=template&id=7511d89f&scoped=true
-/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_7511d89f_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_7511d89f_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=template&id=1cdc34d7&scoped=true
+/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_popScopeId;
 
-const NetworkGraphvue_type_template_id_7511d89f_scoped_true_withScopeId = n => (NetworkGraphvue_type_template_id_7511d89f_scoped_true_pushScopeId("data-v-7511d89f"), n = n(), NetworkGraphvue_type_template_id_7511d89f_scoped_true_popScopeId(), n);
-const NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_1 = {
+const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_withScopeId = n => (NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_pushScopeId("data-v-1cdc34d7"), n = n(), NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_popScopeId(), n);
+const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_2 = {
+const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_3 = {
+const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_4 = {
+const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function NetworkGraphvue_type_template_id_7511d89f_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_1, [createBaseVNode("div", NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_3, null, 512), createBaseVNode("div", NetworkGraphvue_type_template_id_7511d89f_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_1, [createBaseVNode("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_3, null, 512), createBaseVNode("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Network/NetworkGraph.vue?vue&type=template&id=7511d89f&scoped=true
+;// ./src/components/Network/NetworkGraph.vue?vue&type=template&id=1cdc34d7&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphOptions.vue?vue&type=template&id=13ec2f37&scoped=true
 /* unused harmony import specifier */ var NetworkGraphOptionsvue_type_template_id_13ec2f37_scoped_true_pushScopeId;
@@ -74802,17 +74792,14 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
       for (const [key, value] of Object.entries(choices)) {
         choices[key] = cleanLabel(value);
       }
-      var this_report = this.report;
+      var this_report = getChartRows(this.report, parameters);
 
       // If the category is a checkbox field, get a checkbox field report
       // if (isCheckboxField(parameters.categorical_field)) {
       //     this_report = getCheckboxReport(parameters.categorical_field);
       // }
 
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this_report.filter(function (d) {
-        return d['redcap_repeat_instrument'] == parameters.instrument;
-      });
+      var filteredReport = this_report;
 
       // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
       if (parameters.na_category == 'drop') {
@@ -75189,10 +75176,10 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
 });
 ;// ./src/components/Network/NetworkGraph.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=7511d89f&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=1cdc34d7&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=7511d89f&scoped=true&lang=css
+;// ./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=1cdc34d7&scoped=true&lang=css
 
 ;// ./src/components/Network/NetworkGraph.vue
 
@@ -75202,7 +75189,7 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
 ;
 
 
-const NetworkGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphvue_type_script_lang_js, [['render',NetworkGraphvue_type_template_id_7511d89f_scoped_true_render],['__scopeId',"data-v-7511d89f"]])
+const NetworkGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphvue_type_script_lang_js, [['render',NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_render],['__scopeId',"data-v-1cdc34d7"]])
 
 /* harmony default export */ var NetworkGraph = (NetworkGraph_exports_);
 ;// ./src/components/GraphTypes.js

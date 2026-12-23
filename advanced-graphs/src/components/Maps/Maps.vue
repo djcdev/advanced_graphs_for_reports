@@ -26,7 +26,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import 'leaflet.markercluster';
 import * as d3 from 'd3';
 // import {PieChart} from "@d3/pie-chart";
-import {parseChoicesOrCalculations/*, getFieldLabel, wrapString, truncateString*/} from '@/utils';
+import {getChartRows, parseChoicesOrCalculations/*, getFieldLabel, wrapString, truncateString*/} from '@/utils';
 import { rollupNumeric } from '@/aggregate.js';
 import MapOptions from './MapOptions.vue';
 // import { map } from '@observablehq/plot/dist/options';
@@ -225,8 +225,7 @@ export default {
             map.addLayer(markers);
         },
         processData() {
-            // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-            var filteredReport = this.report.filter(row => row['redcap_repeat_instrument'] == (this.parameters.instrument ?? ''));
+            var filteredReport = getChartRows(this.report, this.parameters);
 
             if (this.parameters.na_numeric === 'drop') {
                 filteredReport = filteredReport.filter(row => row[this.parameters.numeric_field] !== '');
@@ -234,10 +233,10 @@ export default {
 
             if (this.parameters.na_numeric === 'replace') {
                 filteredReport = filteredReport.map(row => {
-                    if (row[this.parameters.numeric_field] === '') {
-                        row[this.parameters.numeric_field] = this.parameters.na_numeric_value;
-                    }
-                    return row;
+                    // Copy the row: the report is shared with the dashboard's other charts
+                    return row[this.parameters.numeric_field] === ''
+                        ? { ...row, [this.parameters.numeric_field]: this.parameters.na_numeric_value }
+                        : row;
                 });
             }
 

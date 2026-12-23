@@ -268,9 +268,40 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		return $groups;
 	}
 
-	function getReport($report_id) {
-		// Retrieve report from redcap
-		$report = REDCap::getReport($report_id, 'array');
+	// Returns the names of the fields that are never asked in a report row, given its event and its repeating
+	// instrument ('' for a row that isn't part of one)
+	private function getUncollectedFields($Proj, $event_id, $repeat_instrument) {
+		$uncollected = [];
+		foreach ($Proj->metadata as $field_name => $attributes) {
+			$form = $attributes['form_name'];
+			if ($field_name === $Proj->table_pk) continue;
+			$collected = $repeat_instrument !== ''
+				? $form === $repeat_instrument
+				: in_array($form, $Proj->eventsForms[$event_id] ?? [], true) && !$Proj->isRepeatingForm($event_id, $form);
+			if (!$collected) $uncollected[] = $field_name;
+		}
+		return $uncollected;
+	}
+
+	// Returns the report as a flat list of rows. A field that is never asked in a row's event or instrument is
+	// left out of that row if it is blank, so that charts can tell it from a question that wasn't answered.
+	function getReport($project_id, $report_id) {
+		return $this->flattenReport(new \Project($project_id), REDCap::getReport($report_id, 'array'));
+	}
+
+	// Takes the array format of REDCap::getReport(): [record => [event_id => fields, 'repeat_instances' => ...]]
+	private function flattenReport($Proj, $report) {
+		$uncollected_fields = [];
+		$removeUncollected = function ($row, $event_id, $repeat_instrument) use ($Proj, &$uncollected_fields) {
+			$fields = $uncollected_fields[$event_id][$repeat_instrument] ??= $this->getUncollectedFields($Proj, $event_id, $repeat_instrument);
+			foreach ($fields as $field) {
+				if (!array_key_exists($field, $row)) continue;
+				// Checkbox values are arrays of choice => '0' or '1'
+				$is_blank = is_array($row[$field]) ? !in_array('1', $row[$field]) : (string)$row[$field] === '';
+				if ($is_blank) unset($row[$field]);
+			}
+			return $row;
+		};
 
 		// Flatten the report
 		$flattened_report = array();
@@ -286,7 +317,7 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 					$event['redcap_event_name'] = $event_id;
 
 					// Add the event to the flattened report
-					$flattened_report[] = $event;
+					$flattened_report[] = $removeUncollected($event, $event_id, '');
 
 					// Continue to the next event
 					continue;
@@ -304,7 +335,7 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 							$repeat_instance_data['redcap_event_name'] = $event_id;
 
 							// Add the repeat instance to the flattened report
-							$flattened_report[] = $repeat_instance_data;
+							$flattened_report[] = $removeUncollected($repeat_instance_data, $event_id, (string)$repeat_instrument);
 						}
 					}
 				}

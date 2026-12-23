@@ -35,7 +35,7 @@ if (!$module->canViewReport($project_id, $report_id)) {
 }
 
 // The charts render from the report data, exactly as on view_dash.php
-$report = $module->getReport($report_id);
+$report = $module->getReport($project_id, $report_id);
 $data_dictionary = $module->getDataDictionary($project_id);
 $report_fields_by_reapeat_instrument = $module->getReportFieldsByRepeatInstrument($project_id, $report_id);
 

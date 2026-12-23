@@ -24,7 +24,7 @@ import * as d3 from 'd3';
 // import * as d3Force from 'd3-force';
 // import {PieChart} from "@d3/pie-chart";
 // import {map, flatMap} from "d3-array";
-import {parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString, cleanLabel} from '@/utils';
+import {getChartRows, parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString, cleanLabel} from '@/utils';
 import { rollupNumeric } from '@/aggregate.js';
 import GroupedBarGraphOptions from './GroupedBarGraphOptions.vue';
 import StackedBarGraphOptions from './StackedBarGraphOptions.vue';
@@ -99,7 +99,7 @@ export default {
                 choices_two[key] = cleanLabel(value);
             }
            
-            var this_report = this.report;
+            var this_report = getChartRows(this.report, parameters);
 
             // If the category is a checkbox field, get a checkbox field report
             if (isCheckboxField(this.data_dictionary[parameters.categorical_field_one])) {
@@ -110,8 +110,7 @@ export default {
                 this_report = getCheckboxReport(this_report, this.data_dictionary[parameters.categorical_field_two]);
             }
 
-            // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-            var filteredReport = this_report.filter(function (d) { return d['redcap_repeat_instrument'] == parameters.instrument; });
+            var filteredReport = this_report;
 
             // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
             if (parameters.na_category_one == 'drop') {

@@ -19,7 +19,7 @@
 <script>
 import * as Plot from '@observablehq/plot';
 import * as d3 from 'd3';
-import { parseChoicesOrCalculations, isCheckboxField, isDateField, getCheckboxReport, getFieldLabel, cleanLabel } from '@/utils';
+import { getChartRows, parseChoicesOrCalculations, isCheckboxField, isDateField, getCheckboxReport, getFieldLabel, cleanLabel } from '@/utils';
 import { getLinePoints } from './lineChartData.js';
 import { getLineOptions, LINE_PALETTE } from './lineChartOptions.js';
 import LineGraphOptions from './LineGraphOptions.vue';
@@ -81,11 +81,10 @@ export default {
             const options = getLineOptions(parameters);
             const is_date = isDateField(x_field);
 
-            let rows = this.report;
+            let rows = getChartRows(this.report, parameters);
             if (group_field && isCheckboxField(group_field)) {
                 rows = getCheckboxReport(rows, group_field);
             }
-            rows = rows.filter(d => d['redcap_repeat_instrument'] == parameters.instrument);
             if (group_field && parameters.na_category === 'drop') {
                 rows = rows.filter(d => d[parameters.categorical_field] !== '');
             }

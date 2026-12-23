@@ -280,6 +280,21 @@ export function getDashboardFields(body) {
     return [...fields];
 }
 
+// Returns the report rows a chart should use: those of its instrument in which at least one of its fields is asked.
+// The server leaves a field out of rows where it is never asked (another event of a longitudinal project), so
+// those rows don't count as N/A. In the rows returned, any other field that isn't asked is blank.
+export function getChartRows(report, parameters) {
+    const fields = getDashboardFields([[{ parameters }]]);
+    const rows = [];
+    for (const row of report) {
+        if (row['redcap_repeat_instrument'] != (parameters.instrument ?? '')) continue;
+        const missing = fields.filter(field => row[field] === undefined);
+        if (fields.length && missing.length === fields.length) continue;
+        rows.push(missing.length ? { ...row, ...Object.fromEntries(missing.map(field => [field, ''])) } : row);
+    }
+    return rows;
+}
+
 // Returns the fields used by a dashboard's charts that the data dictionary marks as identifiers
 export function getDashboardIdentifierFields(body, data_dictionary) {
     return getDashboardFields(body).filter(field => data_dictionary?.[field]?.identifier === 'y');

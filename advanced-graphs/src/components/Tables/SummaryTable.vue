@@ -26,7 +26,7 @@
 <script>
     import * as d3 from "d3";
 
-    import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, cleanLabel } from "@/utils.js";
+    import { getChartRows, parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, cleanLabel } from "@/utils.js";
     import { rollupNumeric, hasSum, aggregateAll, NO_VALUE } from '@/aggregate.js';
 
     export default {
@@ -48,15 +48,14 @@
                 choices[key] = cleanLabel(value);
             }
 
-            var this_report = this.report;
+            var this_report = getChartRows(this.report, this.parameters);
             
             // If the category is a checkbox field, get a checkbox field report
             if (isCheckboxField(theField)) {
                 this_report = getCheckboxReport(this_report, theField);
             }
 
-            // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-            var filteredReport = this_report.filter(function (d) { return d['redcap_repeat_instrument'] == this.parameters.instrument; }.bind(this));
+            var filteredReport = this_report;
 
             // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
             if (this.parameters.na_category == 'drop') {

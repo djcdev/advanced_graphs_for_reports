@@ -25,7 +25,7 @@ import * as d3 from 'd3';
 //import * as d3Force from 'd3-force';
 // import {PieChart} from "@d3/pie-chart";
 // import {parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString} from '@/utils';
-import {parseChoicesOrCalculations, getFieldLabel, cleanLabel} from '@/utils';
+import {getChartRows, parseChoicesOrCalculations, getFieldLabel, cleanLabel} from '@/utils';
 // import {parseChoicesOrCalculations} from '@/utils';
 import NetworkGraphOptions from './NetworkGraphOptions.vue';
 
@@ -91,17 +91,14 @@ export default {
                 choices[key] = cleanLabel(value);
       }
 
-      var this_report = this.report;
+      var this_report = getChartRows(this.report, parameters);
 
       // If the category is a checkbox field, get a checkbox field report
       // if (isCheckboxField(parameters.categorical_field)) {
       //     this_report = getCheckboxReport(parameters.categorical_field);
       // }
 
-      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-      var filteredReport = this_report.filter(function (d) {
-        return d['redcap_repeat_instrument'] == parameters.instrument;
-      });
+      var filteredReport = this_report;
 
       // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
       if (parameters.na_category == 'drop') {

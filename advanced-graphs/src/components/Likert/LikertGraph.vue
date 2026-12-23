@@ -23,7 +23,7 @@ import * as Plot from '@observablehq/plot';
 import * as d3 from 'd3';
 // import * as d3Force from 'd3-force';
 // // import {PieChart} from "@d3/pie-chart";
-import {stripChoicesOrCalculations, getFieldLabel, wrapString, truncateString} from '@/utils';
+import {getChartRows, stripChoicesOrCalculations, getFieldLabel, wrapString, truncateString} from '@/utils';
 import LikertGraphOptions from './LikertGraphOptions.vue';
 
 import { markRaw } from 'vue';
@@ -77,8 +77,6 @@ export default {
         getGraph() {
             console.log('getGraph');
 
-            var this_report = this.report;
-
             var choices = stripChoicesOrCalculations(this.parameters.likert_choices);
 
             // Parse the choices or calculations
@@ -89,18 +87,17 @@ export default {
             // Get the field labels
             // var fieldLabels = this.parameters.category_fields.map(field => this.data_dictionary[field].field_label);
 
-            // Get a dataframe that only has entries for the instrument specified by the instrument parameter
-            var filteredReport = this_report.filter(function (d) { return d['redcap_repeat_instrument'] == this.parameters.instrument; }.bind(this));
-
             
 
 
 
             // Create an array that for each pair of field and choice, contains the number of times that choice was selected for that field
-            var getLikertCounts = function (report, fieldNames) {
+            var getLikertCounts = function (fieldNames) {
                 var likertCounts = [];
                 for (var i = 0; i < fieldNames.length; i++) {
                     var fieldName = fieldNames[i];
+                    // The questions may be asked in different events, so each has its own rows
+                    var report = getChartRows(this.report, { instrument: this.parameters.instrument, category_fields: [fieldName] });
                     var fieldChoices = Object.keys(choices);
                     if (this.parameters.na_category == 'keep') {
                         fieldChoices = ['', ...fieldChoices];
@@ -114,7 +111,7 @@ export default {
                 return likertCounts;
             }.bind(this);
 
-            var likertCounts = getLikertCounts(filteredReport, fieldNames);
+            var likertCounts = getLikertCounts(fieldNames);
 
             // If there are some NA entries for the category in the filtered report
             if (likertCounts.some(d => d.choice == ""))

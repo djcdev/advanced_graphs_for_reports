@@ -92,8 +92,8 @@
                         }
 
                         // If the current value for the radio field is not in the map, add it
-                        if (!locationToRadioFields[location][radioField.field_name].includes(row[radioField.field_name])) {
-                            locationToRadioFields[location][radioField.field_name].push(row[radioField.field_name]);
+                        if (!locationToRadioFields[location][radioField.field_name].includes(row[radioField.field_name] ?? '')) {
+                            locationToRadioFields[location][radioField.field_name].push(row[radioField.field_name] ?? '');
                         }
                     }
                 }

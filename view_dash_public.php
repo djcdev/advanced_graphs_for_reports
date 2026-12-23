@@ -51,7 +51,7 @@ define('SUPER_USER', true);
 
 // Get the report, data dictionary and report fields grouped by repeating instrument,
 // each restricted to the chart fields
-$report = $module->restrictReportToFields($module->getReport($report_id), $chart_fields);
+$report = $module->restrictReportToFields($module->getReport($project_id, $report_id), $chart_fields);
 $data_dictionary = array_intersect_key($module->getDataDictionary($project_id), array_flip($chart_fields));
 $report_fields_by_reapeat_instrument = $module->restrictReportFieldsToFields(
     $module->getReportFieldsByRepeatInstrument($project_id, $report_id), $chart_fields);

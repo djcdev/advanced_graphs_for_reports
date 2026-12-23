@@ -71,7 +71,7 @@ if (!$module->canViewReport($project_id, $report_id)) {
 }
 
 // Get the report
-$report = $module->getReport($report_id);
+$report = $module->getReport($project_id, $report_id);
 
 // Get the data dictionary
 $data_dictionary = $module->getDataDictionary($project_id);
