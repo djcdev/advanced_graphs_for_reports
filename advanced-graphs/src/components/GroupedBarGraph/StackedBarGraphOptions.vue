@@ -57,6 +57,7 @@
 
 <script>
     import { parseChoicesOrCalculations, /*isCheckboxField, getCheckboxReport,*/ truncateString, wrapString, cleanLabel} from '@/utils.js';
+    import { rollupNumeric } from '@/aggregate.js';
     import * as d3 from 'd3'; 
     import RadioComponent from '@/components/RadioComponent.vue';
 
@@ -136,7 +137,7 @@
 
             // If we are not using a numeric field, get the counts for each category
             if (!(this.parameters.is_count || this.parameters.numeric_field == '')) {
-                countsNested = d3.rollup(filteredReport, v => d3[this.parameters.aggregation_function](v, barHeightFunction), d => d[this.parameters.categorical_field_one], d => d[this.parameters.categorical_field_two]);
+                countsNested = rollupNumeric(filteredReport, this.parameters.aggregation_function, barHeightFunction, d => d[this.parameters.categorical_field_one], d => d[this.parameters.categorical_field_two]);
             }
 
             const countsFlattened = Array.from(countsNested, ([category, typeMap]) => {

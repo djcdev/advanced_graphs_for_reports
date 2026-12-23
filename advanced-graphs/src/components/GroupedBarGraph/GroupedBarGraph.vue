@@ -25,6 +25,7 @@ import * as d3 from 'd3';
 // import {PieChart} from "@d3/pie-chart";
 // import {map, flatMap} from "d3-array";
 import {parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString, cleanLabel} from '@/utils';
+import { rollupNumeric } from '@/aggregate.js';
 import GroupedBarGraphOptions from './GroupedBarGraphOptions.vue';
 import StackedBarGraphOptions from './StackedBarGraphOptions.vue';
 
@@ -149,7 +150,7 @@ export default {
 
             // If we are not using a numeric field, get the counts for each category
             if (!(parameters.is_count || parameters.numeric_field == '')) {
-                countsNested = d3.rollup(filteredReport, v => d3[parameters.aggregation_function](v, barHeightFunction), d => d[parameters.categorical_field_one], d => d[parameters.categorical_field_two]);
+                countsNested = rollupNumeric(filteredReport, parameters.aggregation_function, barHeightFunction, d => d[parameters.categorical_field_one], d => d[parameters.categorical_field_two]);
             }
 
             // const countsFlattened = flatMap(countsNested, ([category, typeMap]) => {

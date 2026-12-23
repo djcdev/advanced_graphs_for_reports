@@ -53,6 +53,7 @@
     import * as d3 from "d3";
 
     import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, sortSetByArrayOrder, cleanLabel } from "@/utils.js";
+    import { rollupNumeric } from '@/aggregate.js';
 
     export default {
         name: "CrosstabTable",
@@ -128,7 +129,7 @@
 
             // If we are not using a numeric field, get the counts for each category
             if (!(this.parameters.is_count || this.parameters.numeric_field == '')) {
-                countsNested = d3.rollup(filteredReport, v => d3[this.parameters.aggregation_function](v, barHeightFunction), d => d[this.parameters.categorical_field_one], d => d[this.parameters.categorical_field_two]);
+                countsNested = rollupNumeric(filteredReport, this.parameters.aggregation_function, barHeightFunction, d => d[this.parameters.categorical_field_one], d => d[this.parameters.categorical_field_two]);
             }
 
             var tableData = {};

@@ -24,6 +24,7 @@ import * as d3 from 'd3';
 import * as d3Force from 'd3-force';
 // import {PieChart} from "@d3/pie-chart";
 import {parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString, cleanLabel} from '@/utils';
+import { rollupNumeric } from '@/aggregate.js';
 import BarGraphOptions from './BarGraphOptions.vue';
 import PieGraphOptions from './PieGraphOptions.vue';
 
@@ -131,7 +132,7 @@ export default {
 
             // If we are not using a numeric field, get the counts for each category
             if (!(parameters.is_count || parameters.numeric_field == '')) {
-                counts = d3.rollup(filteredReport, v => d3[parameters.aggregation_function](v, barHeightFunction), d => d[parameters.categorical_field]);
+                counts = rollupNumeric(filteredReport, parameters.aggregation_function, barHeightFunction, d => d[parameters.categorical_field]);
             }
 
             var countKeys = Array.from(counts, ([key]) => key);

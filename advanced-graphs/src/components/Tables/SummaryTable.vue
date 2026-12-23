@@ -27,6 +27,7 @@
     import * as d3 from "d3";
 
     import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, cleanLabel } from "@/utils.js";
+    import { rollupNumeric } from '@/aggregate.js';
 
     export default {
         name: "CrosstabTable",
@@ -84,7 +85,7 @@
 
             // If we are not using a numeric field, get the counts for each category
             if (!(this.parameters.is_count || this.parameters.numeric_field == '')) {
-                counts = d3.rollup(filteredReport, v => d3[this.parameters.aggregation_function](v, barHeightFunction), d => d[this.parameters.categorical_field]);
+                counts = rollupNumeric(filteredReport, this.parameters.aggregation_function, barHeightFunction, d => d[this.parameters.categorical_field]);
             }
 
             // Flatten the counts and add a percents column by dividing the count by the sum of the counts

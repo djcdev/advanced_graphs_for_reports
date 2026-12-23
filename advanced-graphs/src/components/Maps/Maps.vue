@@ -27,6 +27,7 @@ import 'leaflet.markercluster';
 import * as d3 from 'd3';
 // import {PieChart} from "@d3/pie-chart";
 import {parseChoicesOrCalculations/*, getFieldLabel, wrapString, truncateString*/} from '@/utils';
+import { rollupNumeric } from '@/aggregate.js';
 import MapOptions from './MapOptions.vue';
 // import { map } from '@observablehq/plot/dist/options';
 
@@ -239,12 +240,7 @@ export default {
                 });
             }
 
-            var aggregationParameters = [filteredReport];
-
-            if (this.parameters.is_count || !this.parameters.numeric_field)
-                aggregationParameters.push(d => d.length);
-            else
-                aggregationParameters.push(d => d3[this.parameters.aggregation_function](d, v => v[this.parameters.numeric_field]));            
+            var groupKeys = [];
 
             // When we echo out the dashboard we escape it, which breaks the coordinate_select JSON. We need to globally
             // replace the &qout; character with ", the perform the JSON.parse to create the JS object.
@@ -255,15 +251,17 @@ export default {
 
             //console.log('coordinateFields', coordinateFields);
 
-            aggregationParameters.push(d => d[longitude]);
-            aggregationParameters.push(d => d[latitude]);
+            groupKeys.push(d => d[longitude]);
+            groupKeys.push(d => d[latitude]);
 
             if (this.parameters.location_identifier) {
-                aggregationParameters.push(d => d[this.parameters.location_identifier]);
+                groupKeys.push(d => d[this.parameters.location_identifier]);
             }
 
 
-            var aggregatedData = d3.rollup(...aggregationParameters);
+            var aggregatedData = this.parameters.is_count || !this.parameters.numeric_field
+                ? d3.rollup(filteredReport, d => d.length, ...groupKeys)
+                : rollupNumeric(filteredReport, this.parameters.aggregation_function, d => d[this.parameters.numeric_field], ...groupKeys);
 
             // Flatten the data
             var flattenedData = [];
