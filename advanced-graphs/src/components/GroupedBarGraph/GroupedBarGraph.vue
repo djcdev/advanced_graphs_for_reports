@@ -380,12 +380,29 @@ export default {
                     color_tick_format = d => wrapString(choices_two[d], color_label_length)
                 }
 
-                const color_label_rotate = parameters.color_label_rotate ? Number(parameters.color_label_rotate) : 0;
                 const color_label_size = parameters.color_label_size ? Number(parameters.color_label_size) : 10;
 
-                const group_lines = Math.max(1, ...barDomain.map(d => x_tick_format(d).split('\n').length));
+                // As an angle from -180 to 180, so that 270 is the same as -90. Charts can also have an old
+                // color_label_rotate, which never had an effect and was often set without the user knowing.
+                let group_label_rotate = (Number(parameters.group_label_rotate) || 0) % 360;
+                if (group_label_rotate > 180) group_label_rotate -= 360;
 
-                console.log(color_label_size,color_label_rotate);
+                // Group names that are rotated or have more than one line need room above the bars
+                const group_lines = barDomain.map(d => x_tick_format(d).split('\n'));
+                const group_line_count = Math.max(1, ...group_lines.map(lines => lines.length));
+                let top_margin;
+                let height = 480;
+                if (Math.abs(group_label_rotate) >= 10) {
+                    const radians = Math.abs(group_label_rotate) * Math.PI / 180;
+                    const text_width = Math.max(0, ...group_lines.flat().map(line => line.length)) * color_label_size * 0.55;
+                    const text_height = group_line_count * color_label_size;
+                    top_margin = text_width * Math.sin(radians) + text_height * Math.abs(Math.cos(radians)) + 20;
+                    // Make the graph taller if there would be too little left for the bars
+                    height = Math.max(height, top_margin + bottom_margin + 150);
+                } else if (group_line_count > 1) {
+                    top_margin = (group_line_count + 1) * color_label_size + 10;
+                }
+
                 xAxisLabels = Plot.axisX(colorDomain, {
                     domain: colorDomain,
                     type: 'band',
@@ -411,7 +428,7 @@ export default {
                 
                 graph = Plot.plot({
                     width: 640,
-                    height: 480,
+                    height,
                     x: {
                         domain: colorDomain,
                         type: 'band'
@@ -431,6 +448,7 @@ export default {
                         // Keep panels in choice order and honor unused_categories_one
                         domain: barDomain,
                         tickFormat: x_tick_format,
+                        tickRotate: group_label_rotate,
                     },
                     marks: [
                         yAxisTitle,
@@ -442,8 +460,7 @@ export default {
                     ],
                     marginLeft: parameters.left_margin ? parameters.left_margin : 80,
                     marginBottom: bottom_margin,
-                    // Group names of more than one line need room above the bars
-                    ...(group_lines > 1 ? { marginTop: (group_lines + 1) * color_label_size + 10 } : {})
+                    ...(top_margin ? { marginTop: top_margin } : {})
                 });
                     d3.select(graph).attr('font-size', color_label_size);
                     
