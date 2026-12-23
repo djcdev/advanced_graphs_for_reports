@@ -2741,6 +2741,34 @@ $({ global: true, constructor: true, forced: FORCED }, {
 
 /***/ }),
 
+/***/ 178:
+/***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
+
+"use strict";
+
+var $ = __webpack_require__(1605);
+var iterate = __webpack_require__(2929);
+var aCallable = __webpack_require__(4601);
+var anObject = __webpack_require__(3938);
+var getIteratorDirect = __webpack_require__(938);
+
+// `Iterator.prototype.every` method
+// https://github.com/tc39/proposal-iterator-helpers
+$({ target: 'Iterator', proto: true, real: true }, {
+  every: function every(predicate) {
+    anObject(this);
+    aCallable(predicate);
+    var record = getIteratorDirect(this);
+    var counter = 0;
+    return !iterate(record, function (value, stop) {
+      if (!predicate(value, counter++)) return stop();
+    }, { IS_RECORD: true, INTERRUPTED: true }).stopped;
+  }
+});
+
+
+/***/ }),
+
 /***/ 5019:
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
@@ -65879,44 +65907,44 @@ function aggregateAll(rows, aggregation_function, getValue) {
   const unique = [...new Map(rows.map(row => [row[SOURCE_ROW] || row, row])).values()];
   return rollupNumeric(unique, aggregation_function, getValue, () => '').get('');
 }
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=402af4db&scoped=true
-/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_402af4db_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_402af4db_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=2410b79a&scoped=true
+/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_popScopeId;
 
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_withScopeId = n => (BarGraphOptionsvue_type_template_id_402af4db_scoped_true_pushScopeId("data-v-402af4db"), n = n(), BarGraphOptionsvue_type_template_id_402af4db_scoped_true_popScopeId(), n);
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_1 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_withScopeId = n => (BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_pushScopeId("data-v-2410b79a"), n = n(), BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_popScopeId(), n);
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_1 = {
   class: "AG-bar-graph-options"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_2 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_2 = {
   class: "AG-bar-graph-options-row"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_3 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_3 = {
   class: "AG-bar-graph-options-block"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_4 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_4 = {
   class: "AG-bar-graph-options-row"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_5 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_5 = {
   class: "AG-bar-graph-options-block"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_6 = ["max"];
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_7 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_6 = ["max"];
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_7 = {
   class: "AG-bar-graph-options-block"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_8 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_8 = {
   class: "AG-bar-graph-options-row"
 };
-const BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_9 = {
+const BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_9 = {
   class: "AG-bar-graph-options-block"
 };
-function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_radio_component = resolveComponent("radio-component");
-  return openBlock(), createElementBlock("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_2, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
+  return openBlock(), createElementBlock("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_2, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
     ref: "show_legend",
     type: "checkbox",
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.show_legend = $event),
     onChange: _cache[1] || (_cache[1] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("bar_show_legend")), 1)])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_4, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("bar_show_legend")), 1)])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_4, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.bottom_margin = $event),
@@ -65930,7 +65958,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
     max: $data.bottom_margin,
     "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => $data.x_title_offset = $event),
     onInput: _cache[5] || (_cache[5] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 40, BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
+  }, null, 40, BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_x_title_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "x_title_size",
@@ -65952,7 +65980,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_x_label_wrap")) + ": ", 1), createVNode(_component_radio_component, {
     modelValue: $data.x_label_limit,
-    "onUpdate:modelValue": [_cache[10] || (_cache[10] = $event => $data.x_label_limit = $event), $options.updateParameters],
+    "onUpdate:modelValue": [_cache[10] || (_cache[10] = $event => $data.x_label_limit = $event), _ctx.updateLabelWrap],
     values: ['truncate', 'wrap', 'none'],
     labels: [$options.module.tt('bar_truncate'), $options.module.tt('bar_wrap'), $options.module.tt('bar_none')],
     defaultValue: 'none'
@@ -65974,7 +66002,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
     onInput: _cache[14] || (_cache[14] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.x_rotate, void 0, {
     number: true
-  }]])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[15] || (_cache[15] = $event => $data.left_margin = $event),
@@ -66032,7 +66060,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
     onInput: _cache[27] || (_cache[27] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.y_rotate, void 0, {
     number: true
-  }]])])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_8, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_402af4db_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])])]), createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_8, [createBaseVNode("div", BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("bar_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("bar_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bar_label_size",
     type: "range",
     min: "0",
@@ -66053,9 +66081,97 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
     number: true
   }]])])])])]);
 }
-;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=402af4db&scoped=true
+;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=2410b79a&scoped=true
 
+// EXTERNAL MODULE: ./node_modules/core-js/modules/esnext.iterator.every.js
+var esnext_iterator_every = __webpack_require__(178);
+;// ./src/labelWrap.js
+
+
+
+
+// Settings for the "Wrap" choice of the bar and stacked bar graphs' x axis labels
+
+const GRAPH_WIDTH = 640;
+const RIGHT_MARGIN = 20;
+// Average width of a character, as a share of the font size
+const CHARACTER_WIDTH = 0.5;
+
+// The label length starts at the longest label's length, at which nothing wraps. Returns the settings that
+// make the labels wrap under their bars, or null if the current ones already limit the length.
+function getWrapSettings({
+  x_labels: labels,
+  x_label_size,
+  x_title_size,
+  x_label_length,
+  x_rotate,
+  x_title_offset,
+  bottom_margin,
+  left_margin
+}) {
+  const longest = Math.max(0, ...labels.map(label => label.length));
+  if (!longest || !x_label_size || x_label_length < longest) return null;
+  const longest_word = Math.max(...labels.flatMap(label => label.split(/\s+/)).map(word => word.length));
+  const bar_width = (GRAPH_WIDTH - left_margin - RIGHT_MARGIN) / labels.length;
+  const fits = Math.floor(bar_width / (x_label_size * CHARACTER_WIDTH));
+
+  // One more than the longest word, because wrapString() counts the space after it
+  if (x_rotate !== 0 && x_rotate !== 90 || longest_word > fits) {
+    // The labels have to stay at an angle, so use about two lines
+    const length = Math.max(longest_word + 1, Math.ceil(longest / 2) + 1);
+    return length < longest ? {
+      x_label_length: length
+    } : null;
+  }
+  const length = Math.min(longest, Math.max(fits, longest_word + 1));
+  const lines = Math.max(...labels.map(label => wrapString(label, length).split('\n').length));
+  const title_offset = (lines - 1) * x_label_size + x_title_size + 20;
+  const margin = title_offset + x_title_size;
+  // Sideways labels get a deep margin by default, which flat ones don't need. Keep a margin the user has set.
+  const sideways = longest * x_label_size * 0.5;
+  const is_default = Math.abs(bottom_margin - (sideways + x_title_size * 2 + 20)) < 1;
+  return {
+    x_label_length: length,
+    x_rotate: 0,
+    x_title_offset: is_default ? title_offset : Math.max(x_title_offset, title_offset),
+    bottom_margin: is_default ? margin : Math.max(bottom_margin, margin)
+  };
+}
+
+// For options components that have these settings and x_labels (the labels on the axis) in their data
+const labelWrapMixin = {
+  data() {
+    return {
+      wrap_change: null
+    };
+  },
+  methods: {
+    updateLabelWrap() {
+      if (this.x_label_limit === 'wrap') {
+        const after = getWrapSettings(this);
+        if (after) {
+          const before = Object.fromEntries(Object.keys(after).map(key => [key, this[key]]));
+          this.wrap_change = {
+            before,
+            after
+          };
+          Object.assign(this, after);
+        }
+      } else if (this.wrap_change) {
+        // Undo what choosing "Wrap" did, unless the settings have been changed since
+        const {
+          before,
+          after
+        } = this.wrap_change;
+        if (Object.keys(after).every(key => this[key] === after[key])) Object.assign(this, before);
+        this.wrap_change = null;
+      }
+      this.updateParameters();
+    }
+  }
+};
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=script&lang=js
+
 
 
 
@@ -66067,6 +66183,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
 
 /* harmony default export */ var BarGraphOptionsvue_type_script_lang_js = ({
   name: "BarGraphOptions",
+  mixins: [labelWrapMixin],
   components: {
     RadioComponent: RadioComponent
   },
@@ -66194,6 +66311,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
     const left_margin = this.parameters.left_margin ? Number(this.parameters.left_margin) : y_label_length * y_label_size * Math.sin(y_rotate * Math.PI / 180) * 0.5 + y_title_size * 2 + 20;
     const show_legend = this.parameters.show_legend === true ? true : false;
     return {
+      x_labels: domain.map(d => choices[d]),
       x_title_size,
       x_label_size,
       x_label_limit,
@@ -66267,10 +66385,10 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
 });
 ;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=402af4db&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=2410b79a&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=402af4db&scoped=true&lang=css
+;// ./src/components/BarGraph/BarGraphOptions.vue?vue&type=style&index=0&id=2410b79a&scoped=true&lang=css
 
 ;// ./src/components/BarGraph/BarGraphOptions.vue
 
@@ -66280,7 +66398,7 @@ function BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render(_ctx, _
 ;
 
 
-const BarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphOptionsvue_type_script_lang_js, [['render',BarGraphOptionsvue_type_template_id_402af4db_scoped_true_render],['__scopeId',"data-v-402af4db"]])
+const BarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphOptionsvue_type_script_lang_js, [['render',BarGraphOptionsvue_type_template_id_2410b79a_scoped_true_render],['__scopeId',"data-v-2410b79a"]])
 
 /* harmony default export */ var BarGraphOptions = (BarGraphOptions_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/PieGraphOptions.vue?vue&type=template&id=6665c51e&scoped=true
@@ -67731,44 +67849,44 @@ function GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_render(
 const GroupedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphOptionsvue_type_script_lang_js, [['render',GroupedBarGraphOptionsvue_type_template_id_405b2bd7_scoped_true_render],['__scopeId',"data-v-405b2bd7"]])
 
 /* harmony default export */ var GroupedBarGraphOptions = (GroupedBarGraphOptions_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=30001f06&scoped=true
-/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=ac0923dc&scoped=true
+/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_popScopeId;
 
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_withScopeId = n => (StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_pushScopeId("data-v-30001f06"), n = n(), StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_popScopeId(), n);
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_1 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_withScopeId = n => (StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_pushScopeId("data-v-ac0923dc"), n = n(), StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_popScopeId(), n);
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_1 = {
   class: "AG-bar-graph-options"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_2 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_2 = {
   class: "AG-bar-graph-options-row"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_3 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_3 = {
   class: "AG-bar-graph-options-block"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_4 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_4 = {
   class: "AG-bar-graph-options-row"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_5 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_5 = {
   class: "AG-bar-graph-options-block"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_6 = ["max"];
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_7 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_6 = ["max"];
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_7 = {
   class: "AG-bar-graph-options-block"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_8 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_8 = {
   class: "AG-bar-graph-options-row"
 };
-const StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_9 = {
+const StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_9 = {
   class: "AG-bar-graph-options-block"
 };
-function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_radio_component = resolveComponent("radio-component");
-  return openBlock(), createElementBlock("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_1, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_2, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
+  return openBlock(), createElementBlock("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_1, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_2, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_3, [createBaseVNode("label", null, [withDirectives(createBaseVNode("input", {
     ref: "show_legend",
     type: "checkbox",
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.show_legend = $event),
     onChange: _cache[1] || (_cache[1] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("stacked_show_legend")), 1)])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_4, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }, null, 544), [[vModelCheckbox, $data.show_legend]]), createTextVNode(" " + toDisplayString($options.module.tt("stacked_show_legend")), 1)])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_4, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_5, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_x_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bottom_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bottom_margin",
     type: "number",
     "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.bottom_margin = $event),
@@ -67782,7 +67900,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
     max: $data.bottom_margin,
     "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => $data.x_title_offset = $event),
     onInput: _cache[5] || (_cache[5] = (...args) => $options.updateParameters && $options.updateParameters(...args))
-  }, null, 40, StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
+  }, null, 40, StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_6), [[vModelText, $data.x_title_offset, void 0, {
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_x_title_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "x_title_size",
@@ -67804,7 +67922,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
     number: true
   }]])]), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_x_label_wrap")) + ": ", 1), createVNode(_component_radio_component, {
     modelValue: $data.x_label_limit,
-    "onUpdate:modelValue": [_cache[10] || (_cache[10] = $event => $data.x_label_limit = $event), $options.updateParameters],
+    "onUpdate:modelValue": [_cache[10] || (_cache[10] = $event => $data.x_label_limit = $event), _ctx.updateLabelWrap],
     values: ['truncate', 'wrap', 'none'],
     labels: [$options.module.tt('stacked_truncate'), $options.module.tt('stacked_wrap'), $options.module.tt('stacked_none')],
     defaultValue: 'none'
@@ -67826,7 +67944,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
     onInput: _cache[14] || (_cache[14] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.x_rotate, void 0, {
     number: true
-  }]])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_7, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_y_axis")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_left_margin")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "left_margin",
     type: "number",
     "onUpdate:modelValue": _cache[15] || (_cache[15] = $event => $data.left_margin = $event),
@@ -67884,7 +68002,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
     onInput: _cache[27] || (_cache[27] = (...args) => $options.updateParameters && $options.updateParameters(...args))
   }, null, 544), [[vModelText, $data.y_rotate, void 0, {
     number: true
-  }]])])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_8, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
+  }]])])])]), createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_8, [createBaseVNode("div", StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_hoisted_9, [createBaseVNode("h3", null, toDisplayString($options.module.tt("stacked_bar_labels")), 1), createBaseVNode("label", null, [createTextVNode(toDisplayString($options.module.tt("stacked_bar_label_size")) + ":", 1), withDirectives(createBaseVNode("input", {
     ref: "bar_label_size",
     type: "range",
     min: "0",
@@ -67905,7 +68023,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
     number: true
   }]])])])])]);
 }
-;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=30001f06&scoped=true
+;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=template&id=ac0923dc&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=script&lang=js
 
@@ -67917,8 +68035,10 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
 
 
 
+
 /* harmony default export */ var StackedBarGraphOptionsvue_type_script_lang_js = ({
   name: "StackedBarGraphOptions",
+  mixins: [labelWrapMixin],
   components: {
     RadioComponent: RadioComponent
   },
@@ -68071,6 +68191,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
     const bar_label_position = this.parameters.bar_label_position ? Number(this.parameters.bar_label_position) : 0.5;
     const show_legend = this.parameters.show_legend ? true : false;
     return {
+      x_labels: barDomain.map(d => choices_one[d]),
       x_title_size,
       x_label_size,
       x_label_limit,
@@ -68144,10 +68265,10 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
 });
 ;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=30001f06&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=ac0923dc&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=30001f06&scoped=true&lang=css
+;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue?vue&type=style&index=0&id=ac0923dc&scoped=true&lang=css
 
 ;// ./src/components/GroupedBarGraph/StackedBarGraphOptions.vue
 
@@ -68157,7 +68278,7 @@ function StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render(
 ;
 
 
-const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(StackedBarGraphOptionsvue_type_script_lang_js, [['render',StackedBarGraphOptionsvue_type_template_id_30001f06_scoped_true_render],['__scopeId',"data-v-30001f06"]])
+const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(StackedBarGraphOptionsvue_type_script_lang_js, [['render',StackedBarGraphOptionsvue_type_template_id_ac0923dc_scoped_true_render],['__scopeId',"data-v-ac0923dc"]])
 
 /* harmony default export */ var StackedBarGraphOptions = (StackedBarGraphOptions_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/GroupedBarGraph/GroupedBarGraph.vue?vue&type=script&lang=js
