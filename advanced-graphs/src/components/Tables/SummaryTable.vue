@@ -27,7 +27,7 @@
     import * as d3 from "d3";
 
     import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, cleanLabel } from "@/utils.js";
-    import { rollupNumeric } from '@/aggregate.js';
+    import { rollupNumeric, isAdditive, aggregateAll } from '@/aggregate.js';
 
     export default {
         name: "CrosstabTable",
@@ -101,8 +101,13 @@
                 }
             }
 
-            // Add a total row to the counts array that takes the sum of the counts
-            countsArray.push({ category: this.module.tt("table_total"), count: d3.sum(countsArray, d => d.count), percent: 1 });
+            // Add a total row. Means, minimums and maximums can't be added up, so theirs is worked out from all the records.
+            const has_sum = this.parameters.is_count || this.parameters.numeric_field == '' || isAdditive(this.parameters.aggregation_function);
+            countsArray.push({
+                category: this.module.tt(has_sum ? "table_total" : "table_overall"),
+                count: has_sum ? d3.sum(countsArray, d => d.count) : aggregateAll(filteredReport, this.parameters.aggregation_function, barHeightFunction) ?? 0,
+                percent: 1
+            });
 
             // Format at the end of calculations the counts or aggreate values 
             // to use commas as the thousands separator

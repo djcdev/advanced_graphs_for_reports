@@ -174,6 +174,9 @@ export function getCoordinateFields(fields) {
     return coordinate_fields;
 }
 
+// Links each row made by getCheckboxReport back to the report row it came from
+export const SOURCE_ROW = Symbol('source row');
+
 // A function that takes a checkbox field name and returns a report that has been transformed into a longer format
 export function getCheckboxReport(report, checkbox_field) {
     // If the field is not a checkbox field, return the report
@@ -190,6 +193,7 @@ export function getCheckboxReport(report, checkbox_field) {
             {
                 var new_row = Object.assign({}, row);
                 new_row[checkbox_field.field_name] = key;
+                new_row[SOURCE_ROW] = row[SOURCE_ROW] || row;
                 new_rows.push(new_row);
             }
         }

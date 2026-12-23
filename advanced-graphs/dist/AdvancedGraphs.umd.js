@@ -32915,6 +32915,9 @@ function getCoordinateFields(fields) {
   return coordinate_fields;
 }
 
+// Links each row made by getCheckboxReport back to the report row it came from
+const SOURCE_ROW = Symbol('source row');
+
 // A function that takes a checkbox field name and returns a report that has been transformed into a longer format
 function getCheckboxReport(report, checkbox_field) {
   // If the field is not a checkbox field, return the report
@@ -32927,6 +32930,7 @@ function getCheckboxReport(report, checkbox_field) {
       if (row[checkbox_field.field_name][key] == '1') {
         var new_row = Object.assign({}, row);
         new_row[checkbox_field.field_name] = key;
+        new_row[SOURCE_ROW] = row[SOURCE_ROW] || row;
         new_rows.push(new_row);
       }
     }
@@ -65817,7 +65821,10 @@ function outerRange(scale) {
 ;// ./src/aggregate.js
 
 
+
+
 // aggregate.js
+
 
 
 // Groups rows by the given keys and applies a d3 function ('count', 'sum', 'mean', 'min' or 'max') to a value.
@@ -65830,6 +65837,18 @@ function rollupNumeric(rows, aggregation_function, getValue, ...keys) {
     return text === '' ? NaN : Number(text);
   };
   return rollup(rows.filter(row => Number.isFinite(toNumber(row))), group => d3_src_namespaceObject[aggregation_function](group, toNumber), ...keys);
+}
+
+// Results of these functions can't be added together: the sum of two means is not a mean of anything
+function isAdditive(aggregation_function) {
+  return !['mean', 'min', 'max'].includes(aggregation_function);
+}
+
+// Applies a d3 function to all the rows as one group. Returns undefined if none of them has a number.
+// A record with several checkbox choices ticked has a row for each of them, but is only used once here.
+function aggregateAll(rows, aggregation_function, getValue) {
+  const unique = [...new Map(rows.map(row => [row[SOURCE_ROW] || row, row])).values()];
+  return rollupNumeric(unique, aggregation_function, getValue, () => '').get('');
 }
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphOptions.vue?vue&type=template&id=71a15037&scoped=true
 /* unused harmony import specifier */ var BarGraphOptionsvue_type_template_id_71a15037_scoped_true_pushScopeId;
@@ -71956,34 +71975,34 @@ function TableComponentvue_type_template_id_63c8ea48_scoped_true_render(_ctx, _c
 }
 ;// ./src/components/Tables/TableComponent.vue?vue&type=template&id=63c8ea48&scoped=true
 
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=template&id=754eab28&scoped=true
-/* unused harmony import specifier */ var SummaryTablevue_type_template_id_754eab28_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var SummaryTablevue_type_template_id_754eab28_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=template&id=34aa3975&scoped=true
+/* unused harmony import specifier */ var SummaryTablevue_type_template_id_34aa3975_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var SummaryTablevue_type_template_id_34aa3975_scoped_true_popScopeId;
 
-const SummaryTablevue_type_template_id_754eab28_scoped_true_withScopeId = n => (SummaryTablevue_type_template_id_754eab28_scoped_true_pushScopeId("data-v-754eab28"), n = n(), SummaryTablevue_type_template_id_754eab28_scoped_true_popScopeId(), n);
-const SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_1 = {
+const SummaryTablevue_type_template_id_34aa3975_scoped_true_withScopeId = n => (SummaryTablevue_type_template_id_34aa3975_scoped_true_pushScopeId("data-v-34aa3975"), n = n(), SummaryTablevue_type_template_id_34aa3975_scoped_true_popScopeId(), n);
+const SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_1 = {
   class: "tableContainer"
 };
-const SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_2 = {
+const SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_2 = {
   class: "header"
 };
-const SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_3 = {
+const SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_3 = {
   key: 0
 };
-const SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_4 = {
+const SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_4 = {
   key: 1
 };
-const SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_5 = {
+const SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_5 = {
   key: 2
 };
-function SummaryTablevue_type_template_id_754eab28_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_1, [createBaseVNode("table", null, [createBaseVNode("tr", SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_2, [createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.category), 1)]), createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.numeric), 1)])]), (openBlock(true), createElementBlock(Fragment, null, renderList($data.tableData, (row, index) => {
+function SummaryTablevue_type_template_id_34aa3975_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_1, [createBaseVNode("table", null, [createBaseVNode("tr", SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_2, [createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.category), 1)]), createBaseVNode("th", null, [createBaseVNode("p", null, toDisplayString($data.numeric), 1)])]), (openBlock(true), createElementBlock(Fragment, null, renderList($data.tableData, (row, index) => {
     return openBlock(), createElementBlock("tr", {
       key: index
-    }, [createBaseVNode("td", null, [createBaseVNode("p", null, toDisplayString(row['category']), 1)]), createBaseVNode("td", null, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_3, toDisplayString(row['count']), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_4, toDisplayString($data.d3.format(".0%")(row['percent'])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_754eab28_scoped_true_hoisted_5, toDisplayString(row['count']) + " (" + toDisplayString($data.d3.format(".0%")(row['percent'])) + ")", 1)) : createCommentVNode("", true)])]);
+    }, [createBaseVNode("td", null, [createBaseVNode("p", null, toDisplayString(row['category']), 1)]), createBaseVNode("td", null, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_3, toDisplayString(row['count']), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_4, toDisplayString($data.d3.format(".0%")(row['percent'])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", SummaryTablevue_type_template_id_34aa3975_scoped_true_hoisted_5, toDisplayString(row['count']) + " (" + toDisplayString($data.d3.format(".0%")(row['percent'])) + ")", 1)) : createCommentVNode("", true)])]);
   }), 128))])]);
 }
-;// ./src/components/Tables/SummaryTable.vue?vue&type=template&id=754eab28&scoped=true
+;// ./src/components/Tables/SummaryTable.vue?vue&type=template&id=34aa3975&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=script&lang=js
 
@@ -72079,10 +72098,11 @@ function SummaryTablevue_type_template_id_754eab28_scoped_true_render(_ctx, _cac
       }
     }
 
-    // Add a total row to the counts array that takes the sum of the counts
+    // Add a total row. Means, minimums and maximums can't be added up, so theirs is worked out from all the records.
+    const has_sum = this.parameters.is_count || this.parameters.numeric_field == '' || isAdditive(this.parameters.aggregation_function);
     countsArray.push({
-      category: this.module.tt("table_total"),
-      count: sum(countsArray, d => d.count),
+      category: this.module.tt(has_sum ? "table_total" : "table_overall"),
+      count: has_sum ? sum(countsArray, d => d.count) : aggregateAll(filteredReport, this.parameters.aggregation_function, barHeightFunction) ?? 0,
       percent: 1
     });
 
@@ -72102,10 +72122,10 @@ function SummaryTablevue_type_template_id_754eab28_scoped_true_render(_ctx, _cac
 });
 ;// ./src/components/Tables/SummaryTable.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=754eab28&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=34aa3975&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=754eab28&scoped=true&lang=css
+;// ./src/components/Tables/SummaryTable.vue?vue&type=style&index=0&id=34aa3975&scoped=true&lang=css
 
 ;// ./src/components/Tables/SummaryTable.vue
 
@@ -72115,86 +72135,86 @@ function SummaryTablevue_type_template_id_754eab28_scoped_true_render(_ctx, _cac
 ;
 
 
-const SummaryTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SummaryTablevue_type_script_lang_js, [['render',SummaryTablevue_type_template_id_754eab28_scoped_true_render],['__scopeId',"data-v-754eab28"]])
+const SummaryTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SummaryTablevue_type_script_lang_js, [['render',SummaryTablevue_type_template_id_34aa3975_scoped_true_render],['__scopeId',"data-v-34aa3975"]])
 
 /* harmony default export */ var SummaryTable = (SummaryTable_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=template&id=28285bc4&scoped=true
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=template&id=41c14635&scoped=true
 
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_withScopeId = n => (pushScopeId("data-v-28285bc4"), n = n(), popScopeId(), n);
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_1 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_withScopeId = n => (pushScopeId("data-v-41c14635"), n = n(), popScopeId(), n);
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_1 = {
   class: "AG-cross-tab"
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_2 = /*#__PURE__*/CrosstabTablevue_type_template_id_28285bc4_scoped_true_withScopeId(() => /*#__PURE__*/createBaseVNode("th", null, null, -1));
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_3 = ["colspan"];
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_4 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_2 = /*#__PURE__*/CrosstabTablevue_type_template_id_41c14635_scoped_true_withScopeId(() => /*#__PURE__*/createBaseVNode("th", null, null, -1));
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_3 = ["colspan"];
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_4 = {
   class: "header"
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_5 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_5 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_6 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_6 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_7 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_7 = {
   key: 2
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_8 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_8 = {
   class: "column-total"
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_9 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_9 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_10 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_10 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_11 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_11 = {
   key: 2
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_12 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_12 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_13 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_13 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_14 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_14 = {
   key: 2
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_15 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_15 = {
   class: "grand-total"
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_16 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_16 = {
   key: 0
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_17 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_17 = {
   key: 1
 };
-const CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_18 = {
+const CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_18 = {
   key: 2
 };
-function CrosstabTablevue_type_template_id_28285bc4_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", null, [createBaseVNode("table", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_1, [createBaseVNode("tr", null, [CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_2, createBaseVNode("th", {
+function CrosstabTablevue_type_template_id_41c14635_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", null, [createBaseVNode("table", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_1, [createBaseVNode("tr", null, [CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_2, createBaseVNode("th", {
     class: "header",
     colspan: $data.column_categories.length
-  }, toDisplayString($data.category_two), 9, CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_3)]), createBaseVNode("tr", null, [createBaseVNode("th", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_4, toDisplayString($data.category_one), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
+  }, toDisplayString($data.category_two), 9, CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_3)]), createBaseVNode("tr", null, [createBaseVNode("th", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_4, toDisplayString($data.category_one), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
     return openBlock(), createElementBlock("td", {
       key: index
     }, toDisplayString($data.choices_two[category]), 1);
-  }), 128)), createBaseVNode("th", null, toDisplayString($options.module.tt('table_total')), 1)]), (openBlock(true), createElementBlock(Fragment, null, renderList($data.tableData, (row, row_categories, index) => {
+  }), 128)), createBaseVNode("th", null, toDisplayString($data.total_label), 1)]), (openBlock(true), createElementBlock(Fragment, null, renderList($data.tableData, (row, row_categories, index) => {
     return openBlock(), createElementBlock("tr", {
       key: index
     }, [createBaseVNode("td", null, [createBaseVNode("p", null, toDisplayString($data.choices_one[row_categories]), 1)]), (openBlock(true), createElementBlock(Fragment, null, renderList(row, (value, column) => {
       return openBlock(), createElementBlock("td", {
         key: column
-      }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_5, toDisplayString(value[1].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_6, toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_7, toDisplayString(value[1].value) + " (" + toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
-    }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_8, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_9, toDisplayString($data.totalColumn[row_categories].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_10, toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_11, toDisplayString($data.totalColumn[row_categories].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)])]);
-  }), 128)), createBaseVNode("tr", null, [createBaseVNode("th", null, toDisplayString($options.module.tt('table_total')), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
+      }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_5, toDisplayString(value[1].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_6, toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_7, toDisplayString(value[1].value) + " (" + toDisplayString($data.d3.format(".0%")(value[1][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
+    }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_8, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_9, toDisplayString($data.totalColumn[row_categories].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_10, toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_11, toDisplayString($data.totalColumn[row_categories].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalColumn[row_categories][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)])]);
+  }), 128)), createBaseVNode("tr", null, [createBaseVNode("th", null, toDisplayString($data.total_label), 1), (openBlock(true), createElementBlock(Fragment, null, renderList($data.column_categories, (category, index) => {
     return openBlock(), createElementBlock("td", {
       class: "row-total",
       key: index
-    }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_12, toDisplayString($data.totalRow[category].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_13, toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_14, toDisplayString($data.totalRow[category].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
-  }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_15, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_16, toDisplayString($data.grandTotal), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_17, toDisplayString($data.d3.format(".0%")(1)), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_28285bc4_scoped_true_hoisted_18, toDisplayString($data.grandTotal) + " (" + toDisplayString($data.d3.format(".0%")(1)) + ")", 1)) : createCommentVNode("", true)])])])]);
+    }, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_12, toDisplayString($data.totalRow[category].value), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_13, toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_14, toDisplayString($data.totalRow[category].value) + " (" + toDisplayString($data.d3.format(".0%")($data.totalRow[category][$data.attributeType])) + ")", 1)) : createCommentVNode("", true)]);
+  }), 128)), createBaseVNode("td", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_15, [$data.percents_or_totals == 'totals' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_16, toDisplayString($data.grandTotal), 1)) : $data.percents_or_totals == 'percents' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_17, toDisplayString($data.d3.format(".0%")(1)), 1)) : $data.percents_or_totals == 'both' ? (openBlock(), createElementBlock("p", CrosstabTablevue_type_template_id_41c14635_scoped_true_hoisted_18, toDisplayString($data.grandTotal) + " (" + toDisplayString($data.d3.format(".0%")(1)) + ")", 1)) : createCommentVNode("", true)])])])]);
 }
-;// ./src/components/Tables/CrosstabTable.vue?vue&type=template&id=28285bc4&scoped=true
+;// ./src/components/Tables/CrosstabTable.vue?vue&type=template&id=41c14635&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=script&lang=js
 
@@ -72401,6 +72421,24 @@ function CrosstabTablevue_type_template_id_28285bc4_scoped_true_render(_ctx, _ca
         totalPercent: columnTotal / total
       };
     }
+    var grandTotal = total;
+
+    // Means, minimums and maximums can't be added up, so their totals are worked out from the records
+    // in that row, column or the whole table. The percents still use the sums above.
+    const has_sum = this.parameters.is_count || this.parameters.numeric_field == '' || isAdditive(this.parameters.aggregation_function);
+    if (!has_sum) {
+      const field_one = this.parameters.categorical_field_one;
+      const field_two = this.parameters.categorical_field_two;
+      const shown = filteredReport.filter(d => rows.has(d[field_one]) && columns.has(d[field_two]));
+      const overall = report => aggregateAll(report, this.parameters.aggregation_function, barHeightFunction) ?? 0;
+      for (const row of rows) {
+        totalColumn[row].value = overall(shown.filter(d => d[field_one] === row)).toLocaleString();
+      }
+      for (const column of columns) {
+        totalRow[column].value = overall(shown.filter(d => d[field_two] === column)).toLocaleString();
+      }
+      grandTotal = overall(shown);
+    }
     var row_column_or_table = this.parameters.row_column_or_table;
     var attributeType = 'totalPercent';
     if (row_column_or_table == 'row') {
@@ -72419,7 +72457,8 @@ function CrosstabTablevue_type_template_id_28285bc4_scoped_true_render(_ctx, _ca
       attributeType: attributeType,
       totalRow: totalRow,
       totalColumn: totalColumn,
-      grandTotal: total.toLocaleString(),
+      grandTotal: grandTotal.toLocaleString(),
+      total_label: this.module.tt(has_sum ? "table_total" : "table_overall"),
       choices_one: choices_one,
       choices_two: choices_two
     };
@@ -72432,10 +72471,10 @@ function CrosstabTablevue_type_template_id_28285bc4_scoped_true_render(_ctx, _ca
 });
 ;// ./src/components/Tables/CrosstabTable.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=28285bc4&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=41c14635&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=28285bc4&scoped=true&lang=css
+;// ./src/components/Tables/CrosstabTable.vue?vue&type=style&index=0&id=41c14635&scoped=true&lang=css
 
 ;// ./src/components/Tables/CrosstabTable.vue
 
@@ -72445,7 +72484,7 @@ function CrosstabTablevue_type_template_id_28285bc4_scoped_true_render(_ctx, _ca
 ;
 
 
-const CrosstabTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CrosstabTablevue_type_script_lang_js, [['render',CrosstabTablevue_type_template_id_28285bc4_scoped_true_render],['__scopeId',"data-v-28285bc4"]])
+const CrosstabTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CrosstabTablevue_type_script_lang_js, [['render',CrosstabTablevue_type_template_id_41c14635_scoped_true_render],['__scopeId',"data-v-41c14635"]])
 
 /* harmony default export */ var CrosstabTable = (CrosstabTable_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableComponent.vue?vue&type=script&lang=js

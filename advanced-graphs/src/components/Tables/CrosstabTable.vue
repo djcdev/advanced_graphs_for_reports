@@ -12,7 +12,7 @@
                 <td v-for="(category, index) in column_categories" :key="index">
                     {{ choices_two[category] }}
                 </td>
-                <th>{{module.tt('table_total')}}</th>
+                <th>{{ total_label }}</th>
             </tr>
             <tr v-for="(row, row_categories, index) in tableData" :key="index">
                 <td>
@@ -32,7 +32,7 @@
             </tr>
             <!-- Total Row -->
             <tr>
-                <th>{{module.tt('table_total')}}</th>
+                <th>{{ total_label }}</th>
                 <td class="row-total" v-for="(category, index) in column_categories" :key="index">
                     <p v-if="percents_or_totals == 'totals'">{{ totalRow[category].value }}</p>
                     <p v-else-if="percents_or_totals == 'percents'">{{ d3.format(".0%")(totalRow[category][attributeType]) }}</p>
@@ -53,7 +53,7 @@
     import * as d3 from "d3";
 
     import { parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, sortSetByArrayOrder, cleanLabel } from "@/utils.js";
-    import { rollupNumeric } from '@/aggregate.js';
+    import { rollupNumeric, isAdditive, aggregateAll } from '@/aggregate.js';
 
     export default {
         name: "CrosstabTable",
@@ -236,6 +236,26 @@
                 totalRow[column] = {value: columnTotal.toLocaleString(), rowPercent: columnTotal / total, columnPercent: 1, totalPercent: columnTotal / total};
             }
 
+            var grandTotal = total;
+
+            // Means, minimums and maximums can't be added up, so their totals are worked out from the records
+            // in that row, column or the whole table. The percents still use the sums above.
+            const has_sum = this.parameters.is_count || this.parameters.numeric_field == '' || isAdditive(this.parameters.aggregation_function);
+            if (!has_sum) {
+                const field_one = this.parameters.categorical_field_one;
+                const field_two = this.parameters.categorical_field_two;
+                const shown = filteredReport.filter(d => rows.has(d[field_one]) && columns.has(d[field_two]));
+                const overall = report => aggregateAll(report, this.parameters.aggregation_function, barHeightFunction) ?? 0;
+
+                for (const row of rows) {
+                    totalColumn[row].value = overall(shown.filter(d => d[field_one] === row)).toLocaleString();
+                }
+                for (const column of columns) {
+                    totalRow[column].value = overall(shown.filter(d => d[field_two] === column)).toLocaleString();
+                }
+                grandTotal = overall(shown);
+            }
+
             var row_column_or_table = this.parameters.row_column_or_table;
             var attributeType = 'totalPercent';
             if (row_column_or_table == 'row') {
@@ -255,7 +275,8 @@
                 attributeType: attributeType,
                 totalRow: totalRow,
                 totalColumn: totalColumn,
-                grandTotal: total.toLocaleString(),
+                grandTotal: grandTotal.toLocaleString(),
+                total_label: this.module.tt(has_sum ? "table_total" : "table_overall"),
                 choices_one: choices_one,
                 choices_two: choices_two,
             }

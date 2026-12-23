@@ -1,5 +1,6 @@
 // aggregate.js
 import * as d3 from 'd3';
+import { SOURCE_ROW } from './utils.js';
 
 // Groups rows by the given keys and applies a d3 function ('count', 'sum', 'mean', 'min' or 'max') to a value.
 // Report values are strings, and d3.min/d3.max compare strings as text ("9" > "10"), so they are converted
@@ -11,4 +12,16 @@ export function rollupNumeric(rows, aggregation_function, getValue, ...keys) {
         return text === '' ? NaN : Number(text);
     };
     return d3.rollup(rows.filter(row => Number.isFinite(toNumber(row))), group => d3[aggregation_function](group, toNumber), ...keys);
+}
+
+// Results of these functions can't be added together: the sum of two means is not a mean of anything
+export function isAdditive(aggregation_function) {
+    return !['mean', 'min', 'max'].includes(aggregation_function);
+}
+
+// Applies a d3 function to all the rows as one group. Returns undefined if none of them has a number.
+// A record with several checkbox choices ticked has a row for each of them, but is only used once here.
+export function aggregateAll(rows, aggregation_function, getValue) {
+    const unique = [...new Map(rows.map(row => [row[SOURCE_ROW] || row, row])).values()];
+    return rollupNumeric(unique, aggregation_function, getValue, () => '').get('');
 }
