@@ -20,7 +20,7 @@
                     :values="['truncate', 'wrap', 'none']"
                     :labels="[module.tt('grouped_truncate'), module.tt('grouped_wrap'), module.tt('grouped_none')]"
                     :defaultValue="'none'"
-                    @update:modelValue="updateBarLabelWrap"
+                    @update:modelValue="updateBarLabelLimit"
                 ></radio-component>
             </label>
             <label>{{module.tt("grouped_x_label_length")}}:<input ref="color_label_length" type="range" min="0" max="50" v-model.number="color_label_length" @input="updateParameters" /></label>
@@ -33,7 +33,7 @@
                     :values="['truncate', 'wrap', 'none']"
                     :labels="[module.tt('grouped_truncate'), module.tt('grouped_wrap'), module.tt('grouped_none')]"
                     :defaultValue="'none'"
-                    @update:modelValue="updateGroupLabelWrap"
+                    @update:modelValue="updateGroupLabelLimit"
                 ></radio-component>
             </label>
             <label>{{module.tt("grouped_color_label_length")}}:<input ref="x_label_length" type="range" min="0" max="50" v-model.number="x_label_length" @input="updateParameters" /></label>
@@ -74,11 +74,11 @@
     import { rollupNumeric } from '@/aggregate.js';
     import * as d3 from 'd3'; 
     import RadioComponent from '@/components/RadioComponent.vue';
-    import { getPlotWidth, getWrapSettings, labelWrapMixin } from '@/labelWrap.js';
+    import { getPlotWidth, getLimitSettings, labelLimitMixin } from '@/labelLimit.js';
 
     export default {
         name: "GroupedBarGraphOptions",
-        mixins: [labelWrapMixin],
+        mixins: [labelLimitMixin],
         components: {
             RadioComponent,
         },
@@ -264,10 +264,11 @@
         },
         methods: {
             // The labels under the bars. Their length is color_label_length: the names of these settings are swapped.
-            updateBarLabelWrap() {
-                this.changeWrap('color_tick_limit', () => {
-                    const settings = getWrapSettings({
+            updateBarLabelLimit() {
+                this.changeLimit('color_tick_limit', () => {
+                    const settings = getLimitSettings({
                         ...this.$data,
+                        x_label_limit: this.color_tick_limit,
                         x_labels: this.bar_labels,
                         x_label_length: this.color_label_length,
                         // The bars of a group are a little closer together than its share of the graph
@@ -280,9 +281,9 @@
                 });
             },
             // The names of the groups, above the bars
-            updateGroupLabelWrap() {
-                this.changeWrap('x_label_limit', () => {
-                    const settings = getWrapSettings({
+            updateGroupLabelLimit() {
+                this.changeLimit('x_label_limit', () => {
+                    const settings = getLimitSettings({
                         ...this.$data,
                         x_labels: this.group_labels,
                         x_label_size: this.color_label_size,

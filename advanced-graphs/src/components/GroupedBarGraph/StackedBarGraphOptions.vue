@@ -20,7 +20,7 @@
                     :values="['truncate', 'wrap', 'none']"
                     :labels="[module.tt('stacked_truncate'), module.tt('stacked_wrap'), module.tt('stacked_none')]"
                     :defaultValue="'none'"
-                    @update:modelValue="updateLabelWrap"
+                    @update:modelValue="updateLabelLimit"
                 ></radio-component>
             </label>
             <label>{{module.tt("stacked_x_label_length")}}:<input ref="x_label_length" type="range" min="0" max="50" v-model.number="x_label_length" @input="updateParameters" /></label>
@@ -60,11 +60,11 @@
     import { rollupNumeric } from '@/aggregate.js';
     import * as d3 from 'd3'; 
     import RadioComponent from '@/components/RadioComponent.vue';
-    import { labelWrapMixin } from '@/labelWrap.js';
+    import { labelLimitMixin } from '@/labelLimit.js';
 
     export default {
         name: "StackedBarGraphOptions",
-        mixins: [labelWrapMixin],
+        mixins: [labelLimitMixin],
         components: {
             RadioComponent,
         },
