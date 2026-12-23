@@ -45,22 +45,6 @@
                       :fields="report_fields_by_repeat_instrument[formData.instrument].fields"
                   ></scatter-field-selector>
               </helpful-parameter>
-              <!-- NA Numeric -->
-              <helpful-parameter
-                  v-if="formData.numeric_field !== null 
-                    && typeof formData.numeric_field === 'string' 
-                    && formData.is_count != true"
-                  :label-text="module.tt('scatter_na_numeric')"
-                  :help-text="module.tt('scatter_na_numeric_help')"
-              >
-                <radio-component
-                        v-model="formData.na_numeric"
-                        :name="'na_numeric'"
-                        :values="['drop', 'replace']"
-                        :defaultValue="'drop'"
-                        :labels="[module.tt('scatter_drop'), module.tt('scatter_replace')]"
-                    ></radio-component> 
-              </helpful-parameter>
               <!-- Dots or Lines -->
               <helpful-parameter
                   v-if="formData.numeric_field !== null 

@@ -69499,24 +69499,24 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
 const LikertGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphvue_type_script_lang_js, [['render',LikertGraphvue_type_template_id_93466964_scoped_true_render],['__scopeId',"data-v-93466964"]])
 
 /* harmony default export */ var LikertGraph = (LikertGraph_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=1c36a4fa&scoped=true
-/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=e8a52a36&scoped=true
+/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_popScopeId;
 
-const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_withScopeId = n => (ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_pushScopeId("data-v-1c36a4fa"), n = n(), ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_popScopeId(), n);
-const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_1 = {
+const ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_withScopeId = n => (ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_pushScopeId("data-v-e8a52a36"), n = n(), ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_popScopeId(), n);
+const ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_1 = {
   key: 0
 };
-const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_2 = {
+const ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_3 = {
+const ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_4 = {
+const ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_scatter_field_selector = resolveComponent("scatter-field-selector");
@@ -69526,7 +69526,7 @@ function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -69544,7 +69544,7 @@ function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _
       "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
     }, null, 512), [[vModelText, $data.formData.description]])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_2, [createBaseVNode("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_2, [createBaseVNode("div", ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('scatter_field_x'),
     "help-text": $options.module.tt('scatter_field_help')
   }, {
@@ -69554,7 +69554,7 @@ function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _
       fields: $options.report_fields_by_repeat_instrument[$data.formData.instrument].fields
     }, null, 8, ["modelValue", "fields"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('scatter_field_y'),
     "help-text": $options.module.tt('scatter_field_help')
   }, {
@@ -69566,26 +69566,12 @@ function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _
     _: 1
   }, 8, ["label-text", "help-text"]), $data.formData.numeric_field !== null && typeof $data.formData.numeric_field === 'string' && $data.formData.is_count != true ? (openBlock(), createBlock(_component_helpful_parameter, {
     key: 0,
-    "label-text": $options.module.tt('scatter_na_numeric'),
-    "help-text": $options.module.tt('scatter_na_numeric_help')
-  }, {
-    default: withCtx(() => [createVNode(_component_radio_component, {
-      modelValue: $data.formData.na_numeric,
-      "onUpdate:modelValue": _cache[5] || (_cache[5] = $event => $data.formData.na_numeric = $event),
-      name: 'na_numeric',
-      values: ['drop', 'replace'],
-      defaultValue: 'drop',
-      labels: [$options.module.tt('scatter_drop'), $options.module.tt('scatter_replace')]
-    }, null, 8, ["modelValue", "labels"])]),
-    _: 1
-  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true), $data.formData.numeric_field !== null && typeof $data.formData.numeric_field === 'string' && $data.formData.is_count != true ? (openBlock(), createBlock(_component_helpful_parameter, {
-    key: 1,
     "label-text": $options.module.tt('scatter_type'),
     "help-text": $options.module.tt('scatter_type_help')
   }, {
     default: withCtx(() => [createVNode(_component_radio_component, {
       modelValue: $data.formData.scatter_type,
-      "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => $data.formData.scatter_type = $event),
+      "onUpdate:modelValue": _cache[5] || (_cache[5] = $event => $data.formData.scatter_type = $event),
       name: 'scatter_type',
       values: ['dots', 'dots_lines'],
       defaultValue: 'dots',
@@ -69598,12 +69584,12 @@ function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _
   }, {
     default: withCtx(() => [createVNode(_component_palette_selector, {
       modelValue: $data.formData.palette_brewer,
-      "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => $data.formData.palette_brewer = $event)
+      "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => $data.formData.palette_brewer = $event)
     }, null, 8, ["modelValue"])]),
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=1c36a4fa&scoped=true
+;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=e8a52a36&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterFieldSelector.vue?vue&type=template&id=09712275&scoped=true
 /* unused harmony import specifier */ var ScatterFieldSelectorvue_type_template_id_09712275_scoped_true_pushScopeId;
@@ -69804,10 +69790,10 @@ const ScatterFieldSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.
 });
 ;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=1c36a4fa&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=e8a52a36&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=1c36a4fa&scoped=true&lang=css
+;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=e8a52a36&scoped=true&lang=css
 
 ;// ./src/components/ScatterPlot/ScatterPlotForm.vue
 
@@ -69817,35 +69803,35 @@ const ScatterFieldSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.
 ;
 
 
-const ScatterPlotForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotFormvue_type_script_lang_js, [['render',ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render],['__scopeId',"data-v-1c36a4fa"]])
+const ScatterPlotForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotFormvue_type_script_lang_js, [['render',ScatterPlotFormvue_type_template_id_e8a52a36_scoped_true_render],['__scopeId',"data-v-e8a52a36"]])
 
 /* harmony default export */ var ScatterPlotForm = (ScatterPlotForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=d7d27596&scoped=true
-/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_d7d27596_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_d7d27596_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=4f223c5c&scoped=true
+/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_4f223c5c_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var ScatterPlotvue_type_template_id_4f223c5c_scoped_true_popScopeId;
 
-const ScatterPlotvue_type_template_id_d7d27596_scoped_true_withScopeId = n => (ScatterPlotvue_type_template_id_d7d27596_scoped_true_pushScopeId("data-v-d7d27596"), n = n(), ScatterPlotvue_type_template_id_d7d27596_scoped_true_popScopeId(), n);
-const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_1 = {
+const ScatterPlotvue_type_template_id_4f223c5c_scoped_true_withScopeId = n => (ScatterPlotvue_type_template_id_4f223c5c_scoped_true_pushScopeId("data-v-4f223c5c"), n = n(), ScatterPlotvue_type_template_id_4f223c5c_scoped_true_popScopeId(), n);
+const ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_2 = {
+const ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_3 = {
+const ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_4 = {
+const ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function ScatterPlotvue_type_template_id_d7d27596_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_1, [createBaseVNode("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_3, null, 512), createBaseVNode("div", ScatterPlotvue_type_template_id_d7d27596_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function ScatterPlotvue_type_template_id_4f223c5c_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_1, [createBaseVNode("div", ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_3, null, 512), createBaseVNode("div", ScatterPlotvue_type_template_id_4f223c5c_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=d7d27596&scoped=true
+;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=4f223c5c&scoped=true
 
 ;// ./node_modules/@observablehq/plot/src/marks/dot.js
 /* unused harmony import specifier */ var dot_identity;
@@ -70679,7 +70665,6 @@ const ScatterPlotOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
 
 
 
-
 //import * as d3Force from 'd3-force';
 // import {PieChart} from "@d3/pie-chart";
 // import {parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString} from '@/utils';
@@ -70818,30 +70803,8 @@ function sortValuesByDate(xValues, yValues) {
 
       var filteredReport = this_report;
 
-      // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
-      if (parameters.na_category == 'drop') {
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field] != '';
-        });
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field_y] != '';
-        });
-      }
-
-      // If there are some NA entries for the category in the filtered report
-      if (filteredReport.some(d => d[parameters.numeric_field] == ""))
-        // Add an NA category to choices
-        choices[""] = this.module.tt("na");
-
-      // If we are using a numeric field and na_numeric is set to drop filter out the rows with missing values for the field specified by the numeric parameter
-      if (!parameters.is_count && parameters.numeric_field != '' && parameters.na_numeric == 'drop') {
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field] != '';
-        });
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field_y] != '';
-        });
-      }
+      // A point needs both values, so leave out rows where either is blank
+      filteredReport = filteredReport.filter(d => d[parameters.numeric_field] !== '' && d[parameters.numeric_field_y] !== '');
 
       //var barHeightFunction = function ( d) { return d[parameters.numeric_field]; };
 
@@ -71123,10 +71086,10 @@ function sortValuesByDate(xValues, yValues) {
 });
 ;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=d7d27596&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=4f223c5c&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=d7d27596&scoped=true&lang=css
+;// ./src/components/ScatterPlot/ScatterPlot.vue?vue&type=style&index=0&id=4f223c5c&scoped=true&lang=css
 
 ;// ./src/components/ScatterPlot/ScatterPlot.vue
 
@@ -71136,7 +71099,7 @@ function sortValuesByDate(xValues, yValues) {
 ;
 
 
-const ScatterPlot_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotvue_type_script_lang_js, [['render',ScatterPlotvue_type_template_id_d7d27596_scoped_true_render],['__scopeId',"data-v-d7d27596"]])
+const ScatterPlot_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotvue_type_script_lang_js, [['render',ScatterPlotvue_type_template_id_4f223c5c_scoped_true_render],['__scopeId',"data-v-4f223c5c"]])
 
 /* harmony default export */ var ScatterPlot = (ScatterPlot_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=template&id=fd484df8&scoped=true
@@ -74117,24 +74080,24 @@ const UniqueLocationIdentifier_exports_ = /*#__PURE__*/(0,exportHelper/* default
 const MapsForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapsFormvue_type_script_lang_js, [['render',MapsFormvue_type_template_id_8fedc00a_scoped_true_render],['__scopeId',"data-v-8fedc00a"]])
 
 /* harmony default export */ var MapsForm = (MapsForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=7c598bb4&scoped=true
-/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=361ad237&scoped=true
+/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_361ad237_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_361ad237_scoped_true_popScopeId;
 
-const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_withScopeId = n => (NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_pushScopeId("data-v-7c598bb4"), n = n(), NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_popScopeId(), n);
-const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_1 = {
+const NetworkGraphFormvue_type_template_id_361ad237_scoped_true_withScopeId = n => (NetworkGraphFormvue_type_template_id_361ad237_scoped_true_pushScopeId("data-v-361ad237"), n = n(), NetworkGraphFormvue_type_template_id_361ad237_scoped_true_popScopeId(), n);
+const NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_1 = {
   key: 0
 };
-const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_2 = {
+const NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_3 = {
+const NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_4 = {
+const NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function NetworkGraphFormvue_type_template_id_361ad237_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_radio_component = resolveComponent("radio-component");
@@ -74144,7 +74107,7 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -74175,7 +74138,7 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
       labels: [$options.module.tt('network_graph')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_2, [createBaseVNode("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_2, [createBaseVNode("div", NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('numeric_field_x'),
     "help-text": $options.module.tt('numeric_field_help')
   }, {
@@ -74185,7 +74148,7 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
       fields: $options.report_fields_by_repeat_instrument[$data.formData.instrument].fields
     }, null, 8, ["modelValue", "fields"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_361ad237_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('numeric_field_y'),
     "help-text": $options.module.tt('numeric_field_help')
   }, {
@@ -74195,36 +74158,18 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
       fields: $options.report_fields_by_repeat_instrument[$data.formData.instrument].fields
     }, null, 8, ["modelValue", "fields"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), $data.formData.numeric_field !== null && typeof $data.formData.numeric_field === 'string' && $data.formData.is_count != true ? (openBlock(), createBlock(_component_helpful_parameter, {
-    key: 0,
-    "label-text": $options.module.tt('na_numeric'),
-    "help-text": $options.module.tt('na_numeric_help')
-  }, {
-    default: withCtx(() => [createVNode(_component_radio_component, {
-      modelValue: $data.formData.na_numeric,
-      "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => $data.formData.na_numeric = $event),
-      name: 'na_numeric',
-      values: ['drop', 'replace'],
-      defaultValue: 'drop',
-      labels: [$options.module.tt('drop'), $options.module.tt('replace')]
-    }, null, 8, ["modelValue", "labels"]), $data.formData.na_numeric === 'replace' ? withDirectives((openBlock(), createElementBlock("input", {
-      key: 0,
-      type: "number",
-      "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => $data.formData.na_numeric_value = $event)
-    }, null, 512)), [[vModelText, $data.formData.na_numeric_value]]) : createCommentVNode("", true)]),
-    _: 1
-  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('palette'),
     "help-text": $options.module.tt('palette_help')
   }, {
     default: withCtx(() => [createVNode(_component_palette_selector, {
       modelValue: $data.formData.palette_brewer,
-      "onUpdate:modelValue": _cache[8] || (_cache[8] = $event => $data.formData.palette_brewer = $event)
+      "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => $data.formData.palette_brewer = $event)
     }, null, 8, ["modelValue"])]),
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=7c598bb4&scoped=true
+;// ./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=361ad237&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=script&lang=js
 
@@ -74276,11 +74221,6 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
       // If any of the required fields are not selected, return false
       if (!instrument_selected || !graph_type_selected || !numeric_field_selected || !numeric_field_y_selected) {
         //|| !unused_categories_selected) {
-        return false;
-      }
-
-      // If na_numeric is replace, but no value is provided, return false
-      if (this.formData.na_numeric === 'replace' && !this.formData.na_numeric_value) {
         return false;
       }
 
@@ -74342,10 +74282,10 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
 });
 ;// ./src/components/Network/NetworkGraphForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=7c598bb4&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=361ad237&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=7c598bb4&scoped=true&lang=css
+;// ./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=361ad237&scoped=true&lang=css
 
 ;// ./src/components/Network/NetworkGraphForm.vue
 
@@ -74355,35 +74295,35 @@ function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, 
 ;
 
 
-const NetworkGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphFormvue_type_script_lang_js, [['render',NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render],['__scopeId',"data-v-7c598bb4"]])
+const NetworkGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphFormvue_type_script_lang_js, [['render',NetworkGraphFormvue_type_template_id_361ad237_scoped_true_render],['__scopeId',"data-v-361ad237"]])
 
 /* harmony default export */ var NetworkGraphForm = (NetworkGraphForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=template&id=1cdc34d7&scoped=true
-/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=template&id=53c32690&scoped=true
+/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_53c32690_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var NetworkGraphvue_type_template_id_53c32690_scoped_true_popScopeId;
 
-const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_withScopeId = n => (NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_pushScopeId("data-v-1cdc34d7"), n = n(), NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_popScopeId(), n);
-const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_1 = {
+const NetworkGraphvue_type_template_id_53c32690_scoped_true_withScopeId = n => (NetworkGraphvue_type_template_id_53c32690_scoped_true_pushScopeId("data-v-53c32690"), n = n(), NetworkGraphvue_type_template_id_53c32690_scoped_true_popScopeId(), n);
+const NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_2 = {
+const NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_3 = {
+const NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_4 = {
+const NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_1, [createBaseVNode("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_3, null, 512), createBaseVNode("div", NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function NetworkGraphvue_type_template_id_53c32690_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_1, [createBaseVNode("div", NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_3, null, 512), createBaseVNode("div", NetworkGraphvue_type_template_id_53c32690_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Network/NetworkGraph.vue?vue&type=template&id=1cdc34d7&scoped=true
+;// ./src/components/Network/NetworkGraph.vue?vue&type=template&id=53c32690&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphOptions.vue?vue&type=template&id=13ec2f37&scoped=true
 /* unused harmony import specifier */ var NetworkGraphOptionsvue_type_template_id_13ec2f37_scoped_true_pushScopeId;
@@ -74744,7 +74684,6 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
 
 
 
-
 //import * as d3Force from 'd3-force';
 // import {PieChart} from "@d3/pie-chart";
 // import {parseChoicesOrCalculations, isCheckboxField, getCheckboxReport, getFieldLabel, wrapString, truncateString} from '@/utils';
@@ -74820,30 +74759,8 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
 
       var filteredReport = this_report;
 
-      // If na_category is 'drop', filter out the rows with missing values for the field specified by the category parameter
-      if (parameters.na_category == 'drop') {
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field] != '';
-        });
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field_y] != '';
-        });
-      }
-
-      // If there are some NA entries for the category in the filtered report
-      if (filteredReport.some(d => d[parameters.numeric_field] == ""))
-        // Add an NA category to choices
-        choices[""] = this.module.tt("na");
-
-      // If we are using a numeric field and na_numeric is set to drop filter out the rows with missing values for the field specified by the numeric parameter
-      if (!parameters.is_count && parameters.numeric_field != '' && parameters.na_numeric == 'drop') {
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field] != '';
-        });
-        filteredReport = filteredReport.filter(function (d) {
-          return d[parameters.numeric_field_y] != '';
-        });
-      }
+      // A link needs both values, so leave out rows where either is blank
+      filteredReport = filteredReport.filter(d => d[parameters.numeric_field] !== '' && d[parameters.numeric_field_y] !== '');
 
       //var barHeightFunction = function ( d) { return d[parameters.numeric_field]; };
 
@@ -75195,10 +75112,10 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
 });
 ;// ./src/components/Network/NetworkGraph.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=1cdc34d7&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=53c32690&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=1cdc34d7&scoped=true&lang=css
+;// ./src/components/Network/NetworkGraph.vue?vue&type=style&index=0&id=53c32690&scoped=true&lang=css
 
 ;// ./src/components/Network/NetworkGraph.vue
 
@@ -75208,7 +75125,7 @@ const NetworkGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A
 ;
 
 
-const NetworkGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphvue_type_script_lang_js, [['render',NetworkGraphvue_type_template_id_1cdc34d7_scoped_true_render],['__scopeId',"data-v-1cdc34d7"]])
+const NetworkGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphvue_type_script_lang_js, [['render',NetworkGraphvue_type_template_id_53c32690_scoped_true_render],['__scopeId',"data-v-53c32690"]])
 
 /* harmony default export */ var NetworkGraph = (NetworkGraph_exports_);
 ;// ./src/components/GraphTypes.js

@@ -58,23 +58,6 @@
                       :fields="report_fields_by_repeat_instrument[formData.instrument].fields"
                   ></numeric-field-selector>
               </helpful-parameter>
-              <!-- NA Numeric -->
-              <helpful-parameter
-                  v-if="formData.numeric_field !== null
-                    && typeof formData.numeric_field === 'string'
-                    && formData.is_count != true"
-                  :label-text="module.tt('na_numeric')"
-                  :help-text="module.tt('na_numeric_help')"
-              >
-                <radio-component
-                        v-model="formData.na_numeric"
-                        :name="'na_numeric'"
-                        :values="['drop', 'replace']"
-                        :defaultValue="'drop'"
-                        :labels="[module.tt('drop'), module.tt('replace')]"
-                    ></radio-component>
-                <input type="number" v-if="formData.na_numeric === 'replace'" v-model="formData.na_numeric_value" />
-              </helpful-parameter>
                <!-- Palette -->
               <helpful-parameter
                   :label-text="module.tt('palette')"
@@ -138,11 +121,6 @@
         // console.log('isFormReady', instrument_selected, graph_type_selected, categorical_field_selected, numeric_field_selected, na_category_selected, 'unused', unused_categories_selected, 'agg', aggregation_function_selected);
         // If any of the required fields are not selected, return false
         if (!instrument_selected || !graph_type_selected || !numeric_field_selected || !numeric_field_y_selected ) { //|| !unused_categories_selected) {
-          return false;
-        }
-
-        // If na_numeric is replace, but no value is provided, return false
-        if (this.formData.na_numeric === 'replace' && !this.formData.na_numeric_value) {
           return false;
         }
 
