@@ -351,7 +351,7 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 
 	// Chart parameters whose value is a single report field name
 	const CHART_FIELD_KEYS = ['categorical_field', 'categorical_field_one', 'categorical_field_two',
-		'numeric_field', 'numeric_field_y', 'location_identifier'];
+		'numeric_field', 'numeric_field_y', 'x_field', 'location_identifier'];
 
 	// Columns added by getReport() that charts use to filter rows by instrument/event
 	const REPORT_ROW_KEYS = ['redcap_repeat_instrument', 'redcap_repeat_instance', 'redcap_event_name'];

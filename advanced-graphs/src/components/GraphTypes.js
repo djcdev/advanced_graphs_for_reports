@@ -8,6 +8,8 @@ import LikertGraphForm from './Likert/LikertGraphForm.vue';
 import LikertGraph from './Likert/LikertGraph.vue';
 import ScatterPlotForm from "@/components/ScatterPlot/ScatterPlotForm.vue";
 import ScatterPlot from "@/components/ScatterPlot/ScatterPlot.vue";
+import LineGraphForm from "@/components/Line/LineGraphForm.vue";
+import LineGraph from "@/components/Line/LineGraph.vue";
 import TableComponent from "@/components/Tables/TableComponent.vue";
 import TableForm from "@/components/Tables/TableForm.vue";
 import Maps from "@/components/Maps/Maps.vue";
@@ -18,13 +20,13 @@ import NetworkGraph from "@/components/Network/NetworkGraph.vue";
 // import Table from './Table.vue';
 // import ScatterPlot from './ScatterPlot.vue';
 // import Map from './Map.vue';
-// import LinePlot from './LinePlot.vue';
 // import Likert from './Likert.vue';
 
 export default {
     'bar_pie': {form: BarGraphForm, graph: BarGraph},
     'grouped_stacked': {form: GroupedBarGraphForm, graph: GroupedBarGraph},
     'scatter': {form: ScatterPlotForm, graph: ScatterPlot},
+    'line': {form: LineGraphForm, graph: LineGraph},
     'likert': {form: LikertGraphForm, graph: LikertGraph},
     'table': {form: TableForm, graph: TableComponent},
     'map': {form: MapsForm, graph: Maps},

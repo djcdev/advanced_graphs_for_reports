@@ -32787,7 +32787,7 @@ function parseChoicesOrCalculations(field) {
         1: 'Yes'
       };
     }
-    if (field.field_type === 'yesno') {
+    if (field.field_type === 'truefalse') {
       return {
         0: 'False',
         1: 'True'
@@ -32978,7 +32978,7 @@ let uuid = 0;
 // "0" is truthy in JavaScript, so compare explicitly.
 // Chart parameters whose value is a single field name. Keep in sync with
 // AdvancedGraphsInteractive::CHART_FIELD_KEYS / getDashboardFields(), which is the authoritative check.
-const CHART_FIELD_KEYS = ['categorical_field', 'categorical_field_one', 'categorical_field_two', 'numeric_field', 'numeric_field_y', 'location_identifier'];
+const CHART_FIELD_KEYS = ['categorical_field', 'categorical_field_one', 'categorical_field_two', 'numeric_field', 'numeric_field_y', 'x_field', 'location_identifier'];
 
 // Returns the unique field names used by the charts in a dashboard body (rows of {type, parameters} cells)
 function getDashboardFields(body) {
@@ -71091,6 +71091,822 @@ function sortValuesByDate(xValues, yValues) {
 const ScatterPlot_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotvue_type_script_lang_js, [['render',ScatterPlotvue_type_template_id_72dfe1a6_scoped_true_render],['__scopeId',"data-v-72dfe1a6"]])
 
 /* harmony default export */ var ScatterPlot = (ScatterPlot_exports_);
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=template&id=28429bfa&scoped=true
+/* unused harmony import specifier */ var LineGraphFormvue_type_template_id_28429bfa_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LineGraphFormvue_type_template_id_28429bfa_scoped_true_popScopeId;
+
+const LineGraphFormvue_type_template_id_28429bfa_scoped_true_withScopeId = n => (LineGraphFormvue_type_template_id_28429bfa_scoped_true_pushScopeId("data-v-28429bfa"), n = n(), LineGraphFormvue_type_template_id_28429bfa_scoped_true_popScopeId(), n);
+const LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_1 = {
+  class: "AG-pane"
+};
+const LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_2 = {
+  class: "AG-pane"
+};
+function LineGraphFormvue_type_template_id_28429bfa_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_instrument_selector = resolveComponent("instrument-selector");
+  const _component_helpful_parameter = resolveComponent("helpful-parameter");
+  const _component_scatter_field_selector = resolveComponent("scatter-field-selector");
+  const _component_radio_component = resolveComponent("radio-component");
+  const _component_numeric_field_selector = resolveComponent("numeric-field-selector");
+  const _component_categorical_field_selector = resolveComponent("categorical-field-selector");
+  const _component_palette_selector = resolveComponent("palette-selector");
+  return openBlock(), createElementBlock("form", {
+    onSubmit: _cache[10] || (_cache[10] = withModifiers(() => {}, ["prevent"]))
+  }, [createVNode(_component_instrument_selector, {
+    modelValue: $data.formData.instrument,
+    "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
+    availableInstruments: $options.availableInstruments
+  }, null, 8, ["modelValue", "availableInstruments"]), typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", {
+    key: $data.formData.instrument,
+    class: "AG-two-panes"
+  }, [createBaseVNode("div", LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_1, [createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('title'),
+    "help-text": $options.module.tt('title_help')
+  }, {
+    default: withCtx(() => [withDirectives(createBaseVNode("input", {
+      type: "text",
+      "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => $data.formData.title = $event)
+    }, null, 512), [[vModelText, $data.formData.title]])]),
+    _: 1
+  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('description'),
+    "help-text": $options.module.tt('description_help')
+  }, {
+    default: withCtx(() => [withDirectives(createBaseVNode("input", {
+      type: "text",
+      "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
+    }, null, 512), [[vModelText, $data.formData.description]])]),
+    _: 1
+  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('line_x_field'),
+    "help-text": $options.module.tt('line_x_field_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_scatter_field_selector, {
+      modelValue: $data.formData.x_field,
+      "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => $data.formData.x_field = $event),
+      fields: $options.fields
+    }, null, 8, ["modelValue", "fields"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"]), $options.xIsDate ? (openBlock(), createBlock(_component_helpful_parameter, {
+    key: 0,
+    "label-text": $options.module.tt('line_time_interval'),
+    "help-text": $options.module.tt('line_time_interval_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_radio_component, {
+      modelValue: $data.formData.time_interval,
+      "onUpdate:modelValue": _cache[4] || (_cache[4] = $event => $data.formData.time_interval = $event),
+      name: "time_interval",
+      values: ['day', 'week', 'month'],
+      defaultValue: "month",
+      labels: [$options.module.tt('line_day'), $options.module.tt('line_week'), $options.module.tt('line_month')]
+    }, null, 8, ["modelValue", "labels"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)]), createBaseVNode("div", LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_2, [createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('line_numeric_field'),
+    "help-text": $options.module.tt('line_numeric_field_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_numeric_field_selector, {
+      modelValue: $data.formData.numeric_field,
+      "onUpdate:modelValue": _cache[5] || (_cache[5] = $event => $data.formData.numeric_field = $event),
+      fields: $options.fields
+    }, null, 8, ["modelValue", "fields"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"]), $data.formData.numeric_field ? (openBlock(), createBlock(_component_helpful_parameter, {
+    key: 0,
+    "label-text": $options.module.tt('bar_aggregation_function'),
+    "help-text": $options.module.tt('line_aggregation_function_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_radio_component, {
+      modelValue: $data.formData.aggregation_function,
+      "onUpdate:modelValue": _cache[6] || (_cache[6] = $event => $data.formData.aggregation_function = $event),
+      name: "aggregation_function",
+      values: ['mean', 'sum', 'min', 'max', 'count'],
+      defaultValue: "mean",
+      labels: [$options.module.tt('mean'), $options.module.tt('sum'), $options.module.tt('min'), $options.module.tt('max'), $options.module.tt('count')]
+    }, null, 8, ["modelValue", "labels"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true), createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('line_group_field'),
+    "help-text": $options.module.tt('line_group_field_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_categorical_field_selector, {
+      modelValue: $data.formData.categorical_field,
+      "onUpdate:modelValue": _cache[7] || (_cache[7] = $event => $data.formData.categorical_field = $event),
+      fields: $options.fields
+    }, null, 8, ["modelValue", "fields"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"]), $data.formData.categorical_field ? (openBlock(), createBlock(_component_helpful_parameter, {
+    key: 1,
+    "label-text": $options.module.tt('bar_na_category'),
+    "help-text": $options.module.tt('bar_na_category_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_radio_component, {
+      modelValue: $data.formData.na_category,
+      "onUpdate:modelValue": _cache[8] || (_cache[8] = $event => $data.formData.na_category = $event),
+      name: "na_category",
+      values: ['keep', 'drop'],
+      defaultValue: "keep",
+      labels: [$options.module.tt('bar_keep'), $options.module.tt('bar_drop')]
+    }, null, 8, ["modelValue", "labels"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true), createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('palette'),
+    "help-text": $options.module.tt('line_palette_help')
+  }, {
+    default: withCtx(() => [createVNode(_component_palette_selector, {
+      modelValue: $data.formData.palette_brewer,
+      "onUpdate:modelValue": _cache[9] || (_cache[9] = $event => $data.formData.palette_brewer = $event)
+    }, null, 8, ["modelValue"])]),
+    _: 1
+  }, 8, ["label-text", "help-text"])])])) : createCommentVNode("", true)], 32);
+}
+;// ./src/components/Line/LineGraphForm.vue?vue&type=template&id=28429bfa&scoped=true
+
+;// ./src/components/Line/lineChartOptions.js
+
+// lineChartOptions.js
+// Display options for the line chart, shared by LineGraph.vue and LineGraphOptions.vue.
+// Only options the user has changed are stored with the chart; the rest come from here.
+
+// Told apart under colour blindness when used in this order
+const LINE_PALETTE = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+function getLineOptions(parameters) {
+  // Counts and sums are amounts, so they start from zero unless the user says otherwise
+  const is_amount = !parameters.numeric_field || ['count', 'sum'].includes(parameters.aggregation_function);
+  const defaults = {
+    show_legend: true,
+    y_zero: is_amount,
+    bottom_margin: 70,
+    x_title_offset: 50,
+    x_title_size: 15,
+    x_label_size: 11,
+    x_rotate: 0,
+    left_margin: 80,
+    y_title_offset: 55,
+    y_title_size: 15,
+    y_label_size: 11
+  };
+  const options = {};
+  for (const key in defaults) {
+    const value = parameters[key];
+    if (typeof defaults[key] === 'boolean') {
+      options[key] = value === undefined || value === null ? defaults[key] : value === true || value === 'true';
+    } else {
+      // A cleared number input is '', which falls back to the default
+      options[key] = value === undefined || value === null || value === '' || isNaN(value) ? defaults[key] : Number(value);
+    }
+  }
+  return options;
+}
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=script&lang=js
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const withPalette = data => {
+  const formData = data || {};
+  if (!formData.palette_brewer) formData.palette_brewer = [...LINE_PALETTE];
+  return formData;
+};
+/* harmony default export */ var LineGraphFormvue_type_script_lang_js = ({
+  name: 'LineGraphForm',
+  components: {
+    HelpfulParameter: HelpfulParameter,
+    InstrumentSelector: InstrumentSelector,
+    RadioComponent: RadioComponent,
+    CategoricalFieldSelector: CategoricalFieldSelector,
+    NumericFieldSelector: NumericFieldSelector,
+    ScatterFieldSelector: ScatterFieldSelector,
+    PaletteSelector: PaletteSelector
+  },
+  inject: ['module', 'report_fields_by_repeat_instrument'],
+  props: {
+    cellData: {
+      type: Object,
+      default: null
+    }
+  },
+  emits: ['isReady', 'updateCellData'],
+  data() {
+    return {
+      formData: withPalette(this.cellData)
+    };
+  },
+  mounted() {
+    this.$emit('isReady', this.isFormReady);
+  },
+  computed: {
+    fields() {
+      return this.report_fields_by_repeat_instrument[this.formData.instrument].fields;
+    },
+    xIsDate() {
+      const field = this.fields.find(f => f.field_name === this.formData.x_field);
+      return !!field && isDateField(field);
+    },
+    isFormReady() {
+      // numeric_field is '' when counting rows, so only null/undefined means "not chosen"
+      return typeof this.formData.instrument === 'string' && !!this.formData.x_field && typeof this.formData.numeric_field === 'string';
+    },
+    availableInstruments() {
+      return Object.fromEntries(Object.entries(this.report_fields_by_repeat_instrument).filter(([name]) => this.instrumentCanCreate(this.report_fields_by_repeat_instrument, name)));
+    }
+  },
+  watch: {
+    isFormReady(ready) {
+      this.$emit('isReady', ready);
+    },
+    // Fields of one instrument don't exist in another
+    'formData.instrument'(instrument, previous) {
+      if (typeof previous !== 'string') return;
+      this.formData.x_field = null;
+      this.formData.numeric_field = null;
+      this.formData.categorical_field = null;
+    },
+    // The options under the preview replace the cell's data. Pick that up here, or the next change
+    // in this form would overwrite those options.
+    cellData(data) {
+      if (data && toRaw(data) !== toRaw(this.formData)) this.formData = data;
+    },
+    formData: {
+      handler(data) {
+        this.$emit('updateCellData', data);
+      },
+      deep: true
+    }
+  },
+  methods: {
+    // Called by EditorCell without an instance, to decide whether to offer this graph type
+    isCreatable(report_fields_by_repeat_instrument) {
+      return Object.keys(report_fields_by_repeat_instrument).some(name => this.instrumentCanCreate(report_fields_by_repeat_instrument, name));
+    },
+    instrumentCanCreate(report_fields_by_repeat_instrument, instrument_name) {
+      return report_fields_by_repeat_instrument[instrument_name].fields.some(field => isNumericField(field) || isDateField(field));
+    }
+  }
+});
+;// ./src/components/Line/LineGraphForm.vue?vue&type=script&lang=js
+ 
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=style&index=0&id=28429bfa&scoped=true&lang=css
+// extracted by mini-css-extract-plugin
+
+;// ./src/components/Line/LineGraphForm.vue?vue&type=style&index=0&id=28429bfa&scoped=true&lang=css
+
+;// ./src/components/Line/LineGraphForm.vue
+
+
+
+
+;
+
+
+const LineGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphFormvue_type_script_lang_js, [['render',LineGraphFormvue_type_template_id_28429bfa_scoped_true_render],['__scopeId',"data-v-28429bfa"]])
+
+/* harmony default export */ var LineGraphForm = (LineGraphForm_exports_);
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=template&id=a0a282bc&scoped=true
+/* unused harmony import specifier */ var LineGraphvue_type_template_id_a0a282bc_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LineGraphvue_type_template_id_a0a282bc_scoped_true_popScopeId;
+
+const LineGraphvue_type_template_id_a0a282bc_scoped_true_withScopeId = n => (LineGraphvue_type_template_id_a0a282bc_scoped_true_pushScopeId("data-v-a0a282bc"), n = n(), LineGraphvue_type_template_id_a0a282bc_scoped_true_popScopeId(), n);
+const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_1 = {
+  class: "AG-graph-container"
+};
+const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_2 = {
+  class: "AG-graph-title"
+};
+const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_3 = {
+  ref: "graphContainer",
+  class: "AG-graphContainer"
+};
+const LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_4 = {
+  class: "AG-graph-description"
+};
+function LineGraphvue_type_template_id_a0a282bc_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_line_graph_options = resolveComponent("line-graph-options");
+  return openBlock(), createElementBlock("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_1, [createBaseVNode("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_3, null, 512), createBaseVNode("div", LineGraphvue_type_template_id_a0a282bc_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(_component_line_graph_options, {
+    key: 0,
+    parameters: $props.parameters,
+    onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
+  }, null, 8, ["parameters"])) : createCommentVNode("", true)]);
+}
+;// ./src/components/Line/LineGraph.vue?vue&type=template&id=a0a282bc&scoped=true
+
+;// ./src/components/Line/lineChartData.js
+
+
+
+
+// lineChartData.js
+// Turns report rows into the points of a line chart. No DOM or Vue here, so it can be tested on its own.
+
+
+// Dates are handled in UTC throughout, so a chart looks the same whatever the viewer's time zone
+const TIME_INTERVALS = {
+  day: utcDay,
+  week: utcMonday,
+  month: utcMonth
+};
+
+// REDCap stores dates as YYYY-MM-DD, optionally followed by HH:MM or HH:MM:SS, whatever the display format.
+// Returns null for anything else (blank, missing data codes such as "UNK", impossible dates).
+function parseDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(String(value ?? '').trim());
+  if (!match) return null;
+  const [year, month, day, hour, minute, second] = match.slice(1).map(part => Number(part || 0));
+  const date = new Date(Date.UTC(year, month - 1, day, hour, minute, second));
+  return date.getUTCMonth() === month - 1 && date.getUTCDate() === day ? date : null;
+}
+
+// Returns null for blanks and non-numeric values. Report values are strings, and Number('') is 0.
+function parseNumber(value) {
+  const text = String(value ?? '').trim();
+  if (text === '') return null;
+  const number = Number(text);
+  return Number.isFinite(number) ? number : null;
+}
+
+/**
+ * rows: report rows, already limited to the chart's instrument
+ * x_field / is_date / time_interval ('day' | 'week' | 'month', dates only)
+ * numeric_field: '' counts rows; otherwise aggregation_function is applied to this field
+ * categorical_field: '' or null draws one line; otherwise one line per value ('' = missing)
+ *
+ * Returns [{group, x, y, n}] sorted by x, where n is the number of rows behind the point.
+ */
+function getLinePoints(rows, {
+  x_field,
+  is_date,
+  time_interval,
+  numeric_field,
+  aggregation_function,
+  categorical_field
+}) {
+  const is_count = !numeric_field;
+  const interval = is_date ? TIME_INTERVALS[time_interval] || TIME_INTERVALS.month : null;
+  const values = [];
+  for (const row of rows) {
+    const x = is_date ? parseDate(row[x_field]) : parseNumber(row[x_field]);
+    const y = is_count ? 1 : parseNumber(row[numeric_field]);
+    // A row without an x position or a value can't be plotted
+    if (x === null || y === null) continue;
+    values.push({
+      group: categorical_field ? String(row[categorical_field] ?? '') : '',
+      x: interval ? interval.floor(x) : x,
+      y
+    });
+  }
+  if (!values.length) return [];
+  const aggregate = is_count || aggregation_function === 'count' ? v => v.length : v => d3_src_namespaceObject[aggregation_function](v, d => d.y);
+  const groups = group(values, d => d.group, d => +d.x);
+
+  // A period with no rows is a real zero for counts and sums. For mean, min and max there is no
+  // value, so the line joins the periods either side.
+  const fill_zeros = interval && (is_count || ['count', 'sum'].includes(aggregation_function));
+  const [min, max] = extent(values, d => d.x);
+  const all_x = fill_zeros ? interval.range(min, interval.offset(max, 1)) : null;
+  const points = [];
+  for (const [group, by_x] of groups) {
+    const xs = all_x || [...by_x.keys()].sort(ascending).map(x => is_date ? new Date(x) : x);
+    for (const x of xs) {
+      const v = by_x.get(+x);
+      points.push({
+        group,
+        x,
+        y: v ? aggregate(v) : 0,
+        n: v ? v.length : 0
+      });
+    }
+  }
+  return points;
+}
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphOptions.vue?vue&type=template&id=0ebd0e38&scoped=true
+/* unused harmony import specifier */ var LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_popScopeId;
+
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_withScopeId = n => (LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_pushScopeId("data-v-0ebd0e38"), n = n(), LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_popScopeId(), n);
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_1 = {
+  class: "AG-line-graph-options"
+};
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_2 = {
+  class: "AG-line-graph-options-row"
+};
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_3 = {
+  key: 0
+};
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_4 = ["checked"];
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_5 = ["checked"];
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_6 = {
+  class: "AG-line-graph-options-row"
+};
+const LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_7 = ["type", "min", "max", "value", "onInput"];
+function LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_1, [createBaseVNode("div", LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_2, [createBaseVNode("div", null, [$props.parameters.categorical_field ? (openBlock(), createElementBlock("label", LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_3, [createBaseVNode("input", {
+    type: "checkbox",
+    checked: $options.options.show_legend,
+    onChange: _cache[0] || (_cache[0] = $event => $options.update('show_legend', $event.target.checked))
+  }, null, 40, LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_4), createTextVNode(" " + toDisplayString($options.module.tt('bar_show_legend')), 1)])) : createCommentVNode("", true), createBaseVNode("label", null, [createBaseVNode("input", {
+    type: "checkbox",
+    checked: $options.options.y_zero,
+    onChange: _cache[1] || (_cache[1] = $event => $options.update('y_zero', $event.target.checked))
+  }, null, 40, LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_5), createTextVNode(" " + toDisplayString($options.module.tt('line_y_zero')), 1)])])]), createBaseVNode("div", LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_6, [(openBlock(true), createElementBlock(Fragment, null, renderList($options.axes, axis => {
+    return openBlock(), createElementBlock("div", {
+      key: axis.title
+    }, [createBaseVNode("h3", null, toDisplayString($options.module.tt(axis.title)), 1), (openBlock(true), createElementBlock(Fragment, null, renderList(axis.controls, control => {
+      return openBlock(), createElementBlock("label", {
+        key: control.key
+      }, [createTextVNode(toDisplayString($options.module.tt(control.label)) + ": ", 1), createBaseVNode("input", {
+        type: control.type,
+        min: control.min,
+        max: control.max,
+        value: $options.options[control.key],
+        onInput: $event => $options.update(control.key, $event.target.value === '' ? '' : Number($event.target.value))
+      }, null, 40, LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_hoisted_7)]);
+    }), 128))]);
+  }), 128))])]);
+}
+;// ./src/components/Line/LineGraphOptions.vue?vue&type=template&id=0ebd0e38&scoped=true
+
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphOptions.vue?vue&type=script&lang=js
+
+/* harmony default export */ var LineGraphOptionsvue_type_script_lang_js = ({
+  name: 'LineGraphOptions',
+  inject: ['module'],
+  props: {
+    parameters: {
+      type: Object,
+      required: true
+    }
+  },
+  emits: ['updateParameters'],
+  computed: {
+    options() {
+      return getLineOptions(this.parameters);
+    },
+    axes() {
+      const range = (key, label, max) => ({
+        key,
+        label,
+        type: 'range',
+        min: 0,
+        max
+      });
+      return [{
+        title: 'bar_x_axis',
+        controls: [{
+          key: 'bottom_margin',
+          label: 'bar_bottom_margin',
+          type: 'number',
+          min: 0,
+          max: 300
+        }, range('x_title_offset', 'bar_x_title_offset', this.options.bottom_margin), range('x_title_size', 'bar_x_title_size', 50), range('x_label_size', 'bar_x_label_size', 50), range('x_rotate', 'bar_x_rotate', 90)]
+      }, {
+        title: 'bar_y_axis',
+        controls: [{
+          key: 'left_margin',
+          label: 'bar_left_margin',
+          type: 'number',
+          min: 0,
+          max: 300
+        }, range('y_title_offset', 'bar_y_title_offset', this.options.left_margin), range('y_title_size', 'bar_y_title_size', 50), range('y_label_size', 'bar_y_label_size', 50)]
+      }];
+    }
+  },
+  methods: {
+    update(key, value) {
+      this.$emit('updateParameters', {
+        ...this.parameters,
+        [key]: value
+      });
+    }
+  }
+});
+;// ./src/components/Line/LineGraphOptions.vue?vue&type=script&lang=js
+ 
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphOptions.vue?vue&type=style&index=0&id=0ebd0e38&scoped=true&lang=css
+// extracted by mini-css-extract-plugin
+
+;// ./src/components/Line/LineGraphOptions.vue?vue&type=style&index=0&id=0ebd0e38&scoped=true&lang=css
+
+;// ./src/components/Line/LineGraphOptions.vue
+
+
+
+
+;
+
+
+const LineGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphOptionsvue_type_script_lang_js, [['render',LineGraphOptionsvue_type_template_id_0ebd0e38_scoped_true_render],['__scopeId',"data-v-0ebd0e38"]])
+
+/* harmony default export */ var LineGraphOptions = (LineGraphOptions_exports_);
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=script&lang=js
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const WIDTH = 640;
+const HEIGHT = 480;
+// With more points than this per line, dots would merge into a thick band
+const MAX_DOTS_PER_LINE = 40;
+const LineGraphvue_type_script_lang_js_formatNumber = defaultLocale_format(',.4~r');
+const formatY = value => Number.isInteger(value) ? defaultLocale_format(',')(value) : LineGraphvue_type_script_lang_js_formatNumber(value);
+/* harmony default export */ var LineGraphvue_type_script_lang_js = ({
+  name: 'LineGraph',
+  components: {
+    LineGraphOptions: LineGraphOptions
+  },
+  inject: ['module', 'data_dictionary', 'report'],
+  props: {
+    parameters: {
+      type: Object,
+      required: true
+    },
+    editorMode: {
+      type: Boolean,
+      required: true
+    }
+  },
+  emits: ['updateParameters'],
+  mounted() {
+    this.updateGraph();
+  },
+  methods: {
+    updateParameters(parameters) {
+      this.$emit('updateParameters', parameters);
+      this.$nextTick(() => {
+        this.updateGraph();
+      });
+    },
+    updateGraph() {
+      this.$refs.graphContainer.replaceChildren(this.getGraph(this.parameters));
+    },
+    getMessage(text) {
+      const message = document.createElement('p');
+      message.className = 'text-muted text-center';
+      message.textContent = text;
+      return message;
+    },
+    getGraph(parameters) {
+      const x_field = this.data_dictionary[parameters.x_field];
+      const numeric_field = parameters.numeric_field ? this.data_dictionary[parameters.numeric_field] : null;
+      const group_field = parameters.categorical_field ? this.data_dictionary[parameters.categorical_field] : null;
+
+      // A field can be removed from the project after the chart was made
+      if (!x_field || parameters.numeric_field && !numeric_field || parameters.categorical_field && !group_field) {
+        return this.getMessage(this.module.tt('line_missing_field'));
+      }
+      const options = getLineOptions(parameters);
+      const is_date = isDateField(x_field);
+      let rows = this.report;
+      if (group_field && isCheckboxField(group_field)) {
+        rows = getCheckboxReport(rows, group_field);
+      }
+      rows = rows.filter(d => d['redcap_repeat_instrument'] == parameters.instrument);
+      if (group_field && parameters.na_category === 'drop') {
+        rows = rows.filter(d => d[parameters.categorical_field] !== '');
+      }
+      const points = getLinePoints(rows, {
+        ...parameters,
+        is_date
+      });
+      if (!points.length) {
+        return this.getMessage(this.module.tt('line_no_data'));
+      }
+
+      // Groups in the order of the field's choices, then any values that aren't choices, then missing
+      const choices = group_field ? parseChoicesOrCalculations(group_field) : {};
+      const all_groups = Object.keys(choices);
+      const used_groups = new Set(points.map(d => d.group));
+      [...used_groups].sort().forEach(group => {
+        if (group !== '' && !all_groups.includes(group)) all_groups.push(group);
+      });
+      if (used_groups.has('')) all_groups.push('');
+      const groups = all_groups.filter(group => used_groups.has(group));
+      const groupLabel = group => group === '' ? this.module.tt('na') : cleanLabel(choices[group] ?? group);
+
+      // A choice's colour depends on its place in the list of choices, so it stays the same when
+      // other groups have no data. Colours are only blended when there are more groups than colours.
+      const palette = parameters.palette_brewer && parameters.palette_brewer.length ? parameters.palette_brewer : LINE_PALETTE;
+      const blend = rgbBasis(palette);
+      const groupColor = group => {
+        if (!group_field) return palette[0];
+        const index = all_groups.indexOf(group);
+        return all_groups.length <= palette.length ? palette[index] : blend(index / (all_groups.length - 1));
+      };
+      const x_title = getFieldLabel(x_field);
+      const y_title = numeric_field ? `${getFieldLabel(numeric_field)} (${this.module.tt(parameters.aggregation_function)})` : this.module.tt('count');
+
+      // Dots show where there is data, on every line or on none so that the lines look alike.
+      // A group with a single point has no line, so it always needs one.
+      const by_group = group(points, d => d.group);
+      const show_dots = max(by_group.values(), d => d.length) <= MAX_DOTS_PER_LINE;
+      const dots = points.filter(d => show_dots || by_group.get(d.group).length === 1);
+
+      // Counts are whole numbers, so don't put ticks between them
+      const y_max = max(points, d => d.y);
+      const is_whole = !numeric_field || parameters.aggregation_function === 'count';
+      const y_ticks = is_whole ? Math.max(1, Math.min(8, y_max)) : 8;
+      const channels = {
+        x: 'x',
+        y: 'y',
+        stroke: d => groupColor(d.group)
+      };
+      const graph = plot({
+        width: WIDTH,
+        height: HEIGHT,
+        marginLeft: options.left_margin,
+        marginBottom: options.bottom_margin,
+        marginRight: 30,
+        x: {
+          type: is_date ? 'utc' : 'linear'
+        },
+        y: {
+          type: 'linear',
+          nice: true,
+          zero: options.y_zero
+        },
+        marks: [gridY({
+          ticks: y_ticks,
+          stroke: '#e1e4e8',
+          strokeOpacity: 1
+        }),
+        // Labels and titles are separate axes so that each can have its own size
+        axisX({
+          label: null,
+          tickRotate: options.x_rotate,
+          fontSize: options.x_label_size,
+          ticks: 8
+        }), axisX({
+          label: x_title,
+          labelAnchor: 'center',
+          labelArrow: 'none',
+          labelOffset: options.x_title_offset,
+          fontSize: options.x_title_size,
+          tickSize: 0,
+          tickFormat: () => ''
+        }), axisY({
+          label: null,
+          fontSize: options.y_label_size,
+          ticks: y_ticks,
+          tickSize: 0
+        }), axisY({
+          label: y_title,
+          labelAnchor: 'center',
+          labelArrow: 'none',
+          labelOffset: options.y_title_offset,
+          fontSize: options.y_title_size,
+          tickSize: 0,
+          tickFormat: () => ''
+        }), line_line(points, {
+          ...channels,
+          z: 'group',
+          strokeWidth: 2,
+          strokeLinejoin: 'round',
+          strokeLinecap: 'round'
+        }), dot(dots, {
+          x: 'x',
+          y: 'y',
+          r: 4,
+          fill: d => groupColor(d.group),
+          stroke: '#fff',
+          strokeWidth: 1.5
+        })],
+        // The colours above are already final, so Plot must not map them through a scale
+        color: {
+          type: 'identity'
+        }
+      });
+      const series = groups.map(group => ({
+        label: group_field ? groupLabel(group) : y_title,
+        color: groupColor(group),
+        points: new Map(by_group.get(group).map(d => [+d.x, d]))
+      }));
+      this.addTooltip(graph, points, series, this.getXFormat(is_date, parameters.time_interval));
+      if (!group_field || !options.show_legend) return graph;
+
+      // A figure is what the dashboard grid expects around a chart with a legend
+      const figure = document.createElement('figure');
+      figure.append(this.getLegend(getFieldLabel(group_field), series), graph);
+      return figure;
+    },
+    getXFormat(is_date, time_interval) {
+      if (!is_date) return formatY;
+      if (time_interval === 'day') return utcFormat('%b %-d, %Y');
+      if (time_interval === 'week') return date => this.module.tt('line_week_of', utcFormat('%b %-d, %Y')(date));
+      return utcFormat('%b %Y');
+    },
+    getLegend(title, series) {
+      const legend = document.createElement('div');
+      legend.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:13px;padding:0 0 6px 8px;color:#212529;';
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      legend.append(heading);
+      for (const {
+        label,
+        color
+      } of series) {
+        const item = document.createElement('span');
+        item.style.cssText = 'display:inline-flex;align-items:center;gap:6px;';
+        const key = document.createElement('span');
+        key.style.cssText = 'width:16px;height:3px;border-radius:2px;flex:none;';
+        key.style.background = color;
+        item.append(key, label);
+        legend.append(item);
+      }
+      return legend;
+    },
+    // Shows a vertical rule and the value of every line at the x position nearest the pointer.
+    // Drawn inside the SVG so that it scales with the chart in the dashboard grid.
+    addTooltip(svg, points, series, formatX) {
+      const xScale = svg.scale('x');
+      const yScale = svg.scale('y');
+      const positions = [...new Map(points.map(d => [+d.x, d.x])).values()].map(x => ({
+        x,
+        px: xScale.apply(x)
+      })).sort((a, b) => a.px - b.px);
+      const bisect = bisector(d => d.px).center;
+      const [bottom, top] = yScale.range;
+      const layer = src_select(svg).append('g').attr('pointer-events', 'none').style('display', 'none');
+      const rule = layer.append('line').attr('y1', top).attr('y2', bottom).attr('stroke', '#868e96');
+      const markers = layer.append('g');
+      const box = layer.append('g').attr('font-size', 12).attr('fill', '#212529').attr('text-anchor', 'start');
+      const show = event => {
+        const [pointer_x] = pointer(event, svg);
+        const {
+          x,
+          px
+        } = positions[bisect(positions, pointer_x)];
+        const found = series.map(s => ({
+          ...s,
+          point: s.points.get(+x)
+        })).filter(s => s.point);
+        layer.style('display', null);
+        rule.attr('x1', px).attr('x2', px);
+        markers.selectAll('circle').data(found).join('circle').attr('cx', px).attr('cy', d => yScale.apply(d.point.y)).attr('r', 5).attr('fill', d => d.color).attr('stroke', '#fff').attr('stroke-width', 2);
+        box.selectAll('*').remove();
+        const background = box.append('rect').attr('rx', 4).attr('fill', '#fff').attr('stroke', '#ced4da');
+        box.append('text').attr('x', 10).attr('y', 20).attr('font-weight', 600).text(formatX(x));
+        found.forEach((s, i) => {
+          const y = 38 + i * 17;
+          box.append('line').attr('x1', 10).attr('x2', 22).attr('y1', y - 4).attr('y2', y - 4).attr('stroke', s.color).attr('stroke-width', 3);
+          const text = box.append('text').attr('x', 28).attr('y', y);
+          text.append('tspan').attr('font-weight', 600).text(formatY(s.point.y));
+          text.append('tspan').attr('dx', 6).text(s.label.length > 40 ? s.label.slice(0, 39) + '…' : s.label);
+        });
+        const width = max(box.selectAll('text').nodes(), node => node.getBBox().x + node.getBBox().width) + 10;
+        const height = 30 + found.length * 17;
+        background.attr('width', width).attr('height', height);
+
+        // Beside the rule, on whichever side has room
+        const left = px + 12 + width <= WIDTH ? px + 12 : Math.max(0, px - 12 - width);
+        box.attr('transform', `translate(${left},${top})`);
+      };
+      svg.addEventListener('pointermove', show);
+      svg.addEventListener('pointerleave', () => layer.style('display', 'none'));
+    }
+  }
+});
+;// ./src/components/Line/LineGraph.vue?vue&type=script&lang=js
+ 
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=style&index=0&id=a0a282bc&scoped=true&lang=css
+// extracted by mini-css-extract-plugin
+
+;// ./src/components/Line/LineGraph.vue?vue&type=style&index=0&id=a0a282bc&scoped=true&lang=css
+
+;// ./src/components/Line/LineGraph.vue
+
+
+
+
+;
+
+
+const LineGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphvue_type_script_lang_js, [['render',LineGraphvue_type_template_id_a0a282bc_scoped_true_render],['__scopeId',"data-v-a0a282bc"]])
+
+/* harmony default export */ var LineGraph = (LineGraph_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableComponent.vue?vue&type=template&id=63c8ea48&scoped=true
 /* unused harmony import specifier */ var TableComponentvue_type_template_id_63c8ea48_scoped_true_pushScopeId;
 /* unused harmony import specifier */ var TableComponentvue_type_template_id_63c8ea48_scoped_true_popScopeId;
@@ -74326,11 +75142,12 @@ const NetworkGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Netwo
 
 
 
+
+
 // import GroupedBarPlot from './GroupedBarPlot.vue';
 // import Table from './Table.vue';
 // import ScatterPlot from './ScatterPlot.vue';
 // import Map from './Map.vue';
-// import LinePlot from './LinePlot.vue';
 // import Likert from './Likert.vue';
 
 /* harmony default export */ var GraphTypes = ({
@@ -74345,6 +75162,10 @@ const NetworkGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Netwo
   'scatter': {
     form: ScatterPlotForm,
     graph: ScatterPlot
+  },
+  'line': {
+    form: LineGraphForm,
+    graph: LineGraph
   },
   'likert': {
     form: LikertGraphForm,

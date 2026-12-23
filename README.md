@@ -200,6 +200,20 @@ palette color, X and Y axes and dots formatting.
 ![Scatter Plot](./img/scatter_plot_dates.png)
 
 <hr>
+**LINE GRAPH**
+<hr>
+Shows how a value changes over a date or numeric field. Dates are grouped by day, week (starting Monday) or month.
+Each point is the number of records, or the mean, sum, minimum, maximum or count of a numeric field. 
+A categorical field can be chosen to draw one line per category.
+
+Customization elements for line graphs are:
+
+Title, description, X axis field, date grouping, Y axis field and aggregation function, categorical field, 
+inclusion/exclusion of missing categories, palette color, legend inclusion/exclusion, whether the Y axis starts at zero, 
+X and Y axes formatting.
+<br /><br />
+
+<hr>
 **GEOGRAPHIC MAPS**
 <hr>
 Fields containing coordinates that are included in a REDCap report can create a geographical map. 

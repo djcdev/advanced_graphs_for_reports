@@ -24,7 +24,7 @@ export function parseChoicesOrCalculations(field) {
         {
             return {0: 'No', 1: 'Yes'};
         }
-        if (field.field_type === 'yesno')
+        if (field.field_type === 'truefalse')
         {
             return {0: 'False', 1: 'True'};
         }
@@ -247,7 +247,7 @@ let uuid = 0;
 // Chart parameters whose value is a single field name. Keep in sync with
 // AdvancedGraphsInteractive::CHART_FIELD_KEYS / getDashboardFields(), which is the authoritative check.
 const CHART_FIELD_KEYS = ['categorical_field', 'categorical_field_one', 'categorical_field_two',
-    'numeric_field', 'numeric_field_y', 'location_identifier'];
+    'numeric_field', 'numeric_field_y', 'x_field', 'location_identifier'];
 
 // Returns the unique field names used by the charts in a dashboard body (rows of {type, parameters} cells)
 export function getDashboardFields(body) {
