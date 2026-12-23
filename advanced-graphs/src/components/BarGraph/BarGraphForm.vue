@@ -7,8 +7,7 @@
         :availableInstruments="availableInstruments"
         ></instrument-selector>
         <div v-if="formData.instrument !== null && typeof formData.instrument === 'string'">
-            <div class="AG-two-panes">
-              <div class="AG-pane-left">
+            <div>
               <!-- Title -->
               <helpful-parameter
                   :label-text="module.tt('title')"
@@ -34,6 +33,9 @@
                       :labels="[module.tt('bar_bar'), module.tt('bar_bar_pie'), module.tt('bar_donut')]"
                   ></radio-component>
               </helpful-parameter>
+            </div>
+            <div class="AG-two-panes">
+              <div class="AG-pane-left">
               <!-- Categorical Field -->
               <helpful-parameter
                   :label-text="module.tt('bar_categorical_field')"

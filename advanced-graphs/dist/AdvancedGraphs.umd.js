@@ -32454,24 +32454,24 @@ function GraphTypeSelectorvue_type_template_id_650da156_scoped_true_render(_ctx,
 const GraphTypeSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GraphTypeSelectorvue_type_script_lang_js, [['render',GraphTypeSelectorvue_type_template_id_650da156_scoped_true_render],['__scopeId',"data-v-650da156"]])
 
 /* harmony default export */ var GraphTypeSelector = (GraphTypeSelector_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphForm.vue?vue&type=template&id=5d0fdc88&scoped=true
-/* unused harmony import specifier */ var BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphForm.vue?vue&type=template&id=4fe3fa09&scoped=true
+/* unused harmony import specifier */ var BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_popScopeId;
 
-const BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_withScopeId = n => (BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_pushScopeId("data-v-5d0fdc88"), n = n(), BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_popScopeId(), n);
-const BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_1 = {
+const BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_withScopeId = n => (BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_pushScopeId("data-v-4fe3fa09"), n = n(), BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_popScopeId(), n);
+const BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_1 = {
   key: 0
 };
-const BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_2 = {
+const BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_3 = {
+const BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_4 = {
+const BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-function BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_radio_component = resolveComponent("radio-component");
@@ -32482,7 +32482,7 @@ function BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render(_ctx, _cac
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_1, [createBaseVNode("div", BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_2, [createBaseVNode("div", BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -32513,7 +32513,7 @@ function BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render(_ctx, _cac
       labels: [$options.module.tt('bar_bar'), $options.module.tt('bar_bar_pie'), $options.module.tt('bar_donut')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_2, [createBaseVNode("div", BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('bar_categorical_field'),
     "help-text": $options.module.tt('bar_categorical_field_help')
   }, {
@@ -32549,7 +32549,7 @@ function BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render(_ctx, _cac
       labels: [$options.module.tt('bar_keep'), $options.module.tt('bar_drop')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('bar_numeric_field'),
     "help-text": $options.module.tt('bar_numeric_field_help')
   }, {
@@ -32602,7 +32602,7 @@ function BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render(_ctx, _cac
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/BarGraph/BarGraphForm.vue?vue&type=template&id=5d0fdc88&scoped=true
+;// ./src/components/BarGraph/BarGraphForm.vue?vue&type=template&id=4fe3fa09&scoped=true
 
 // EXTERNAL MODULE: ./node_modules/core-js/modules/esnext.iterator.some.js
 var esnext_iterator_some = __webpack_require__(9229);
@@ -58517,10 +58517,10 @@ const PaletteSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Pa
 });
 ;// ./src/components/BarGraph/BarGraphForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphForm.vue?vue&type=style&index=0&id=5d0fdc88&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraphForm.vue?vue&type=style&index=0&id=4fe3fa09&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/BarGraph/BarGraphForm.vue?vue&type=style&index=0&id=5d0fdc88&scoped=true&lang=css
+;// ./src/components/BarGraph/BarGraphForm.vue?vue&type=style&index=0&id=4fe3fa09&scoped=true&lang=css
 
 ;// ./src/components/BarGraph/BarGraphForm.vue
 
@@ -58530,7 +58530,7 @@ const PaletteSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Pa
 ;
 
 
-const BarGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphFormvue_type_script_lang_js, [['render',BarGraphFormvue_type_template_id_5d0fdc88_scoped_true_render],['__scopeId',"data-v-5d0fdc88"]])
+const BarGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(BarGraphFormvue_type_script_lang_js, [['render',BarGraphFormvue_type_template_id_4fe3fa09_scoped_true_render],['__scopeId',"data-v-4fe3fa09"]])
 
 /* harmony default export */ var BarGraphForm = (BarGraphForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/BarGraph/BarGraph.vue?vue&type=template&id=03b55e27&scoped=true
@@ -68593,24 +68593,24 @@ const StackedBarGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default *
 const GroupedBarGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(GroupedBarGraphvue_type_script_lang_js, [['render',GroupedBarGraphvue_type_template_id_d7153fec_scoped_true_render],['__scopeId',"data-v-d7153fec"]])
 
 /* harmony default export */ var GroupedBarGraph = (GroupedBarGraph_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraphForm.vue?vue&type=template&id=aa231426&scoped=true
-/* unused harmony import specifier */ var LikertGraphFormvue_type_template_id_aa231426_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var LikertGraphFormvue_type_template_id_aa231426_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraphForm.vue?vue&type=template&id=8adf7198&scoped=true
+/* unused harmony import specifier */ var LikertGraphFormvue_type_template_id_8adf7198_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LikertGraphFormvue_type_template_id_8adf7198_scoped_true_popScopeId;
 
-const LikertGraphFormvue_type_template_id_aa231426_scoped_true_withScopeId = n => (LikertGraphFormvue_type_template_id_aa231426_scoped_true_pushScopeId("data-v-aa231426"), n = n(), LikertGraphFormvue_type_template_id_aa231426_scoped_true_popScopeId(), n);
-const LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_1 = {
+const LikertGraphFormvue_type_template_id_8adf7198_scoped_true_withScopeId = n => (LikertGraphFormvue_type_template_id_8adf7198_scoped_true_pushScopeId("data-v-8adf7198"), n = n(), LikertGraphFormvue_type_template_id_8adf7198_scoped_true_popScopeId(), n);
+const LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_1 = {
   key: 0
 };
-const LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_2 = {
+const LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_3 = {
+const LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_4 = {
+const LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-function LikertGraphFormvue_type_template_id_aa231426_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function LikertGraphFormvue_type_template_id_8adf7198_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_likert_choices_selector = resolveComponent("likert-choices-selector");
@@ -68621,7 +68621,7 @@ function LikertGraphFormvue_type_template_id_aa231426_scoped_true_render(_ctx, _
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_1, [createBaseVNode("div", LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_2, [createBaseVNode("div", LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -68639,7 +68639,7 @@ function LikertGraphFormvue_type_template_id_aa231426_scoped_true_render(_ctx, _
       "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
     }, null, 512), [[vModelText, $data.formData.description]])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_2, [createBaseVNode("div", LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('likert_choices'),
     "help-text": $options.module.tt('likert_choices_help')
   }, {
@@ -68662,7 +68662,7 @@ function LikertGraphFormvue_type_template_id_aa231426_scoped_true_render(_ctx, _
       labels: [$options.module.tt('likert_keep'), $options.module.tt('likert_drop')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", LikertGraphFormvue_type_template_id_aa231426_scoped_true_hoisted_4, [$data.formData.likert_choices ? (openBlock(), createBlock(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", LikertGraphFormvue_type_template_id_8adf7198_scoped_true_hoisted_4, [$data.formData.likert_choices ? (openBlock(), createBlock(_component_helpful_parameter, {
     key: 0,
     "label-text": $options.module.tt('likert_category_checkbox'),
     "help-text": $options.module.tt('likert_category_checkbox_help')
@@ -68684,7 +68684,7 @@ function LikertGraphFormvue_type_template_id_aa231426_scoped_true_render(_ctx, _
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Likert/LikertGraphForm.vue?vue&type=template&id=aa231426&scoped=true
+;// ./src/components/Likert/LikertGraphForm.vue?vue&type=template&id=8adf7198&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertChoicesSelector.vue?vue&type=template&id=0c355baf&scoped=true
 /* unused harmony import specifier */ var LikertChoicesSelectorvue_type_template_id_0c355baf_scoped_true_pushScopeId;
@@ -69032,10 +69032,10 @@ const LikertCategoryCheckbox_exports_ = /*#__PURE__*/(0,exportHelper/* default *
 });
 ;// ./src/components/Likert/LikertGraphForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraphForm.vue?vue&type=style&index=0&id=aa231426&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraphForm.vue?vue&type=style&index=0&id=8adf7198&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Likert/LikertGraphForm.vue?vue&type=style&index=0&id=aa231426&scoped=true&lang=css
+;// ./src/components/Likert/LikertGraphForm.vue?vue&type=style&index=0&id=8adf7198&scoped=true&lang=css
 
 ;// ./src/components/Likert/LikertGraphForm.vue
 
@@ -69045,7 +69045,7 @@ const LikertCategoryCheckbox_exports_ = /*#__PURE__*/(0,exportHelper/* default *
 ;
 
 
-const LikertGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphFormvue_type_script_lang_js, [['render',LikertGraphFormvue_type_template_id_aa231426_scoped_true_render],['__scopeId',"data-v-aa231426"]])
+const LikertGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphFormvue_type_script_lang_js, [['render',LikertGraphFormvue_type_template_id_8adf7198_scoped_true_render],['__scopeId',"data-v-8adf7198"]])
 
 /* harmony default export */ var LikertGraphForm = (LikertGraphForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Likert/LikertGraph.vue?vue&type=template&id=93466964&scoped=true
@@ -69499,24 +69499,24 @@ const LikertGraphOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)
 const LikertGraph_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LikertGraphvue_type_script_lang_js, [['render',LikertGraphvue_type_template_id_93466964_scoped_true_render],['__scopeId',"data-v-93466964"]])
 
 /* harmony default export */ var LikertGraph = (LikertGraph_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=34c5231c&scoped=true
-/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=1c36a4fa&scoped=true
+/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_popScopeId;
 
-const ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_withScopeId = n => (ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_pushScopeId("data-v-34c5231c"), n = n(), ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_popScopeId(), n);
-const ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_1 = {
+const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_withScopeId = n => (ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_pushScopeId("data-v-1c36a4fa"), n = n(), ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_popScopeId(), n);
+const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_1 = {
   key: 0
 };
-const ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_2 = {
+const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_3 = {
+const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_4 = {
+const ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-function ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_scatter_field_selector = resolveComponent("scatter-field-selector");
@@ -69526,7 +69526,7 @@ function ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render(_ctx, _
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_1, [createBaseVNode("div", ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_2, [createBaseVNode("div", ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -69544,7 +69544,7 @@ function ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render(_ctx, _
       "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
     }, null, 512), [[vModelText, $data.formData.description]])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_2, [createBaseVNode("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('scatter_field_x'),
     "help-text": $options.module.tt('scatter_field_help')
   }, {
@@ -69554,7 +69554,7 @@ function ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render(_ctx, _
       fields: $options.report_fields_by_repeat_instrument[$data.formData.instrument].fields
     }, null, 8, ["modelValue", "fields"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('scatter_field_y'),
     "help-text": $options.module.tt('scatter_field_help')
   }, {
@@ -69603,7 +69603,7 @@ function ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render(_ctx, _
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=34c5231c&scoped=true
+;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=template&id=1c36a4fa&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterFieldSelector.vue?vue&type=template&id=09712275&scoped=true
 /* unused harmony import specifier */ var ScatterFieldSelectorvue_type_template_id_09712275_scoped_true_pushScopeId;
@@ -69804,10 +69804,10 @@ const ScatterFieldSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.
 });
 ;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=34c5231c&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=1c36a4fa&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=34c5231c&scoped=true&lang=css
+;// ./src/components/ScatterPlot/ScatterPlotForm.vue?vue&type=style&index=0&id=1c36a4fa&scoped=true&lang=css
 
 ;// ./src/components/ScatterPlot/ScatterPlotForm.vue
 
@@ -69817,7 +69817,7 @@ const ScatterFieldSelector_exports_ = /*#__PURE__*/(0,exportHelper/* default */.
 ;
 
 
-const ScatterPlotForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotFormvue_type_script_lang_js, [['render',ScatterPlotFormvue_type_template_id_34c5231c_scoped_true_render],['__scopeId',"data-v-34c5231c"]])
+const ScatterPlotForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotFormvue_type_script_lang_js, [['render',ScatterPlotFormvue_type_template_id_1c36a4fa_scoped_true_render],['__scopeId',"data-v-1c36a4fa"]])
 
 /* harmony default export */ var ScatterPlotForm = (ScatterPlotForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/ScatterPlot/ScatterPlot.vue?vue&type=template&id=d7d27596&scoped=true
@@ -71139,18 +71139,21 @@ function sortValuesByDate(xValues, yValues) {
 const ScatterPlot_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(ScatterPlotvue_type_script_lang_js, [['render',ScatterPlotvue_type_template_id_d7d27596_scoped_true_render],['__scopeId',"data-v-d7d27596"]])
 
 /* harmony default export */ var ScatterPlot = (ScatterPlot_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=template&id=28429bfa&scoped=true
-/* unused harmony import specifier */ var LineGraphFormvue_type_template_id_28429bfa_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var LineGraphFormvue_type_template_id_28429bfa_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=template&id=fd484df8&scoped=true
+/* unused harmony import specifier */ var LineGraphFormvue_type_template_id_fd484df8_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var LineGraphFormvue_type_template_id_fd484df8_scoped_true_popScopeId;
 
-const LineGraphFormvue_type_template_id_28429bfa_scoped_true_withScopeId = n => (LineGraphFormvue_type_template_id_28429bfa_scoped_true_pushScopeId("data-v-28429bfa"), n = n(), LineGraphFormvue_type_template_id_28429bfa_scoped_true_popScopeId(), n);
-const LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_1 = {
+const LineGraphFormvue_type_template_id_fd484df8_scoped_true_withScopeId = n => (LineGraphFormvue_type_template_id_fd484df8_scoped_true_pushScopeId("data-v-fd484df8"), n = n(), LineGraphFormvue_type_template_id_fd484df8_scoped_true_popScopeId(), n);
+const LineGraphFormvue_type_template_id_fd484df8_scoped_true_hoisted_1 = {
+  class: "AG-two-panes"
+};
+const LineGraphFormvue_type_template_id_fd484df8_scoped_true_hoisted_2 = {
   class: "AG-pane"
 };
-const LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_2 = {
+const LineGraphFormvue_type_template_id_fd484df8_scoped_true_hoisted_3 = {
   class: "AG-pane"
 };
-function LineGraphFormvue_type_template_id_28429bfa_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function LineGraphFormvue_type_template_id_fd484df8_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_scatter_field_selector = resolveComponent("scatter-field-selector");
@@ -71165,9 +71168,8 @@ function LineGraphFormvue_type_template_id_28429bfa_scoped_true_render(_ctx, _ca
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
   }, null, 8, ["modelValue", "availableInstruments"]), typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", {
-    key: $data.formData.instrument,
-    class: "AG-two-panes"
-  }, [createBaseVNode("div", LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_1, [createVNode(_component_helpful_parameter, {
+    key: $data.formData.instrument
+  }, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -71185,7 +71187,7 @@ function LineGraphFormvue_type_template_id_28429bfa_scoped_true_render(_ctx, _ca
       "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
     }, null, 512), [[vModelText, $data.formData.description]])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", LineGraphFormvue_type_template_id_fd484df8_scoped_true_hoisted_1, [createBaseVNode("div", LineGraphFormvue_type_template_id_fd484df8_scoped_true_hoisted_2, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('line_x_field'),
     "help-text": $options.module.tt('line_x_field_help')
   }, {
@@ -71209,7 +71211,7 @@ function LineGraphFormvue_type_template_id_28429bfa_scoped_true_render(_ctx, _ca
       labels: [$options.module.tt('line_day'), $options.module.tt('line_week'), $options.module.tt('line_month')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)]), createBaseVNode("div", LineGraphFormvue_type_template_id_28429bfa_scoped_true_hoisted_2, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)]), createBaseVNode("div", LineGraphFormvue_type_template_id_fd484df8_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('line_numeric_field'),
     "help-text": $options.module.tt('line_numeric_field_help')
   }, {
@@ -71266,9 +71268,9 @@ function LineGraphFormvue_type_template_id_28429bfa_scoped_true_render(_ctx, _ca
       "onUpdate:modelValue": _cache[9] || (_cache[9] = $event => $data.formData.palette_brewer = $event)
     }, null, 8, ["modelValue"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])])])) : createCommentVNode("", true)], 32);
+  }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)], 32);
 }
-;// ./src/components/Line/LineGraphForm.vue?vue&type=template&id=28429bfa&scoped=true
+;// ./src/components/Line/LineGraphForm.vue?vue&type=template&id=fd484df8&scoped=true
 
 ;// ./src/components/Line/lineChartOptions.js
 
@@ -71404,10 +71406,10 @@ const withPalette = data => {
 });
 ;// ./src/components/Line/LineGraphForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=style&index=0&id=28429bfa&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraphForm.vue?vue&type=style&index=0&id=fd484df8&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Line/LineGraphForm.vue?vue&type=style&index=0&id=28429bfa&scoped=true&lang=css
+;// ./src/components/Line/LineGraphForm.vue?vue&type=style&index=0&id=fd484df8&scoped=true&lang=css
 
 ;// ./src/components/Line/LineGraphForm.vue
 
@@ -71417,7 +71419,7 @@ const withPalette = data => {
 ;
 
 
-const LineGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphFormvue_type_script_lang_js, [['render',LineGraphFormvue_type_template_id_28429bfa_scoped_true_render],['__scopeId',"data-v-28429bfa"]])
+const LineGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(LineGraphFormvue_type_script_lang_js, [['render',LineGraphFormvue_type_template_id_fd484df8_scoped_true_render],['__scopeId',"data-v-fd484df8"]])
 
 /* harmony default export */ var LineGraphForm = (LineGraphForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Line/LineGraph.vue?vue&type=template&id=0100fff5&scoped=true
@@ -72530,24 +72532,12 @@ const CrosstabTable_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Cros
 const TableComponent_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(TableComponentvue_type_script_lang_js, [['render',TableComponentvue_type_template_id_63c8ea48_scoped_true_render],['__scopeId',"data-v-63c8ea48"]])
 
 /* harmony default export */ var TableComponent = (TableComponent_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableForm.vue?vue&type=template&id=7809ae16&scoped=true
-/* unused harmony import specifier */ var TableFormvue_type_template_id_7809ae16_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var TableFormvue_type_template_id_7809ae16_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableForm.vue?vue&type=template&id=74df9797
 
-const TableFormvue_type_template_id_7809ae16_scoped_true_withScopeId = n => (TableFormvue_type_template_id_7809ae16_scoped_true_pushScopeId("data-v-7809ae16"), n = n(), TableFormvue_type_template_id_7809ae16_scoped_true_popScopeId(), n);
-const TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_1 = {
+const TableFormvue_type_template_id_74df9797_hoisted_1 = {
   key: 0
 };
-const TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_2 = {
-  class: "AG-two-panes"
-};
-const TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_3 = {
-  class: "AG-pane-left"
-};
-const TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_4 = {
-  class: "AG-pane-right"
-};
-function TableFormvue_type_template_id_7809ae16_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function TableFormvue_type_template_id_74df9797_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_radio_component = resolveComponent("radio-component");
@@ -72557,7 +72547,7 @@ function TableFormvue_type_template_id_7809ae16_scoped_true_render(_ctx, _cache,
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_1, [createBaseVNode("div", TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_2, [createBaseVNode("div", TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", TableFormvue_type_template_id_74df9797_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -72588,7 +72578,7 @@ function TableFormvue_type_template_id_7809ae16_scoped_true_render(_ctx, _cache,
       labels: [$options.module.tt('table_type_summary'), $options.module.tt('table_type_crosstab')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", TableFormvue_type_template_id_7809ae16_scoped_true_hoisted_4, [$data.formData.table_type === 'summary' ? (openBlock(), createBlock(_component_summary_table_form, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", null, [$data.formData.table_type === 'summary' ? (openBlock(), createBlock(_component_summary_table_form, {
     key: 0,
     graphType: "table",
     cellData: $data.formData,
@@ -72600,21 +72590,31 @@ function TableFormvue_type_template_id_7809ae16_scoped_true_render(_ctx, _cache,
     cellData: $data.formData,
     onUpdateCellData: _cache[6] || (_cache[6] = $event => _ctx.$emit('updateCellData', $event)),
     onIsReady: _cache[7] || (_cache[7] = $event => _ctx.$emit('isReady', $event))
-  }, null, 8, ["cellData"])) : createCommentVNode("", true)])])])) : createCommentVNode("", true)]);
+  }, null, 8, ["cellData"])) : createCommentVNode("", true)])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Tables/TableForm.vue?vue&type=template&id=7809ae16&scoped=true
+;// ./src/components/Tables/TableForm.vue?vue&type=template&id=74df9797
 
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTableForm.vue?vue&type=template&id=5453436a
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTableForm.vue?vue&type=template&id=8027e530&scoped=true
+/* unused harmony import specifier */ var SummaryTableFormvue_type_template_id_8027e530_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var SummaryTableFormvue_type_template_id_8027e530_scoped_true_popScopeId;
 
-const SummaryTableFormvue_type_template_id_5453436a_hoisted_1 = {
-  key: 0
+const SummaryTableFormvue_type_template_id_8027e530_scoped_true_withScopeId = n => (SummaryTableFormvue_type_template_id_8027e530_scoped_true_pushScopeId("data-v-8027e530"), n = n(), SummaryTableFormvue_type_template_id_8027e530_scoped_true_popScopeId(), n);
+const SummaryTableFormvue_type_template_id_8027e530_scoped_true_hoisted_1 = {
+  key: 0,
+  class: "AG-two-panes"
 };
-function SummaryTableFormvue_type_template_id_5453436a_render(_ctx, _cache, $props, $setup, $data, $options) {
+const SummaryTableFormvue_type_template_id_8027e530_scoped_true_hoisted_2 = {
+  class: "AG-pane-left"
+};
+const SummaryTableFormvue_type_template_id_8027e530_scoped_true_hoisted_3 = {
+  class: "AG-pane-right"
+};
+function SummaryTableFormvue_type_template_id_8027e530_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_categorical_field_selector = resolveComponent("categorical-field-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_radio_component = resolveComponent("radio-component");
   const _component_numeric_field_selector = resolveComponent("numeric-field-selector");
-  return openBlock(), createElementBlock("div", null, [$props.graphType == 'table' ? (openBlock(), createElementBlock("div", SummaryTableFormvue_type_template_id_5453436a_hoisted_1, [createVNode(_component_helpful_parameter, {
+  return openBlock(), createElementBlock("div", null, [$props.graphType == 'table' ? (openBlock(), createElementBlock("div", SummaryTableFormvue_type_template_id_8027e530_scoped_true_hoisted_1, [createBaseVNode("div", SummaryTableFormvue_type_template_id_8027e530_scoped_true_hoisted_2, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('table_categorical_field'),
     "help-text": $options.module.tt('table_categorical_field_help')
   }, {
@@ -72650,7 +72650,7 @@ function SummaryTableFormvue_type_template_id_5453436a_render(_ctx, _cache, $pro
       labels: [$options.module.tt('table_keep'), $options.module.tt('table_drop')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", SummaryTableFormvue_type_template_id_8027e530_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('table_numeric_field'),
     "help-text": $options.module.tt('table_numeric_field_help')
   }, {
@@ -72692,8 +72692,8 @@ function SummaryTableFormvue_type_template_id_5453436a_render(_ctx, _cache, $pro
       labels: [$options.module.tt('count'), $options.module.tt('sum'), $options.module.tt('mean'), $options.module.tt('min'), $options.module.tt('max')]
     }, null, 8, ["modelValue", "defaultValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)])) : createCommentVNode("", true), createBaseVNode("div", null, [$options.hasSum($data.formData) ? (openBlock(), createBlock(_component_helpful_parameter, {
-    key: 0,
+  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true), $options.hasSum($data.formData) ? (openBlock(), createBlock(_component_helpful_parameter, {
+    key: 2,
     "label-text": $options.module.tt('table_percents_or_totals'),
     "help-text": $options.module.tt('table_percents_or_totals_help')
   }, {
@@ -72706,9 +72706,9 @@ function SummaryTableFormvue_type_template_id_5453436a_render(_ctx, _cache, $pro
       labels: [$options.module.tt('table_totals'), $options.module.tt('table_percents'), $options.module.tt('table_both')]
     }, null, 8, ["modelValue", "defaultValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)])]);
+  }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Tables/SummaryTableForm.vue?vue&type=template&id=5453436a
+;// ./src/components/Tables/SummaryTableForm.vue?vue&type=template&id=8027e530&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTableForm.vue?vue&type=script&lang=js
 
@@ -72761,26 +72761,45 @@ function SummaryTableFormvue_type_template_id_5453436a_render(_ctx, _cache, $pro
 });
 ;// ./src/components/Tables/SummaryTableForm.vue?vue&type=script&lang=js
  
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/SummaryTableForm.vue?vue&type=style&index=0&id=8027e530&scoped=true&lang=css
+// extracted by mini-css-extract-plugin
+
+;// ./src/components/Tables/SummaryTableForm.vue?vue&type=style&index=0&id=8027e530&scoped=true&lang=css
+
 ;// ./src/components/Tables/SummaryTableForm.vue
 
 
 
 
 ;
-const SummaryTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SummaryTableFormvue_type_script_lang_js, [['render',SummaryTableFormvue_type_template_id_5453436a_render]])
+
+
+const SummaryTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SummaryTableFormvue_type_script_lang_js, [['render',SummaryTableFormvue_type_template_id_8027e530_scoped_true_render],['__scopeId',"data-v-8027e530"]])
 
 /* harmony default export */ var SummaryTableForm = (SummaryTableForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTableForm.vue?vue&type=template&id=25ad533c
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTableForm.vue?vue&type=template&id=2210f5b8&scoped=true
+/* unused harmony import specifier */ var CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_popScopeId;
 
-const CrosstabTableFormvue_type_template_id_25ad533c_hoisted_1 = {
+const CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_withScopeId = n => (CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_pushScopeId("data-v-2210f5b8"), n = n(), CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_popScopeId(), n);
+const CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_1 = {
   key: 0
 };
-function CrosstabTableFormvue_type_template_id_25ad533c_render(_ctx, _cache, $props, $setup, $data, $options) {
+const CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_2 = {
+  class: "AG-two-panes"
+};
+const CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_3 = {
+  class: "AG-pane-left"
+};
+const CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_4 = {
+  class: "AG-pane-right"
+};
+function CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_categorical_field_selector = resolveComponent("categorical-field-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_radio_component = resolveComponent("radio-component");
   const _component_numeric_field_selector = resolveComponent("numeric-field-selector");
-  return openBlock(), createElementBlock("div", null, [$props.graphType == 'table' ? (openBlock(), createElementBlock("div", CrosstabTableFormvue_type_template_id_25ad533c_hoisted_1, [createVNode(_component_helpful_parameter, {
+  return openBlock(), createElementBlock("div", null, [$props.graphType == 'table' ? (openBlock(), createElementBlock("div", CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_1, [createBaseVNode("div", CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_2, [createBaseVNode("div", CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('table_categorical_field_one'),
     "help-text": $options.module.tt('table_categorical_field_help')
   }, {
@@ -72816,7 +72835,7 @@ function CrosstabTableFormvue_type_template_id_25ad533c_render(_ctx, _cache, $pr
       labels: [$options.module.tt('table_keep'), $options.module.tt('table_drop')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('table_categorical_field_two'),
     "help-text": $options.module.tt('table_categorical_field_help')
   }, {
@@ -72852,7 +72871,7 @@ function CrosstabTableFormvue_type_template_id_25ad533c_render(_ctx, _cache, $pr
       labels: [$options.module.tt('table_keep'), $options.module.tt('table_drop')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])])]), createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('table_numeric_field'),
     "help-text": $options.module.tt('table_numeric_field_help')
   }, {
@@ -72924,7 +72943,7 @@ function CrosstabTableFormvue_type_template_id_25ad533c_render(_ctx, _cache, $pr
     _: 1
   }, 8, ["label-text", "help-text"])) : createCommentVNode("", true)])]);
 }
-;// ./src/components/Tables/CrosstabTableForm.vue?vue&type=template&id=25ad533c
+;// ./src/components/Tables/CrosstabTableForm.vue?vue&type=template&id=2210f5b8&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTableForm.vue?vue&type=script&lang=js
 
@@ -72977,13 +72996,20 @@ function CrosstabTableFormvue_type_template_id_25ad533c_render(_ctx, _cache, $pr
 });
 ;// ./src/components/Tables/CrosstabTableForm.vue?vue&type=script&lang=js
  
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/CrosstabTableForm.vue?vue&type=style&index=0&id=2210f5b8&scoped=true&lang=css
+// extracted by mini-css-extract-plugin
+
+;// ./src/components/Tables/CrosstabTableForm.vue?vue&type=style&index=0&id=2210f5b8&scoped=true&lang=css
+
 ;// ./src/components/Tables/CrosstabTableForm.vue
 
 
 
 
 ;
-const CrosstabTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CrosstabTableFormvue_type_script_lang_js, [['render',CrosstabTableFormvue_type_template_id_25ad533c_render]])
+
+
+const CrosstabTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(CrosstabTableFormvue_type_script_lang_js, [['render',CrosstabTableFormvue_type_template_id_2210f5b8_scoped_true_render],['__scopeId',"data-v-2210f5b8"]])
 
 /* harmony default export */ var CrosstabTableForm = (CrosstabTableForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableForm.vue?vue&type=script&lang=js
@@ -73134,20 +73160,13 @@ const CrosstabTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(
 });
 ;// ./src/components/Tables/TableForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Tables/TableForm.vue?vue&type=style&index=0&id=7809ae16&scoped=true&lang=css
-// extracted by mini-css-extract-plugin
-
-;// ./src/components/Tables/TableForm.vue?vue&type=style&index=0&id=7809ae16&scoped=true&lang=css
-
 ;// ./src/components/Tables/TableForm.vue
 
 
 
 
 ;
-
-
-const TableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(TableFormvue_type_script_lang_js, [['render',TableFormvue_type_template_id_7809ae16_scoped_true_render],['__scopeId',"data-v-7809ae16"]])
+const TableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(TableFormvue_type_script_lang_js, [['render',TableFormvue_type_template_id_74df9797_render]])
 
 /* harmony default export */ var TableForm = (TableForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=template&id=be7fd41e&scoped=true
@@ -73566,27 +73585,27 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
 const Maps_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Mapsvue_type_script_lang_js, [['render',Mapsvue_type_template_id_be7fd41e_scoped_true_render],['__scopeId',"data-v-be7fd41e"]])
 
 /* harmony default export */ var Maps = (Maps_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=template&id=8484683c&scoped=true
-/* unused harmony import specifier */ var MapsFormvue_type_template_id_8484683c_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var MapsFormvue_type_template_id_8484683c_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=template&id=8fedc00a&scoped=true
+/* unused harmony import specifier */ var MapsFormvue_type_template_id_8fedc00a_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var MapsFormvue_type_template_id_8fedc00a_scoped_true_popScopeId;
 
-const MapsFormvue_type_template_id_8484683c_scoped_true_withScopeId = n => (MapsFormvue_type_template_id_8484683c_scoped_true_pushScopeId("data-v-8484683c"), n = n(), MapsFormvue_type_template_id_8484683c_scoped_true_popScopeId(), n);
-const MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_1 = {
+const MapsFormvue_type_template_id_8fedc00a_scoped_true_withScopeId = n => (MapsFormvue_type_template_id_8fedc00a_scoped_true_pushScopeId("data-v-8fedc00a"), n = n(), MapsFormvue_type_template_id_8fedc00a_scoped_true_popScopeId(), n);
+const MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_1 = {
   key: 0
 };
-const MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_2 = {
+const MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_3 = {
+const MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_4 = {
+const MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-const MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_5 = {
+const MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_5 = {
   key: 0
 };
-function MapsFormvue_type_template_id_8484683c_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function MapsFormvue_type_template_id_8fedc00a_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_coordinate_selector = resolveComponent("coordinate-selector");
@@ -73598,7 +73617,7 @@ function MapsFormvue_type_template_id_8484683c_scoped_true_render(_ctx, _cache, 
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_1, [createBaseVNode("div", MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_2, [createBaseVNode("div", MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -73616,7 +73635,7 @@ function MapsFormvue_type_template_id_8484683c_scoped_true_render(_ctx, _cache, 
       "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
     }, null, 512), [[vModelText, $data.formData.description]])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_2, [createBaseVNode("div", MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('map_coordinate_selector'),
     "help-text": $options.module.tt('map_coordinate_selector_help')
   }, {
@@ -73626,7 +73645,7 @@ function MapsFormvue_type_template_id_8484683c_scoped_true_render(_ctx, _cache, 
       fields: $options.report_fields_by_repeat_instrument[$data.formData.instrument].fields
     }, null, 8, ["modelValue", "fields"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('map_cluster_by_location_or_counts'),
     "help-text": $options.module.tt('map_cluster_by_location_or_counts_help')
   }, {
@@ -73639,7 +73658,7 @@ function MapsFormvue_type_template_id_8484683c_scoped_true_render(_ctx, _cache, 
       labels: [$options.module.tt('map_location'), $options.module.tt('map_counts')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), $data.formData.cluster_by_location_or_counts == 'location' ? (openBlock(), createElementBlock("div", MapsFormvue_type_template_id_8484683c_scoped_true_hoisted_5, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"]), $data.formData.cluster_by_location_or_counts == 'location' ? (openBlock(), createElementBlock("div", MapsFormvue_type_template_id_8fedc00a_scoped_true_hoisted_5, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('map_location_identifier'),
     "help-text": $options.module.tt('map_location_identifier_help')
   }, {
@@ -73703,7 +73722,7 @@ function MapsFormvue_type_template_id_8484683c_scoped_true_render(_ctx, _cache, 
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Maps/MapsForm.vue?vue&type=template&id=8484683c&scoped=true
+;// ./src/components/Maps/MapsForm.vue?vue&type=template&id=8fedc00a&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/CoordinateSelector.vue?vue&type=template&id=8d533a9c&scoped=true
 /* unused harmony import specifier */ var CoordinateSelectorvue_type_template_id_8d533a9c_scoped_true_pushScopeId;
@@ -74082,10 +74101,10 @@ const UniqueLocationIdentifier_exports_ = /*#__PURE__*/(0,exportHelper/* default
 });
 ;// ./src/components/Maps/MapsForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=style&index=0&id=8484683c&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=style&index=0&id=8fedc00a&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Maps/MapsForm.vue?vue&type=style&index=0&id=8484683c&scoped=true&lang=css
+;// ./src/components/Maps/MapsForm.vue?vue&type=style&index=0&id=8fedc00a&scoped=true&lang=css
 
 ;// ./src/components/Maps/MapsForm.vue
 
@@ -74095,27 +74114,27 @@ const UniqueLocationIdentifier_exports_ = /*#__PURE__*/(0,exportHelper/* default
 ;
 
 
-const MapsForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapsFormvue_type_script_lang_js, [['render',MapsFormvue_type_template_id_8484683c_scoped_true_render],['__scopeId',"data-v-8484683c"]])
+const MapsForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapsFormvue_type_script_lang_js, [['render',MapsFormvue_type_template_id_8fedc00a_scoped_true_render],['__scopeId',"data-v-8fedc00a"]])
 
 /* harmony default export */ var MapsForm = (MapsForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=13e3abdf&scoped=true
-/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=7c598bb4&scoped=true
+/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_popScopeId;
 
-const NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_withScopeId = n => (NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_pushScopeId("data-v-13e3abdf"), n = n(), NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_popScopeId(), n);
-const NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_1 = {
+const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_withScopeId = n => (NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_pushScopeId("data-v-7c598bb4"), n = n(), NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_popScopeId(), n);
+const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_1 = {
   key: 0
 };
-const NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_2 = {
+const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_2 = {
   class: "AG-two-panes"
 };
-const NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_3 = {
+const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_3 = {
   class: "AG-pane-left"
 };
-const NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_4 = {
+const NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_4 = {
   class: "AG-pane-right"
 };
-function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+function NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_instrument_selector = resolveComponent("instrument-selector");
   const _component_helpful_parameter = resolveComponent("helpful-parameter");
   const _component_radio_component = resolveComponent("radio-component");
@@ -74125,7 +74144,7 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
     modelValue: $data.formData.instrument,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => $data.formData.instrument = $event),
     availableInstruments: $options.availableInstruments
-  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_1, [createBaseVNode("div", NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_2, [createBaseVNode("div", NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
+  }, null, 8, ["modelValue", "availableInstruments"]), $data.formData.instrument !== null && typeof $data.formData.instrument === 'string' ? (openBlock(), createElementBlock("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_1, [createBaseVNode("div", null, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('title'),
     "help-text": $options.module.tt('title_help')
   }, {
@@ -74135,28 +74154,28 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
     }, null, 512), [[vModelText, $data.formData.title]])]),
     _: 1
   }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+    "label-text": $options.module.tt('description'),
+    "help-text": $options.module.tt('description_help')
+  }, {
+    default: withCtx(() => [withDirectives(createBaseVNode("input", {
+      type: "text",
+      "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.description = $event)
+    }, null, 512), [[vModelText, $data.formData.description]])]),
+    _: 1
+  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('graph_type'),
     "help-text": $options.module.tt('graph_type_help')
   }, {
     default: withCtx(() => [createVNode(_component_radio_component, {
       modelValue: $data.formData.graph_type,
-      "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => $data.formData.graph_type = $event),
+      "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => $data.formData.graph_type = $event),
       name: 'graph_type',
       values: ['network_graph'],
       defaultValue: 'network_graph',
       labels: [$options.module.tt('network_graph')]
     }, null, 8, ["modelValue", "labels"])]),
     _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
-    "label-text": $options.module.tt('description'),
-    "help-text": $options.module.tt('description_help')
-  }, {
-    default: withCtx(() => [withDirectives(createBaseVNode("input", {
-      type: "text",
-      "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => $data.formData.description = $event)
-    }, null, 512), [[vModelText, $data.formData.description]])]),
-    _: 1
-  }, 8, ["label-text", "help-text"]), createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_2, [createBaseVNode("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_3, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('numeric_field_x'),
     "help-text": $options.module.tt('numeric_field_help')
   }, {
@@ -74166,7 +74185,7 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
       fields: $options.report_fields_by_repeat_instrument[$data.formData.instrument].fields
     }, null, 8, ["modelValue", "fields"])]),
     _: 1
-  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
+  }, 8, ["label-text", "help-text"])]), createBaseVNode("div", NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_hoisted_4, [createVNode(_component_helpful_parameter, {
     "label-text": $options.module.tt('numeric_field_y'),
     "help-text": $options.module.tt('numeric_field_help')
   }, {
@@ -74205,7 +74224,7 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
     _: 1
   }, 8, ["label-text", "help-text"])])])])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=13e3abdf&scoped=true
+;// ./src/components/Network/NetworkGraphForm.vue?vue&type=template&id=7c598bb4&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=script&lang=js
 
@@ -74323,10 +74342,10 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
 });
 ;// ./src/components/Network/NetworkGraphForm.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=13e3abdf&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=7c598bb4&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=13e3abdf&scoped=true&lang=css
+;// ./src/components/Network/NetworkGraphForm.vue?vue&type=style&index=0&id=7c598bb4&scoped=true&lang=css
 
 ;// ./src/components/Network/NetworkGraphForm.vue
 
@@ -74336,7 +74355,7 @@ function NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render(_ctx, 
 ;
 
 
-const NetworkGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphFormvue_type_script_lang_js, [['render',NetworkGraphFormvue_type_template_id_13e3abdf_scoped_true_render],['__scopeId',"data-v-13e3abdf"]])
+const NetworkGraphForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(NetworkGraphFormvue_type_script_lang_js, [['render',NetworkGraphFormvue_type_template_id_7c598bb4_scoped_true_render],['__scopeId',"data-v-7c598bb4"]])
 
 /* harmony default export */ var NetworkGraphForm = (NetworkGraphForm_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Network/NetworkGraph.vue?vue&type=template&id=1cdc34d7&scoped=true

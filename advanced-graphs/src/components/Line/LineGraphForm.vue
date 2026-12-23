@@ -6,14 +6,17 @@
             :availableInstruments="availableInstruments"
         ></instrument-selector>
         <!-- Keyed so that the field lists start again when the instrument changes -->
-        <div v-if="typeof formData.instrument === 'string'" :key="formData.instrument" class="AG-two-panes">
-            <div class="AG-pane">
+        <div v-if="typeof formData.instrument === 'string'" :key="formData.instrument">
+            <div>
                 <helpful-parameter :label-text="module.tt('title')" :help-text="module.tt('title_help')">
                     <input type="text" v-model="formData.title">
                 </helpful-parameter>
                 <helpful-parameter :label-text="module.tt('description')" :help-text="module.tt('description_help')">
                     <input type="text" v-model="formData.description">
                 </helpful-parameter>
+            </div>
+            <div class="AG-two-panes">
+            <div class="AG-pane">
                 <helpful-parameter :label-text="module.tt('line_x_field')" :help-text="module.tt('line_x_field_help')">
                     <scatter-field-selector v-model="formData.x_field" :fields="fields"></scatter-field-selector>
                 </helpful-parameter>
@@ -64,6 +67,7 @@
                 <helpful-parameter :label-text="module.tt('palette')" :help-text="module.tt('line_palette_help')">
                     <palette-selector v-model="formData.palette_brewer"></palette-selector>
                 </helpful-parameter>
+            </div>
             </div>
         </div>
     </form>

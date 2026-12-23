@@ -1,6 +1,7 @@
 <template>
     <div>
-        <div v-if="graphType == 'table'">
+        <div v-if="graphType == 'table'" class="AG-two-panes">
+          <div class="AG-pane-left">
             <!-- Categorical Field Selector -->
             <helpful-parameter
                 :label-text="module.tt('table_categorical_field')"
@@ -36,6 +37,8 @@
                         :labels="[module.tt('table_keep'), module.tt('table_drop')]"
                 ></radio-component>
             </helpful-parameter>
+          </div>
+          <div class="AG-pane-right">
             <!-- Numeric Field -->
             <helpful-parameter
                     :label-text="module.tt('table_numeric_field')"
@@ -79,8 +82,6 @@
                     :labels="[module.tt('count'), module.tt('sum'), module.tt('mean'), module.tt('min'), module.tt('max')]"
                 ></radio-component>
             </helpful-parameter>
-        </div>
-        <div>
             <!-- Percents or Totals (percents of a mean, minimum or maximum have no meaning) -->
             <helpful-parameter
                 v-if="hasSum(formData)"
@@ -95,6 +96,7 @@
                     :labels="[module.tt('table_totals'), module.tt('table_percents'), module.tt('table_both')]"
                 ></radio-component>
             </helpful-parameter>
+          </div>
         </div>
     </div>
 </template>
@@ -151,3 +153,21 @@
         },
     }
 </script>
+
+<style scoped>
+  .AG-two-panes {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .AG-pane-left {
+    width: 50%;
+  }
+
+  .AG-pane-right {
+    width: 50%;
+    margin-left: 20px;
+  }
+
+</style>

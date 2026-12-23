@@ -1,6 +1,8 @@
 <template>
     <div>
         <div v-if="graphType == 'table'">
+          <div class="AG-two-panes">
+            <div class="AG-pane-left">
             <!-- Categorical Field One -->
             <helpful-parameter
                   :label-text="module.tt('table_categorical_field_one')"
@@ -37,6 +39,8 @@
                       :labels="[module.tt('table_keep'), module.tt('table_drop')]"
                   ></radio-component>
               </helpful-parameter>
+            </div>
+            <div class="AG-pane-right">
                <!-- Categorical Field Two -->
                <helpful-parameter
                   :label-text="module.tt('table_categorical_field_two')"
@@ -73,6 +77,8 @@
                       :labels="[module.tt('table_keep'), module.tt('table_drop')]"
                   ></radio-component>
               </helpful-parameter>
+            </div>
+          </div>
               <!-- Numeric Field -->
               <helpful-parameter
                   :label-text="module.tt('table_numeric_field')"
@@ -202,3 +208,21 @@
         },
     }
 </script>
+
+<style scoped>
+  .AG-two-panes {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .AG-pane-left {
+    width: 50%;
+  }
+
+  .AG-pane-right {
+    width: 50%;
+    margin-left: 20px;
+  }
+
+</style>

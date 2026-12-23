@@ -7,8 +7,7 @@
         :availableInstruments="availableInstruments"
         ></instrument-selector>
         <div v-if="formData.instrument !== null && typeof formData.instrument === 'string'">
-            <div class="AG-two-panes">
-              <div class="AG-pane-left">
+            <div>
               <!-- Title -->
               <helpful-parameter
                   :label-text="module.tt('title')"
@@ -21,6 +20,9 @@
                   :help-text="module.tt('description_help')">
                   <input type="text" v-model="formData.description">
               </helpful-parameter>
+            </div>
+            <div class="AG-two-panes">
+              <div class="AG-pane-left">
                   <!-- Numeric Field X-->
                   <helpful-parameter
                           :label-text="module.tt('scatter_field_x')"

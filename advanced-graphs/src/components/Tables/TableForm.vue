@@ -7,8 +7,7 @@
         :availableInstruments="availableInstruments"
         ></instrument-selector>
         <div v-if="formData.instrument !== null && typeof formData.instrument === 'string'">
-          <div class="AG-two-panes">
-            <div class="AG-pane-left">
+          <div>
               <!-- Title -->
               <helpful-parameter
                   :label-text="module.tt('title')"
@@ -34,8 +33,8 @@
                       :labels="[module.tt('table_type_summary'), module.tt('table_type_crosstab')]"
                   ></radio-component>
               </helpful-parameter>
-            </div>
-            <div class="AG-pane-right">
+          </div>
+          <div>
               <summary-table-form
                 v-if="formData.table_type === 'summary'"
                 graphType="table"
@@ -50,7 +49,6 @@
                 @updateCellData="$emit('updateCellData', $event)"
                 @isReady="$emit('isReady', $event)">
               </crosstab-table-form>
-            </div>
           </div>
         </div>
       </form>
@@ -214,20 +212,3 @@
   };
   </script>
 
-  <style scoped>
-    .AG-two-panes {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-    }
-
-    .AG-pane-left {
-      width: 50%;
-    }
-
-    .AG-pane-right {
-      width: 50%;
-      margin-left: 20px;
-    }
-
-  </style>
