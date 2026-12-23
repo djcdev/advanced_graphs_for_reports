@@ -227,80 +227,46 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		return $fields;
 	}
 	
-	// returns the report fields by repeating instument
+	// Returns the report's fields grouped by repeating instrument: [form_name => {form_name, label, fields}].
+	// The '' group holds the fields that aren't in a repeating instrument, including those in repeating events,
+	// whose report rows have no instrument name either.
+	// An instrument can repeat in some events but not in others. Its fields are then in both groups.
 	public function getReportFieldsByRepeatInstrument($project_id, $report_id) {
-		$Proj = $this->getProject($project_id);
-		$data_dictionary = REDCap::getDataDictionary($project_id, "array");
-		// getRepeatingForms crashes for longitudinal as at some point in the call stack the project 
-		// must have only a single event
-		if(!REDCap::isLongitudinal())
-			$repeat_instruments = $Proj->getRepeatingForms();
-		else
-		{
-			$repeat_instruments = array();
-			$events = REDCap::getEventNames();
-			$is_longitudinal = true;
-		}
+		$Proj = new \Project($project_id);
+		$data_dictionary = $this->getDataDictionary($project_id);
 
-		$report_fields =$this->getReportFields($project_id, $report_id);
-
-		$repeat_dictionary = array();
-		$non_repeats = array();
-
-		// get the repeating instruments
-		foreach ($repeat_instruments as $instrument) {
-			$repeat_dictionary[$instrument] = array("form_name" => $instrument, "label" => REDCap::getInstrumentNames($instrument, $project_id), "fields" => array());
-		}
-
-		$repeat_dictionary[""] = array("form_name" => "", "label" => $this->tt('non_repeat_instrument_label'), "fields" => array());
-
-		// If the project is longitudinal we loop over the event id's, get the valid fields for the event, and 
-		// if the field is in the report we append the event and add the 
-		if($is_longitudinal)
-		{
-			$event_ids = array_keys($events);
-			foreach($event_ids as $event_id)
-			{
-				$valid_fields = REDCap::getValidFieldsByEvents($project_id, $event_id);
-				// Go through the valid fields for this event.
-				foreach($valid_fields as $valid_field)
-				{
-					// If a valid field is in the reports fields array add it.
-					if(in_array($valid_field, $report_fields))
-					{
-						$field = $data_dictionary[$valid_field];
-						if(!$field)
-							continue;
-
-						$field['field_label'] .= ' - ' . REDCap::getEventNames(false, false, $event_id);
-						$repeat_dictionary[""]['fields'][] = $field;
-					}
-				}
-			}			
-		}
-		else
-		{ 
-			// get the fields for each repeating instrument
-			foreach ($report_fields as $field_name) {
-				$field = $data_dictionary[$field_name];
-
-				if (!$field)
-					continue;
-
-				if (in_array($field['form_name'], $repeat_instruments))
-					$repeat_dictionary[$field['form_name']]['fields'][] = $field;
-				else
-					$repeat_dictionary[""]['fields'][] = $field;
+		// Find the instruments that repeat in some event, and those that don't repeat in some event
+		$repeating = [];
+		$non_repeating = [];
+		foreach ($Proj->eventsForms as $event_id => $forms) {
+			foreach ($forms as $form) {
+				if ($Proj->isRepeatingForm($event_id, $form)) $repeating[$form] = true;
+				else $non_repeating[$form] = true;
 			}
 		}
 
-		if (!count($repeat_dictionary[""]['fields']))
-			unset($repeat_dictionary[""]);
+		$groups = [];
+		// $Proj->forms keeps the instruments in project order
+		foreach (array_keys($Proj->forms) as $form) {
+			if (isset($repeating[$form])) {
+				$groups[$form] = ["form_name" => $form, "label" => REDCap::getInstrumentNames($form, $project_id), "fields" => []];
+			}
+		}
+		$groups[""] = ["form_name" => "", "label" => $this->tt('non_repeat_instrument_label'), "fields" => []];
 
-		// return an array of repeating instruments and non repeating fields
-		return $repeat_dictionary;
+		foreach ($this->getReportFields($project_id, $report_id) as $field_name) {
+			$field = $data_dictionary[$field_name] ?? null;
+			if (!$field) continue;
+
+			$form = $field['form_name'];
+			if (isset($repeating[$form])) $groups[$form]['fields'][] = $field;
+			if (isset($non_repeating[$form])) $groups[""]['fields'][] = $field;
+		}
+
+		if (!count($groups[""]['fields'])) unset($groups[""]);
+
+		return $groups;
 	}
-
 
 	function getReport($report_id) {
 		// Retrieve report from redcap

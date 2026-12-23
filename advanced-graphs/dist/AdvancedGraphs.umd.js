@@ -73160,32 +73160,32 @@ const CrosstabTableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(
 const TableForm_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(TableFormvue_type_script_lang_js, [['render',TableFormvue_type_template_id_7809ae16_scoped_true_render],['__scopeId',"data-v-7809ae16"]])
 
 /* harmony default export */ var TableForm = (TableForm_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=template&id=5f4b9c44&scoped=true
-/* unused harmony import specifier */ var Mapsvue_type_template_id_5f4b9c44_scoped_true_pushScopeId;
-/* unused harmony import specifier */ var Mapsvue_type_template_id_5f4b9c44_scoped_true_popScopeId;
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=template&id=4b4eaaba&scoped=true
+/* unused harmony import specifier */ var Mapsvue_type_template_id_4b4eaaba_scoped_true_pushScopeId;
+/* unused harmony import specifier */ var Mapsvue_type_template_id_4b4eaaba_scoped_true_popScopeId;
 
-const Mapsvue_type_template_id_5f4b9c44_scoped_true_withScopeId = n => (Mapsvue_type_template_id_5f4b9c44_scoped_true_pushScopeId("data-v-5f4b9c44"), n = n(), Mapsvue_type_template_id_5f4b9c44_scoped_true_popScopeId(), n);
-const Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_1 = {
+const Mapsvue_type_template_id_4b4eaaba_scoped_true_withScopeId = n => (Mapsvue_type_template_id_4b4eaaba_scoped_true_pushScopeId("data-v-4b4eaaba"), n = n(), Mapsvue_type_template_id_4b4eaaba_scoped_true_popScopeId(), n);
+const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_1 = {
   class: "AG-graph-container"
 };
-const Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_2 = {
+const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_2 = {
   class: "AG-graph-title"
 };
-const Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_3 = {
+const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_3 = {
   ref: "graphContainer",
   class: "AG-graphContainer"
 };
-const Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_4 = {
+const Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_4 = {
   class: "AG-graph-description"
 };
-function Mapsvue_type_template_id_5f4b9c44_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_1, [createBaseVNode("div", Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_3, null, 512), createBaseVNode("div", Mapsvue_type_template_id_5f4b9c44_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
+function Mapsvue_type_template_id_4b4eaaba_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_1, [createBaseVNode("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_2, [createBaseVNode("h3", null, toDisplayString($props.parameters.title || ""), 1)]), createBaseVNode("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_3, null, 512), createBaseVNode("div", Mapsvue_type_template_id_4b4eaaba_scoped_true_hoisted_4, [createBaseVNode("p", null, toDisplayString($props.parameters.description || ""), 1)]), $props.editorMode ? (openBlock(), createBlock(resolveDynamicComponent($data.moreOptionsComponent), {
     key: 0,
     parameters: $props.parameters,
     onUpdateParameters: _cache[0] || (_cache[0] = $event => $options.updateParameters($event))
   }, null, 40, ["parameters"])) : createCommentVNode("", true)]);
 }
-;// ./src/components/Maps/Maps.vue?vue&type=template&id=5f4b9c44&scoped=true
+;// ./src/components/Maps/Maps.vue?vue&type=template&id=4b4eaaba&scoped=true
 
 // EXTERNAL MODULE: ./node_modules/leaflet/dist/leaflet-src.js
 var leaflet_src = __webpack_require__(3481);
@@ -73501,7 +73501,8 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
       map.addLayer(markers);
     },
     processData() {
-      var filteredReport = this.report;
+      // Get a dataframe that only has entries for the instrument specified by the instrument parameter
+      var filteredReport = this.report.filter(row => row['redcap_repeat_instrument'] == (this.parameters.instrument ?? ''));
       if (this.parameters.na_numeric === 'drop') {
         filteredReport = filteredReport.filter(row => row[this.parameters.numeric_field] !== '');
       }
@@ -73524,6 +73525,8 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
 
       //console.log('coordinateFields', coordinateFields);
 
+      // Rows without coordinates can't be placed on the map (blanks would be drawn at 0, 0)
+      filteredReport = filteredReport.filter(row => row[longitude] !== '' && row[latitude] !== '');
       groupKeys.push(d => d[longitude]);
       groupKeys.push(d => d[latitude]);
       if (this.parameters.location_identifier) {
@@ -73557,10 +73560,10 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
 });
 ;// ./src/components/Maps/Maps.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=style&index=0&id=5f4b9c44&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/Maps.vue?vue&type=style&index=0&id=4b4eaaba&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/Maps/Maps.vue?vue&type=style&index=0&id=5f4b9c44&scoped=true&lang=css
+;// ./src/components/Maps/Maps.vue?vue&type=style&index=0&id=4b4eaaba&scoped=true&lang=css
 
 ;// ./src/components/Maps/Maps.vue
 
@@ -73570,7 +73573,7 @@ const MapOptions_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(MapOpti
 ;
 
 
-const Maps_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Mapsvue_type_script_lang_js, [['render',Mapsvue_type_template_id_5f4b9c44_scoped_true_render],['__scopeId',"data-v-5f4b9c44"]])
+const Maps_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(Mapsvue_type_script_lang_js, [['render',Mapsvue_type_template_id_4b4eaaba_scoped_true_render],['__scopeId',"data-v-4b4eaaba"]])
 
 /* harmony default export */ var Maps = (Maps_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/Maps/MapsForm.vue?vue&type=template&id=8484683c&scoped=true

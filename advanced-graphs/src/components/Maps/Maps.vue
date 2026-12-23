@@ -225,7 +225,8 @@ export default {
             map.addLayer(markers);
         },
         processData() {
-            var filteredReport = this.report;
+            // Get a dataframe that only has entries for the instrument specified by the instrument parameter
+            var filteredReport = this.report.filter(row => row['redcap_repeat_instrument'] == (this.parameters.instrument ?? ''));
 
             if (this.parameters.na_numeric === 'drop') {
                 filteredReport = filteredReport.filter(row => row[this.parameters.numeric_field] !== '');
@@ -250,6 +251,9 @@ export default {
             const latitude = coordinateFields.latitude.field_name;            
 
             //console.log('coordinateFields', coordinateFields);
+
+            // Rows without coordinates can't be placed on the map (blanks would be drawn at 0, 0)
+            filteredReport = filteredReport.filter(row => row[longitude] !== '' && row[latitude] !== '');
 
             groupKeys.push(d => d[longitude]);
             groupKeys.push(d => d[latitude]);
