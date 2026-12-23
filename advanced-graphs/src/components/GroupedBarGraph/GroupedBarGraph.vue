@@ -383,6 +383,8 @@ export default {
                 const color_label_rotate = parameters.color_label_rotate ? Number(parameters.color_label_rotate) : 0;
                 const color_label_size = parameters.color_label_size ? Number(parameters.color_label_size) : 10;
 
+                const group_lines = Math.max(1, ...barDomain.map(d => x_tick_format(d).split('\n').length));
+
                 console.log(color_label_size,color_label_rotate);
                 xAxisLabels = Plot.axisX(colorDomain, {
                     domain: colorDomain,
@@ -439,7 +441,9 @@ export default {
                         barLabels,
                     ],
                     marginLeft: parameters.left_margin ? parameters.left_margin : 80,
-                    marginBottom: bottom_margin
+                    marginBottom: bottom_margin,
+                    // Group names of more than one line need room above the bars
+                    ...(group_lines > 1 ? { marginTop: (group_lines + 1) * color_label_size + 10 } : {})
                 });
                     d3.select(graph).attr('font-size', color_label_size);
                     
