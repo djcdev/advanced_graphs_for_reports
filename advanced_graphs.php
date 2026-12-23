@@ -14,8 +14,16 @@ namespace VIHA\AdvancedGraphsInteractive;
 		exit;
 	}
 
-	// Get the data dictionary
-	$dashboards = $module->getDashboards($project_id);
+	// Users who can't edit dashboards only see those whose report they can view
+	$can_edit = $module->canEditDashboards($project_id);
+	$dashboards = [];
+	foreach ($module->getDashboards($project_id) as $dashboard) {
+		if (!$can_edit && !$module->canViewReport($project_id, $dashboard['report_id'])) continue;
+		if ($dashboard['is_public'] == "1") {
+			$dashboard['public_hash'] = $module->getPublicHash($project_id, $dashboard['dash_id']);
+		}
+		$dashboards[] = $dashboard;
+	}
 
 
 	$module->loadJS('advanced-graphs/dist/AdvancedGraphs.umd.js');
@@ -36,7 +44,7 @@ namespace VIHA\AdvancedGraphsInteractive;
 			var dashboards = <?php echo json_encode($module::escape($dashboards)); ?>;
 
 			// Initialize the module from AdvancedGraphsModule.js
-			var app = AdvancedGraphs.createDashboardListApp(module, dashboards);
+			var app = AdvancedGraphs.createDashboardListApp(module, dashboards, <?php echo $can_edit ? 'true' : 'false'; ?>);
 
 			app.mount('#advanced_graphs');
 		});

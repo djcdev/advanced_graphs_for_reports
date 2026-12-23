@@ -13,6 +13,12 @@ if ($project_id === null || $project_id === false || $dash_id === null || $dash_
     exit;
 }
 
+if (!$module->canEditDashboards($project_id)) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_no_edit_rights')) . "</h1>";
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
+}
+
 $dashboards = $module->getDashboards($project_id, $dash_id);
 if (empty($dashboards)) {
     echo "<h1 style='color: red;'>Dashboard not found</h1>";
@@ -21,6 +27,12 @@ if (empty($dashboards)) {
 }
 $dashboard = $dashboards[0];
 $report_id = $dashboard['report_id'];
+
+if (!$module->canViewReport($project_id, $report_id)) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_no_report_access')) . "</h1>";
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
+}
 
 // The charts render from the report data, exactly as on view_dash.php
 $report = $module->getReport($report_id);

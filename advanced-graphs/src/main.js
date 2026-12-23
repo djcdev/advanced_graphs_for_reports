@@ -23,10 +23,12 @@ export function createDashboardEditorApp (module, dashboard, report, data_dictio
     return app;
 }
 
-export function createDashboardListApp(module, dashboards) {
+// can_edit: show the edit, copy and delete buttons (the server also checks this right)
+export function createDashboardListApp(module, dashboards, can_edit = false) {
     const app = createApp(DashboardList, {
         module: module,
         dashboards: dashboards,
+        can_edit: can_edit,
     });
 
     app.component('font-awesome-icon', FontAwesomeIcon);

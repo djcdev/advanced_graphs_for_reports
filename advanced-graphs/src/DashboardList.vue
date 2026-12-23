@@ -7,9 +7,9 @@
         <th></th>
         <th>{{ module.tt('dashboard_list_public_link') }}</th>
         <th>{{ module.tt('dashboard_list_view') }}</th>
-        <th>{{ module.tt('dashboard_list_edit') }}</th>
-        <th>{{ module.tt('dashboard_list_copy') }}</th>
-        <th>{{ module.tt('dashboard_list_delete') }}</th>
+        <th v-if="can_edit">{{ module.tt('dashboard_list_edit') }}</th>
+        <th v-if="can_edit">{{ module.tt('dashboard_list_copy') }}</th>
+        <th v-if="can_edit">{{ module.tt('dashboard_list_delete') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -25,17 +25,17 @@
             {{ module.tt('dashboard_list_view_button') }}
           </button>
         </td>
-        <td>
+        <td v-if="can_edit">
           <button class="btn btn-warning" @click="editDashboard(dashboard)">
             {{ module.tt('dashboard_list_edit_button') }}
           </button>
         </td>
-        <td>
+        <td v-if="can_edit">
           <button class="btn btn-secondary" :disabled="copying" @click="copyDashboard(index)">
             {{ module.tt('dashboard_list_copy_button') }}
           </button>
         </td>
-        <td>
+        <td v-if="can_edit">
           <button class="btn btn-danger" @click="deleteDashboard(index)">
             {{ module.tt('dashboard_list_delete_button') }}
           </button>
@@ -69,7 +69,11 @@ export default {
     dashboards: {
       type: Array,
       default: () => []
-    }
+    },
+    can_edit: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -115,8 +119,8 @@ export default {
       if (this.isPublic(dashboard)) {
         return this.module.getUrl('view_dash_public.php')
         + '&NOAUTH'
-        + '&report_id=' + dashboard.report_id 
-        + '&dash_id=' + dashboard.dash_id;
+        + '&dash_id=' + encodeURIComponent(dashboard.dash_id)
+        + '&hash=' + encodeURIComponent(dashboard.public_hash);
       
       }
 

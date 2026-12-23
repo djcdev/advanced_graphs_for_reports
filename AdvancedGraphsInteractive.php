@@ -44,6 +44,9 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		$report_id = filter_input(INPUT_GET, 'report_id', FILTER_VALIDATE_INT);
 
 		if ($link['id'] == "edit_dash") {
+			// Returning null also makes REDCap refuse to load the page itself
+			if (!$this->canEditDashboards($project_id)) return(null);
+
 			if ($report_id !== null && $report_id !== false) {
 				$link['url'] .= "&dash_id=0&report_id=$report_id";
 			}
@@ -60,8 +63,15 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
     }
 
 	function redcap_module_ajax($action, $payload, $project_id, $record, $instrument, $event_id, $repeat_instance, $survey_hash, $response_id, $survey_queue_hash, $page, $page_full, $user_id, $group_id){
+		// Everything except getReportName changes dashboards
+		if ($action !== 'getReportName' && !$this->canEditDashboards($project_id)) {
+			return json_encode($action === 'saveDashboard' ? ['error' => $this->tt('dashboard_no_edit_rights')] : false);
+		}
+
         if($action === 'newDashboard'){
-            return json_encode($this->newDash($project_id, $payload));
+			$report_id = filter_var($payload, FILTER_VALIDATE_INT);
+			if ($report_id === false || !$this->reportBelongsToProject($project_id, $report_id)) return json_encode(false);
+            return json_encode($this->newDash($project_id, $report_id));
         }
 		else if($action === 'saveDashboard'){
 			// Use the project ID REDCap verified for this request, never one supplied by the client
@@ -90,7 +100,7 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		else if ($action === 'getReportName') {
 			// Use the project ID REDCap verified for this request, never one supplied by the client
 			$report_id = filter_var($payload["report_id"] ?? null, FILTER_VALIDATE_INT);
-			if ($report_id === false || $report_id === null) return json_encode(false);
+			if ($report_id === false || $report_id === null || !$this->canViewReport($project_id, $report_id)) return json_encode(false);
 			return $this->getReportName($project_id, $report_id);
 		}
 		else {
@@ -98,6 +108,69 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		}
     }
 	
+	// Whether the current user may create, edit, copy, delete or publish dashboards in a project.
+	// Uses REDCap's own "Add/Edit/Organize Reports" right, since dashboards are built from reports.
+	public function canEditDashboards($project_id) {
+		if (ExternalModules::isSuperUser()) return true;
+
+		// REDCap keys privileges by lower-case username
+		$username = strtolower((string)ExternalModules::getUsername());
+		if ($username === '' || !$project_id) return false;
+		$rights = \UserRights::getPrivileges($project_id, $username)[$project_id][$username] ?? null;
+		return ($rights['reports'] ?? null) == 1;
+	}
+
+	// REDCap::getReport() finds the project from the report ID alone, so without this check a
+	// dashboard could show the data of a report in another project.
+	public function reportBelongsToProject($project_id, $report_id) {
+		$q = $this->query("select 1 from redcap_reports where project_id = ? and report_id = ?", [$project_id, $report_id]);
+		return (bool)$q->fetch_assoc();
+	}
+
+	// Whether the current user may view a report of this project (same rule as REDCap's report page)
+	public function canViewReport($project_id, $report_id) {
+		if (!$this->reportBelongsToProject($project_id, $report_id)) return false;
+		if ($this->canEditDashboards($project_id)) return true;
+
+		// getReportNames() reads the user's role and DAG from the global $user_rights
+		global $user_rights;
+		$username = strtolower((string)ExternalModules::getUsername());
+		if ($username === '') return false;
+		$rights = \UserRights::getPrivileges($project_id, $username)[$project_id][$username] ?? null;
+		if (!$rights) return false;
+		$original_rights = $user_rights;
+		$user_rights = $rights;
+		try {
+			return \DataExport::getReportNames($report_id, true, false, true, $project_id) !== null;
+		} finally {
+			$user_rights = $original_rights;
+		}
+	}
+
+	private function publicHashKey($dash_id) {
+		return 'public-hash-' . (int)$dash_id;
+	}
+
+	// Returns the random token in a public dashboard's link, creating it if there is none yet
+	public function getPublicHash($project_id, $dash_id) {
+		$hash = $this->getProjectSetting($this->publicHashKey($dash_id), $project_id);
+		if (!is_string($hash) || $hash === '') {
+			$hash = bin2hex(random_bytes(16));
+			$this->setProjectSetting($this->publicHashKey($dash_id), $hash, $project_id);
+		}
+		return $hash;
+	}
+
+	public function isValidPublicHash($project_id, $dash_id, $hash) {
+		$expected = $this->getProjectSetting($this->publicHashKey($dash_id), $project_id);
+		return is_string($hash) && is_string($expected) && $expected !== '' && hash_equals($expected, $hash);
+	}
+
+	// Makes the current public link stop working for good; publishing again creates a new one
+	public function revokePublicHash($project_id, $dash_id) {
+		$this->removeProjectSetting($this->publicHashKey($dash_id), $project_id);
+	}
+
 	function loadJS($js_file, $folder = "js", $outputToPage=true) {
 		if($this->module_js_path == null)
 		{
@@ -139,7 +212,7 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		$sql = "select title from redcap_reports where project_id = ? and report_id = ?";
 		$q = $this->query($sql, [$project_id, $report_id]);
 		$row = $q->fetch_assoc();
-		return $row['title'];
+		return $row['title'] ?? '';
 	}
 
 	// returns the report fields
@@ -434,6 +507,8 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		$query = $this->query($sql, $params);
 		if (!$query) $errors += 1;
 
+		if (!$is_public) $this->revokePublicHash($pid, $dash_id);
+
 		// Return the new dashboard
 		return $this->getDashboards($pid, $dash_id);
 	}
@@ -489,7 +564,8 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		// Get all dashboards
 		$sql = "select * from $dashboard_table_name where project_id = ?";
 		$params = [$project_id];
-		if ($dash_id != null) {
+		// Strict, so that a dash_id of 0 finds nothing rather than every dashboard
+		if ($dash_id !== null) {
 			$sql .= " and dash_id = ?";
 			$params[] = $dash_id;
 		}
@@ -516,6 +592,7 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		$params = array($pid, $dash_id);
 		$q = $this->query($sql, $params);
 		if (!$q) return false;
+		$this->revokePublicHash($pid, $dash_id);
 		// Fix ordering of reports (if needed) now that this report has been removed
 		$this->checkDashOrder($pid);
 
@@ -581,8 +658,8 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		// and make sure it begins with 1 and ends with field order equal to the total field count.
 		$sql = "select sum(dash_order) as actual, round(count(1)*(count(1)+1)/2) as ideal,
 				min(dash_order) as min, max(dash_order) as max, count(1) as dash_count
-				from $dashboard_table_name where project_id = " . $pid;
-		$q = $this->query($sql, []);
+				from $dashboard_table_name where project_id = ?";
+		$q = $this->query($sql, [$pid]);
 		$row = $q->fetch_assoc();
 		db_free_result($q);
 		if ( ($row['actual'] != $row['ideal']) || ($row['min'] != '1') || ($row['max'] != $row['dash_count']) )
@@ -600,29 +677,29 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		$this->query($sql, []);
 		// Reset field_order of all fields, beginning with "1"
 		$sql = "update $dashboard_table_name
-				set dash_order = @n := @n + 1 where project_id = ".$pid."
+				set dash_order = @n := @n + 1 where project_id = ?
 				order by dash_order, dash_id";
-		if (!$this->query($sql, []))
+		if (!$this->query($sql, [$pid]))
 		{
 			// If unique key prevented easy fix, then do manually via looping
 			$sql = "select dash_id from $dashboard_table_name
-					where project_id = ".$pid."
+					where project_id = ?
 					order by dash_order, dash_id";
-			$q = $this->query($sql, []);
+			$q = $this->query($sql, [$pid]);
 			$dash_order = 1;
 			$dash_orders = array();
 			while ($row = $q->fetch_assoc()) {
 				$dash_orders[$row['dash_id']] = $dash_order++;
 			}
 			// Reset all orders to null
-			$sql = "update $dashboard_table_name set dash_order = null where project_id = ".PROJECT_ID;
-			$this->query($sql, []);
+			$sql = "update $dashboard_table_name set dash_order = null where project_id = ?";
+			$this->query($sql, [$pid]);
 			foreach ($dash_orders as $dash_id=>$dash_order) {
 				// Set order of each individually
 				$sql = "update $dashboard_table_name
-						set dash_order = $dash_order 
-						where dash_id = $dash_id";
-				$this->query($sql, []);
+						set dash_order = ?
+						where project_id = ? and dash_id = ?";
+				$this->query($sql, [$dash_order, $pid, $dash_id]);
 			}
 		}
 		// Return boolean on success

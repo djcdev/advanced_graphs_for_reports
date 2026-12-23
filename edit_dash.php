@@ -14,6 +14,11 @@ if ($project_id === null || $project_id === false) {
     include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
     exit;
 }
+if (!$module->canEditDashboards($project_id)) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_no_edit_rights')) . "</h1>";
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
+}
 if ($dash_id === null || $dash_id === false) {
     $dash_id = 0;
 }
@@ -22,7 +27,12 @@ if ($dash_id === null || $dash_id === false) {
 if ($dash_id == 0) {
     $dashboard = array();
 } else {
-    $dashboard = $module->getDashboards($project_id, $dash_id)[0];
+    $dashboard = $module->getDashboards($project_id, $dash_id)[0] ?? null;
+}
+if ($dashboard === null) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_not_found')) . "</h1>";
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
 }
 
 // Get the associated report ID from the dashboard
@@ -54,6 +64,13 @@ if (isset($dashboard['report_id'])) {
 if ($report_id == null) {
     echo "<h1>You need to create a report before you can create a dashboard.</h1>";
     // Header
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
+}
+
+// The report must belong to this project and be one the user can view
+if (!$module->canViewReport($project_id, $report_id)) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_no_report_access')) . "</h1>";
     include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
     exit;
 }

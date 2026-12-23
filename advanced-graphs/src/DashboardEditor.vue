@@ -142,11 +142,19 @@
             this.body.push([]);
         },
         async saveDashboard() {
-          this.localDashboard = this.localDashboard && this.localDashboard.body ? this.localDashboard : await this.newDashboard();
+          this.saveError = null;
+          if (!this.localDashboard || !this.localDashboard.body) {
+            const created = await this.newDashboard();
+            // The server refuses if the user lacks rights or the report isn't in this project
+            if (!created || !created.dash_id) {
+              this.saveError = this.module.tt('dbe_save_error');
+              return;
+            }
+            this.localDashboard = created;
+          }
           this.localDashboard.body = this.body;
           this.localDashboard.title = this.title;
           this.localDashboard.is_public = this.isPublic;
-          this.saveError = null;
           this.module.ajax('saveDashboard', this.localDashboard).then(function (result) {
             console.log('saveDashboard', result);
             var parsed;

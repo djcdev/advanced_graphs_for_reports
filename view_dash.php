@@ -22,7 +22,12 @@ if ($dash_id === null || $dash_id === false) {
 if ($dash_id == 0) {
     $dashboard = array();
 } else {
-    $dashboard = $module->getDashboards($project_id, $dash_id)[0];
+    $dashboard = $module->getDashboards($project_id, $dash_id)[0] ?? null;
+}
+if ($dashboard === null) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_not_found')) . "</h1>";
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
 }
 
 // Get the associated report ID from the dashboard
@@ -58,6 +63,13 @@ if ($report_id == null) {
     exit;
 }
 
+// The report must belong to this project and be one the user can view
+if (!$module->canViewReport($project_id, $report_id)) {
+    echo "<h1 style='color: red;'>" . $module::escape($module->tt('dashboard_no_report_access')) . "</h1>";
+    include APP_PATH_DOCROOT . 'ProjectGeneral/footer.php';
+    exit;
+}
+
 // Get the report
 $report = $module->getReport($report_id);
 
@@ -89,7 +101,7 @@ $module->loadCSS('advanced-graphs/dist/AdvancedGraphs.css');
         var report = <?php echo json_encode($module::escape($report)); ?>;
         var report_fields_by_reapeat_instrument = <?php echo json_encode($module::escape($report_fields_by_reapeat_instrument)); ?>;
 
-        var app = AdvancedGraphs.createDashboardViewerApp(module, dashboard, report, data_dictionary, report_fields_by_reapeat_instrument, <?php echo $dash_id > 0 ? 'true' : 'false'; ?>);
+        var app = AdvancedGraphs.createDashboardViewerApp(module, dashboard, report, data_dictionary, report_fields_by_reapeat_instrument, <?php echo $dash_id > 0 && $module->canEditDashboards($project_id) ? 'true' : 'false'; ?>);
         app.mount('#advanced_graphs');
     });
 </script>
