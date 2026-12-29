@@ -15,6 +15,9 @@
 - Dashboards can be copied from the dashboard list.
 - Refreshed editor, with a palette editor and a confirmation before deleting a dashboard.
 
+### Faster
+- Pages load a smaller version of the module's script (1.1 MB instead of 3 MB).
+
 ### Security
 - Public links carry a random token, which is cancelled when the dashboard is made private or deleted.
 - Public pages send only the fields their charts use, not the whole report.

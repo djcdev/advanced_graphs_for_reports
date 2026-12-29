@@ -83,7 +83,7 @@ $js_module = $module->initializeJavascriptModuleObject();
 
 $module->tt_transferToJavascriptModuleObject();
 
-$module->loadJS('advanced-graphs/dist/AdvancedGraphs.umd.js');
+$module->loadJS('advanced-graphs/dist/AdvancedGraphs.umd.min.js');
 $module->loadCSS('advanced-graphs/dist/AdvancedGraphs.css');
 ?>
 

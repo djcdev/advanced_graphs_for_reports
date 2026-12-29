@@ -144,7 +144,7 @@ $module->function_name($parameters);
 ```
 So to call the library you built for your app, you can call:
 ```php
-$module->loadJS('advanced-graph-vue/dist/AdvancedGraphs.umd.js');
+$module->loadJS('advanced-graph-vue/dist/AdvancedGraphs.umd.min.js');
 ```
 A similar process is used for calling the CSS needed for the app.
 
