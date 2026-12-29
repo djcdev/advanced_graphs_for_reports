@@ -12,6 +12,7 @@
 ### New
 - Line chart: counts or summarizes records over a date or number field, with an optional line per category.
 - Charts can be moved and resized on a dashboard with "Edit layout".
+- Charts, tables and maps can be downloaded as images, and a whole dashboard can be printed or saved as a PDF.
 - Dashboards can be copied from the dashboard list.
 - Refreshed editor, with a palette editor and a confirmation before deleting a dashboard.
 
