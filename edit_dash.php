@@ -109,7 +109,7 @@ $module->loadCSS('advanced-graphs/dist/AdvancedGraphs.css');
         var report = <?php echo json_encode($module::escape($report)); ?>;
         var report_fields_by_reapeat_instrument = <?php echo json_encode($module::escape($report_fields_by_reapeat_instrument)); ?>;
 
-        var app = AdvancedGraphs.createDashboardEditorApp(module, dashboard, report, data_dictionary, report_fields_by_reapeat_instrument);
+        var app = AdvancedGraphs.createDashboardEditorApp(module, dashboard, report, data_dictionary, report_fields_by_reapeat_instrument, <?php echo json_encode($module->getPublicAccess()); ?>);
         app.mount('#advanced_graphs');
     });
 </script>

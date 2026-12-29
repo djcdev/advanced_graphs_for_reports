@@ -6,6 +6,7 @@
       :title="title" 
       :isPublic="isPublic"
       :identifierFields="identifierFields"
+      :publicAccess="public_access"
       @updateTitle="updateTitle($event)"
       @updatePublic="updatePublic($event)"/>
       <editor-table
@@ -51,7 +52,7 @@
         SavedModal,
         ConfirmationModal,
     },
-    props: ['module', 'dashboard', 'report', 'data_dictionary', 'report_fields_by_repeat_instrument'],
+    props: ['module', 'dashboard', 'report', 'data_dictionary', 'report_fields_by_repeat_instrument', 'public_access'],
     provide()  {
       return {
         module: this.module,

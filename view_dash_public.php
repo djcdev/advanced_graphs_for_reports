@@ -20,7 +20,7 @@ $dashboard = $module->getDashboards($project_id, $dash_id)[0] ?? null;
 
 // The link must carry the dashboard's random token, because project and dashboard IDs can be guessed.
 // Every failure gives the same message, so it doesn't reveal which dashboards exist.
-if ($dashboard === null || $dashboard['is_public'] != "1"
+if (!$module->publicDashboardsAllowed() || $dashboard === null || $dashboard['is_public'] != "1"
     || !$module->isValidPublicHash($project_id, $dash_id, $_GET['hash'] ?? null)
     || !$module->reportBelongsToProject($project_id, $dashboard['report_id'])) {
     echo "<h1>Advanced Graphs</h1><h2 style='color: red;'>This is not a publicly available dashboard</h2>";

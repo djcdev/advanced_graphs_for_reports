@@ -18,7 +18,8 @@
         <td>{{ reportNames[dashboard.report_id] }}</td>
         <td></td>
         <td>
-          <a v-if="isPublic(dashboard)" :href="getPublicLink(dashboard)" target="_blank">{{ module.tt('dashboard_list_public_link_href') }}</a>
+          <a v-if="isPublic(dashboard) && dashboard.public_hash" :href="getPublicLink(dashboard)" target="_blank">{{ module.tt('dashboard_list_public_link_href') }}</a>
+          <span v-else-if="isPublic(dashboard)" class="text-muted">{{ module.tt('dashboard_list_public_off') }}</span>
         </td>
         <td>
           <button class="btn btn-primary" @click="viewDashboard(dashboard)">

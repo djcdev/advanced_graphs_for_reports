@@ -6,6 +6,7 @@
 - **REDCap 14.6.4 or later is now required** (was 13.1.25).
 - **Old public dashboard links stop working.** Copy the new links from the dashboard list.
 - **Creating, editing, copying, deleting and arranging dashboards now needs REDCap's "Add/Edit Reports" right.** Viewing a dashboard needs access to its report.
+- **Public dashboards need REDCap's public reports setting to be on** (Control Center > User Settings). If it is off, their links stop working.
 - **Public dashboards can't use identifier fields.** Any that do will no longer display.
 - **Some numbers will change** where they were wrong before; see "Corrected numbers".
 
@@ -22,6 +23,7 @@
 
 ### Security
 - Public links carry a random token, which is cancelled when the dashboard is made private or deleted.
+- Public dashboards follow REDCap's system setting for public reports: if it is off, public links stop working; if approval is needed, only an administrator can make a dashboard public.
 - Public pages send only the fields their charts use, not the whole report.
 - Dashboards can no longer be changed from another project, or show another project's report.
 

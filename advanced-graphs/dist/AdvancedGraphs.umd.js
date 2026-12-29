@@ -31977,7 +31977,7 @@ const initDirectivesForSSR = () => {
 
 
 
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardEditor.vue?vue&type=template&id=01608ff5
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardEditor.vue?vue&type=template&id=5835abbb
 
 const _hoisted_1 = {
   class: "AG-dashboard-editor"
@@ -31997,7 +31997,7 @@ const _hoisted_5 = /*#__PURE__*/createBaseVNode("i", {
   class: "fa fa-save",
   "aria-hidden": "true"
 }, null, -1);
-function DashboardEditorvue_type_template_id_01608ff5_render(_ctx, _cache, $props, $setup, $data, $options) {
+function DashboardEditorvue_type_template_id_5835abbb_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_DashboardOptions = resolveComponent("DashboardOptions");
   const _component_editor_table = resolveComponent("editor-table");
   const _component_saved_modal = resolveComponent("saved-modal");
@@ -32006,9 +32006,10 @@ function DashboardEditorvue_type_template_id_01608ff5_render(_ctx, _cache, $prop
     title: $data.title,
     isPublic: $data.isPublic,
     identifierFields: $options.identifierFields,
+    publicAccess: $props.public_access,
     onUpdateTitle: _cache[0] || (_cache[0] = $event => $options.updateTitle($event)),
     onUpdatePublic: _cache[1] || (_cache[1] = $event => $options.updatePublic($event))
-  }, null, 8, ["title", "isPublic", "identifierFields"]), createVNode(_component_editor_table, {
+  }, null, 8, ["title", "isPublic", "identifierFields", "publicAccess"]), createVNode(_component_editor_table, {
     rows: $data.body,
     onMoveRowUp: _cache[2] || (_cache[2] = $event => $options.moveRowUp($event)),
     onMoveRowDown: _cache[3] || (_cache[3] = $event => $options.moveRowDown($event)),
@@ -32033,7 +32034,7 @@ function DashboardEditorvue_type_template_id_01608ff5_render(_ctx, _cache, $prop
     ref: "confirmationModal"
   }, null, 512)], 64);
 }
-;// ./src/DashboardEditor.vue?vue&type=template&id=01608ff5
+;// ./src/DashboardEditor.vue?vue&type=template&id=5835abbb
 
 // EXTERNAL MODULE: ./node_modules/core-js/modules/es.array.includes.js
 var es_array_includes = __webpack_require__(7746);
@@ -32043,25 +32044,25 @@ var es_array_push = __webpack_require__(8743);
 var esnext_iterator_constructor = __webpack_require__(3725);
 // EXTERNAL MODULE: ./node_modules/core-js/modules/esnext.iterator.map.js
 var esnext_iterator_map = __webpack_require__(1339);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/DashboardOptions.vue?vue&type=template&id=3cf529df&scoped=true
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/DashboardOptions.vue?vue&type=template&id=79b5635b&scoped=true
 /* unused harmony import specifier */ var _pushScopeId;
 /* unused harmony import specifier */ var _popScopeId;
 
-const _withScopeId = n => (_pushScopeId("data-v-3cf529df"), n = n(), _popScopeId(), n);
-const DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_1 = {
+const _withScopeId = n => (_pushScopeId("data-v-79b5635b"), n = n(), _popScopeId(), n);
+const DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_1 = {
   id: "AG-dashboard-options",
   class: "card AG-dashboard-options"
 };
-const DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_2 = {
+const DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_2 = {
   class: "card-body"
 };
-const DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_3 = {
+const DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_3 = {
   class: "row g-3 align-items-end"
 };
-const DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_4 = {
+const DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_4 = {
   class: "col-md-6"
 };
-const DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_5 = {
+const DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_5 = {
   for: "AG-dash-title",
   class: "form-label"
 };
@@ -32071,23 +32072,28 @@ const _hoisted_6 = {
 const _hoisted_7 = {
   class: "form-check form-switch AG-public-switch"
 };
-const _hoisted_8 = {
+const _hoisted_8 = ["disabled"];
+const _hoisted_9 = {
   class: "form-check-label",
   for: "is_public"
 };
-const _hoisted_9 = {
+const _hoisted_10 = {
   class: "AG-public-label"
 };
-const _hoisted_10 = {
+const _hoisted_11 = {
   class: "AG-public-description"
 };
-const _hoisted_11 = {
+const _hoisted_12 = {
   key: 0,
+  class: "AG-public-note"
+};
+const _hoisted_13 = {
+  key: 1,
   class: "alert alert-warning AG-public-warning mb-0",
   role: "alert"
 };
-function DashboardOptionsvue_type_template_id_3cf529df_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_1, [createBaseVNode("div", DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_2, [createBaseVNode("div", DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_3, [createBaseVNode("div", DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_4, [createBaseVNode("label", DashboardOptionsvue_type_template_id_3cf529df_scoped_true_hoisted_5, toDisplayString($options.module.tt('dbo_dashboard_title')), 1), withDirectives(createBaseVNode("input", {
+function DashboardOptionsvue_type_template_id_79b5635b_scoped_true_render(_ctx, _cache, $props, $setup, $data, $options) {
+  return openBlock(), createElementBlock("div", DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_1, [createBaseVNode("div", DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_2, [createBaseVNode("div", DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_3, [createBaseVNode("div", DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_4, [createBaseVNode("label", DashboardOptionsvue_type_template_id_79b5635b_scoped_true_hoisted_5, toDisplayString($options.module.tt('dbo_dashboard_title')), 1), withDirectives(createBaseVNode("input", {
     type: "text",
     id: "AG-dash-title",
     class: "form-control",
@@ -32099,10 +32105,11 @@ function DashboardOptionsvue_type_template_id_3cf529df_scoped_true_render(_ctx, 
     class: "form-check-input",
     name: "is_public",
     id: "is_public",
+    disabled: !$options.canTurnOnPublic && !$data.isPublicVal,
     "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => $data.isPublicVal = $event)
-  }, null, 512), [[vModelCheckbox, $data.isPublicVal]]), createBaseVNode("label", _hoisted_8, [createBaseVNode("span", _hoisted_9, toDisplayString($options.module.tt('dbo_public')), 1), createBaseVNode("span", _hoisted_10, toDisplayString($options.module.tt('dbo_is_public_description')), 1)])]), $data.isPublicVal && $props.identifierFields.length ? (openBlock(), createElementBlock("div", _hoisted_11, toDisplayString($options.module.tt('dbo_public_identifier_warning', $props.identifierFields.join(', '))), 1)) : createCommentVNode("", true)])])])]);
+  }, null, 8, _hoisted_8), [[vModelCheckbox, $data.isPublicVal]]), createBaseVNode("label", _hoisted_9, [createBaseVNode("span", _hoisted_10, toDisplayString($options.module.tt('dbo_public')), 1), createBaseVNode("span", _hoisted_11, toDisplayString($options.module.tt('dbo_is_public_description')), 1)])]), $props.publicAccess !== 'open' ? (openBlock(), createElementBlock("div", _hoisted_12, toDisplayString($options.module.tt($props.publicAccess === 'off' ? 'dbo_public_off' : 'dbo_public_approval')), 1)) : createCommentVNode("", true), $data.isPublicVal && $props.identifierFields.length ? (openBlock(), createElementBlock("div", _hoisted_13, toDisplayString($options.module.tt('dbo_public_identifier_warning', $props.identifierFields.join(', '))), 1)) : createCommentVNode("", true)])])])]);
 }
-;// ./src/components/DashboardOptions.vue?vue&type=template&id=3cf529df&scoped=true
+;// ./src/components/DashboardOptions.vue?vue&type=template&id=79b5635b&scoped=true
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/DashboardOptions.vue?vue&type=script&lang=js
 /* harmony default export */ var DashboardOptionsvue_type_script_lang_js = ({
@@ -32121,13 +32128,25 @@ function DashboardOptionsvue_type_template_id_3cf529df_scoped_true_render(_ctx, 
     identifierFields: {
       type: Array,
       default: () => []
+    },
+    // 'open', 'approval' (only an administrator can turn on Public) or 'off'
+    publicAccess: {
+      type: String,
+      default: 'open'
     }
   },
   data() {
     return {
       titleString: this.title,
-      isPublicVal: this.isPublic
+      isPublicVal: this.isPublic,
+      wasPublic: this.isPublic
     };
+  },
+  computed: {
+    // A dashboard that was public when the page opened can be switched off and back on before saving
+    canTurnOnPublic() {
+      return this.publicAccess === 'open' || this.wasPublic;
+    }
   },
   watch: {
     titleString(newVal) {
@@ -32140,10 +32159,10 @@ function DashboardOptionsvue_type_template_id_3cf529df_scoped_true_render(_ctx, 
 });
 ;// ./src/components/DashboardOptions.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/DashboardOptions.vue?vue&type=style&index=0&id=3cf529df&scoped=true&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/DashboardOptions.vue?vue&type=style&index=0&id=79b5635b&scoped=true&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/components/DashboardOptions.vue?vue&type=style&index=0&id=3cf529df&scoped=true&lang=css
+;// ./src/components/DashboardOptions.vue?vue&type=style&index=0&id=79b5635b&scoped=true&lang=css
 
 // EXTERNAL MODULE: ./node_modules/vue-loader/dist/exportHelper.js
 var exportHelper = __webpack_require__(6262);
@@ -32155,7 +32174,7 @@ var exportHelper = __webpack_require__(6262);
 ;
 
 
-const __exports__ = /*#__PURE__*/(0,exportHelper/* default */.A)(DashboardOptionsvue_type_script_lang_js, [['render',DashboardOptionsvue_type_template_id_3cf529df_scoped_true_render],['__scopeId',"data-v-3cf529df"]])
+const __exports__ = /*#__PURE__*/(0,exportHelper/* default */.A)(DashboardOptionsvue_type_script_lang_js, [['render',DashboardOptionsvue_type_template_id_79b5635b_scoped_true_render],['__scopeId',"data-v-79b5635b"]])
 
 /* harmony default export */ var DashboardOptions = (__exports__);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/components/EditorTable.vue?vue&type=template&id=750599b9&scoped=true
@@ -32235,8 +32254,8 @@ const EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_11 = /*#__PURE_
   class: "fa fa-arrow-down",
   "aria-hidden": "true"
 }, null, -1));
-const _hoisted_12 = [EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_11];
-const _hoisted_13 = ["title", "aria-label"];
+const EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_12 = [EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_11];
+const EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_13 = ["title", "aria-label"];
 const _hoisted_14 = /*#__PURE__*/EditorRowvue_type_template_id_9a842dac_scoped_true_withScopeId(() => /*#__PURE__*/createBaseVNode("i", {
   class: "fa fa-trash",
   "aria-hidden": "true"
@@ -32273,13 +32292,13 @@ function EditorRowvue_type_template_id_9a842dac_scoped_true_render(_ctx, _cache,
     title: $options.module.tt('editor_row_move_down'),
     "aria-label": $options.module.tt('editor_row_move_down'),
     onClick: _cache[2] || (_cache[2] = $event => _ctx.$emit('moveRowDown'))
-  }, _hoisted_12, 8, EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_10)]), createBaseVNode("button", {
+  }, EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_12, 8, EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_10)]), createBaseVNode("button", {
     type: "button",
     class: "btn btn-sm btn-outline-danger AG-editor-row-button-delete",
     title: $options.module.tt('editor_row_delete'),
     "aria-label": $options.module.tt('editor_row_delete'),
     onClick: _cache[3] || (_cache[3] = $event => _ctx.$emit('removeRow'))
-  }, _hoisted_15, 8, _hoisted_13)])]), createBaseVNode("div", _hoisted_16, [!$options.rowCells.length ? (openBlock(), createElementBlock("p", _hoisted_17, toDisplayString($options.module.tt('editor_row_empty')), 1)) : (openBlock(), createElementBlock("div", _hoisted_18, [(openBlock(true), createElementBlock(Fragment, null, renderList($props.row, (cell, cellIndex) => {
+  }, _hoisted_15, 8, EditorRowvue_type_template_id_9a842dac_scoped_true_hoisted_13)])]), createBaseVNode("div", _hoisted_16, [!$options.rowCells.length ? (openBlock(), createElementBlock("p", _hoisted_17, toDisplayString($options.module.tt('editor_row_empty')), 1)) : (openBlock(), createElementBlock("div", _hoisted_18, [(openBlock(true), createElementBlock(Fragment, null, renderList($props.row, (cell, cellIndex) => {
     return openBlock(), createBlock(_component_editor_cell, {
       cell: cell,
       key: cell.id,
@@ -75845,7 +75864,7 @@ const SavedModal_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SavedMo
     SavedModal: SavedModal,
     ConfirmationModal: ConfirmationModal
   },
-  props: ['module', 'dashboard', 'report', 'data_dictionary', 'report_fields_by_repeat_instrument'],
+  props: ['module', 'dashboard', 'report', 'data_dictionary', 'report_fields_by_repeat_instrument', 'public_access'],
   provide() {
     return {
       module: this.module,
@@ -76024,10 +76043,10 @@ const SavedModal_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SavedMo
 });
 ;// ./src/DashboardEditor.vue?vue&type=script&lang=js
  
-;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardEditor.vue?vue&type=style&index=0&id=01608ff5&lang=css
+;// ./node_modules/mini-css-extract-plugin/dist/loader.js??clonedRuleSet-54.use[0]!./node_modules/css-loader/dist/cjs.js??clonedRuleSet-54.use[1]!./node_modules/vue-loader/dist/stylePostLoader.js!./node_modules/postcss-loader/dist/cjs.js??clonedRuleSet-54.use[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardEditor.vue?vue&type=style&index=0&id=5835abbb&lang=css
 // extracted by mini-css-extract-plugin
 
-;// ./src/DashboardEditor.vue?vue&type=style&index=0&id=01608ff5&lang=css
+;// ./src/DashboardEditor.vue?vue&type=style&index=0&id=5835abbb&lang=css
 
 ;// ./src/DashboardEditor.vue
 
@@ -76037,70 +76056,74 @@ const SavedModal_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(SavedMo
 ;
 
 
-const DashboardEditor_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(DashboardEditorvue_type_script_lang_js, [['render',DashboardEditorvue_type_template_id_01608ff5_render]])
+const DashboardEditor_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(DashboardEditorvue_type_script_lang_js, [['render',DashboardEditorvue_type_template_id_5835abbb_render]])
 
 /* harmony default export */ var DashboardEditor = (DashboardEditor_exports_);
-;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardList.vue?vue&type=template&id=1b53aa8a
+;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardList.vue?vue&type=template&id=0d1e1c6e
 
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_1 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_1 = {
   class: "table table-striped",
   style: {
     "width": "100%"
   }
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_2 = /*#__PURE__*/createBaseVNode("th", null, null, -1);
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_3 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_2 = /*#__PURE__*/createBaseVNode("th", null, null, -1);
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_3 = {
   key: 0
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_4 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_4 = {
   key: 1
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_5 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_5 = {
   key: 2
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_6 = /*#__PURE__*/createBaseVNode("td", null, null, -1);
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_7 = ["href"];
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_8 = ["onClick"];
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_9 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_6 = /*#__PURE__*/createBaseVNode("td", null, null, -1);
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_7 = ["href"];
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_8 = {
+  key: 1,
+  class: "text-muted"
+};
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_9 = ["onClick"];
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_10 = {
   key: 0
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_10 = ["onClick"];
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_11 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_11 = ["onClick"];
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_12 = {
   key: 1
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_12 = ["disabled", "onClick"];
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_13 = {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_13 = ["disabled", "onClick"];
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_14 = {
   key: 2
 };
-const DashboardListvue_type_template_id_1b53aa8a_hoisted_14 = ["onClick"];
-function DashboardListvue_type_template_id_1b53aa8a_render(_ctx, _cache, $props, $setup, $data, $options) {
+const DashboardListvue_type_template_id_0d1e1c6e_hoisted_15 = ["onClick"];
+function DashboardListvue_type_template_id_0d1e1c6e_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_confirmation_modal = resolveComponent("confirmation-modal");
-  return openBlock(), createElementBlock(Fragment, null, [createBaseVNode("table", DashboardListvue_type_template_id_1b53aa8a_hoisted_1, [createBaseVNode("thead", null, [createBaseVNode("tr", null, [createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_dashboard_title')), 1), createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_report_name')), 1), DashboardListvue_type_template_id_1b53aa8a_hoisted_2, createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_public_link')), 1), createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_view')), 1), $props.can_edit ? (openBlock(), createElementBlock("th", DashboardListvue_type_template_id_1b53aa8a_hoisted_3, toDisplayString($props.module.tt('dashboard_list_edit')), 1)) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("th", DashboardListvue_type_template_id_1b53aa8a_hoisted_4, toDisplayString($props.module.tt('dashboard_list_copy')), 1)) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("th", DashboardListvue_type_template_id_1b53aa8a_hoisted_5, toDisplayString($props.module.tt('dashboard_list_delete')), 1)) : createCommentVNode("", true)])]), createBaseVNode("tbody", null, [(openBlock(true), createElementBlock(Fragment, null, renderList($data.localDashboards, (dashboard, index) => {
+  return openBlock(), createElementBlock(Fragment, null, [createBaseVNode("table", DashboardListvue_type_template_id_0d1e1c6e_hoisted_1, [createBaseVNode("thead", null, [createBaseVNode("tr", null, [createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_dashboard_title')), 1), createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_report_name')), 1), DashboardListvue_type_template_id_0d1e1c6e_hoisted_2, createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_public_link')), 1), createBaseVNode("th", null, toDisplayString($props.module.tt('dashboard_list_view')), 1), $props.can_edit ? (openBlock(), createElementBlock("th", DashboardListvue_type_template_id_0d1e1c6e_hoisted_3, toDisplayString($props.module.tt('dashboard_list_edit')), 1)) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("th", DashboardListvue_type_template_id_0d1e1c6e_hoisted_4, toDisplayString($props.module.tt('dashboard_list_copy')), 1)) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("th", DashboardListvue_type_template_id_0d1e1c6e_hoisted_5, toDisplayString($props.module.tt('dashboard_list_delete')), 1)) : createCommentVNode("", true)])]), createBaseVNode("tbody", null, [(openBlock(true), createElementBlock(Fragment, null, renderList($data.localDashboards, (dashboard, index) => {
     return openBlock(), createElementBlock("tr", {
       key: dashboard.dash_id
-    }, [createBaseVNode("td", null, toDisplayString(dashboard.title), 1), createBaseVNode("td", null, toDisplayString($data.reportNames[dashboard.report_id]), 1), DashboardListvue_type_template_id_1b53aa8a_hoisted_6, createBaseVNode("td", null, [$options.isPublic(dashboard) ? (openBlock(), createElementBlock("a", {
+    }, [createBaseVNode("td", null, toDisplayString(dashboard.title), 1), createBaseVNode("td", null, toDisplayString($data.reportNames[dashboard.report_id]), 1), DashboardListvue_type_template_id_0d1e1c6e_hoisted_6, createBaseVNode("td", null, [$options.isPublic(dashboard) && dashboard.public_hash ? (openBlock(), createElementBlock("a", {
       key: 0,
       href: $options.getPublicLink(dashboard),
       target: "_blank"
-    }, toDisplayString($props.module.tt('dashboard_list_public_link_href')), 9, DashboardListvue_type_template_id_1b53aa8a_hoisted_7)) : createCommentVNode("", true)]), createBaseVNode("td", null, [createBaseVNode("button", {
+    }, toDisplayString($props.module.tt('dashboard_list_public_link_href')), 9, DashboardListvue_type_template_id_0d1e1c6e_hoisted_7)) : $options.isPublic(dashboard) ? (openBlock(), createElementBlock("span", DashboardListvue_type_template_id_0d1e1c6e_hoisted_8, toDisplayString($props.module.tt('dashboard_list_public_off')), 1)) : createCommentVNode("", true)]), createBaseVNode("td", null, [createBaseVNode("button", {
       class: "btn btn-primary",
       onClick: $event => $options.viewDashboard(dashboard)
-    }, toDisplayString($props.module.tt('dashboard_list_view_button')), 9, DashboardListvue_type_template_id_1b53aa8a_hoisted_8)]), $props.can_edit ? (openBlock(), createElementBlock("td", DashboardListvue_type_template_id_1b53aa8a_hoisted_9, [createBaseVNode("button", {
+    }, toDisplayString($props.module.tt('dashboard_list_view_button')), 9, DashboardListvue_type_template_id_0d1e1c6e_hoisted_9)]), $props.can_edit ? (openBlock(), createElementBlock("td", DashboardListvue_type_template_id_0d1e1c6e_hoisted_10, [createBaseVNode("button", {
       class: "btn btn-warning",
       onClick: $event => $options.editDashboard(dashboard)
-    }, toDisplayString($props.module.tt('dashboard_list_edit_button')), 9, DashboardListvue_type_template_id_1b53aa8a_hoisted_10)])) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("td", DashboardListvue_type_template_id_1b53aa8a_hoisted_11, [createBaseVNode("button", {
+    }, toDisplayString($props.module.tt('dashboard_list_edit_button')), 9, DashboardListvue_type_template_id_0d1e1c6e_hoisted_11)])) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("td", DashboardListvue_type_template_id_0d1e1c6e_hoisted_12, [createBaseVNode("button", {
       class: "btn btn-secondary",
       disabled: $data.copying,
       onClick: $event => $options.copyDashboard(index)
-    }, toDisplayString($props.module.tt('dashboard_list_copy_button')), 9, DashboardListvue_type_template_id_1b53aa8a_hoisted_12)])) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("td", DashboardListvue_type_template_id_1b53aa8a_hoisted_13, [createBaseVNode("button", {
+    }, toDisplayString($props.module.tt('dashboard_list_copy_button')), 9, DashboardListvue_type_template_id_0d1e1c6e_hoisted_13)])) : createCommentVNode("", true), $props.can_edit ? (openBlock(), createElementBlock("td", DashboardListvue_type_template_id_0d1e1c6e_hoisted_14, [createBaseVNode("button", {
       class: "btn btn-danger",
       onClick: $event => $options.deleteDashboard(index)
-    }, toDisplayString($props.module.tt('dashboard_list_delete_button')), 9, DashboardListvue_type_template_id_1b53aa8a_hoisted_14)])) : createCommentVNode("", true)]);
+    }, toDisplayString($props.module.tt('dashboard_list_delete_button')), 9, DashboardListvue_type_template_id_0d1e1c6e_hoisted_15)])) : createCommentVNode("", true)]);
   }), 128))])]), createVNode(_component_confirmation_modal, {
     ref: "confirmationModal"
   }, null, 512)], 64);
 }
-;// ./src/DashboardList.vue?vue&type=template&id=1b53aa8a
+;// ./src/DashboardList.vue?vue&type=template&id=0d1e1c6e
 
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardList.vue?vue&type=script&lang=js
 
@@ -76243,7 +76266,7 @@ function DashboardListvue_type_template_id_1b53aa8a_render(_ctx, _cache, $props,
 
 
 ;
-const DashboardList_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(DashboardListvue_type_script_lang_js, [['render',DashboardListvue_type_template_id_1b53aa8a_render]])
+const DashboardList_exports_ = /*#__PURE__*/(0,exportHelper/* default */.A)(DashboardListvue_type_script_lang_js, [['render',DashboardListvue_type_template_id_0d1e1c6e_render]])
 
 /* harmony default export */ var DashboardList = (DashboardList_exports_);
 ;// ./node_modules/thread-loader/dist/cjs.js!./node_modules/babel-loader/lib/index.js??clonedRuleSet-82.use[1]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[3]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./src/DashboardViewer.vue?vue&type=template&id=10c622a8&scoped=true
@@ -85916,13 +85939,16 @@ var FontAwesomeLayersText = defineComponent({
 // Bootstrap CSS is not bundled: REDCap already loads its own Bootstrap 5, and a second copy
 // loaded after it overrides REDCap's page styles (left menu font size, top navbar).
 
-function createDashboardEditorApp(module, dashboard, report, data_dictionary, report_fields_by_repeat_instrument) {
+
+// public_access: whether this user can turn on Public: 'open', 'approval' (administrators only) or 'off' (the server also checks this)
+function createDashboardEditorApp(module, dashboard, report, data_dictionary, report_fields_by_repeat_instrument, public_access = 'open') {
   const app = createApp(DashboardEditor, {
     module: module,
     dashboard: dashboard,
     report: report,
     data_dictionary: data_dictionary,
-    report_fields_by_repeat_instrument: report_fields_by_repeat_instrument
+    report_fields_by_repeat_instrument: report_fields_by_repeat_instrument,
+    public_access: public_access
   });
   app.component('font-awesome-icon', FontAwesomeIcon);
   return app;

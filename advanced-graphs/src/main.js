@@ -9,13 +9,15 @@ import DashboardLayoutEditor from './DashboardLayoutEditor.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 
 
-export function createDashboardEditorApp (module, dashboard, report, data_dictionary, report_fields_by_repeat_instrument) {
+// public_access: whether this user can turn on Public: 'open', 'approval' (administrators only) or 'off' (the server also checks this)
+export function createDashboardEditorApp (module, dashboard, report, data_dictionary, report_fields_by_repeat_instrument, public_access = 'open') {
     const app = createApp(DashboardEditor, {
         module: module,
         dashboard: dashboard,
         report: report,
         data_dictionary: data_dictionary,
         report_fields_by_repeat_instrument: report_fields_by_repeat_instrument,
+        public_access: public_access,
     });
 
     app.component('font-awesome-icon', FontAwesomeIcon);

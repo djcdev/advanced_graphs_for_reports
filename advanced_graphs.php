@@ -19,7 +19,8 @@ namespace VIHA\AdvancedGraphsInteractive;
 	$dashboards = [];
 	foreach ($module->getDashboards($project_id) as $dashboard) {
 		if (!$can_edit && !$module->canViewReport($project_id, $dashboard['report_id'])) continue;
-		if ($dashboard['is_public'] == "1") {
+		// Without a token the list shows that the link is turned off
+		if ($dashboard['is_public'] == "1" && $module->publicDashboardsAllowed()) {
 			$dashboard['public_hash'] = $module->getPublicHash($project_id, $dashboard['dash_id']);
 		}
 		$dashboards[] = $dashboard;

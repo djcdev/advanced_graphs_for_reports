@@ -147,6 +147,20 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		}
 	}
 
+	// Whether public dashboards may be shown at all. Follows REDCap's system setting for public reports
+	// (Control Center > User Settings): '0' = off, '1' = on, '2' = an administrator must approve each one.
+	public function publicDashboardsAllowed() {
+		return in_array((string)($GLOBALS['reports_allow_public'] ?? '0'), ['1', '2'], true);
+	}
+
+	// What the current user can do with a dashboard's Public switch: 'open' (turn it on), 'approval' (only an
+	// administrator can turn it on) or 'off' (nobody can)
+	public function getPublicAccess() {
+		if (!$this->publicDashboardsAllowed()) return 'off';
+		if ((string)$GLOBALS['reports_allow_public'] === '1' || \UserRights::isSuperUserNotImpersonator()) return 'open';
+		return 'approval';
+	}
+
 	private function publicHashKey($dash_id) {
 		return 'public-hash-' . (int)$dash_id;
 	}
@@ -498,7 +512,19 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 
 		// A public dashboard must not chart identifier fields: their values would be sent to anyone with the link
 		if ($is_public) {
-			$identifiers = $this->getIdentifierFields($pid, $this->getDashboardFields($dashboard['body'] ?? null));
+			$chart_fields = $this->getDashboardFields($dashboard['body'] ?? null);
+
+			// Without permission to make dashboards public, one that already is can stay public, but it can't
+			// show more fields than it did
+			$access = $this->getPublicAccess();
+			if ($access !== 'open') {
+				$public_fields = $dash[0]['is_public'] == "1" ? $this->getDashboardFields($dash[0]['body']) : null;
+				if ($public_fields === null || count(array_diff($chart_fields, $public_fields))) {
+					return ['error' => $this->tt($access === 'off' ? 'public_off_error' : 'public_approval_error')];
+				}
+			}
+
+			$identifiers = $this->getIdentifierFields($pid, $chart_fields);
 			if (count($identifiers)) {
 				return ['error' => $this->tt('public_identifier_fields_error', implode(', ', $identifiers))];
 			}
