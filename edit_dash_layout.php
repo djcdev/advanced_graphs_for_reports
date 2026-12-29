@@ -34,10 +34,9 @@ if (!$module->canViewReport($project_id, $report_id)) {
     exit;
 }
 
-// The charts render from the report data, exactly as on view_dash.php
-$report = $module->getReport($project_id, $report_id);
-$data_dictionary = $module->getDataDictionary($project_id);
-$report_fields_by_reapeat_instrument = $module->getReportFieldsByRepeatInstrument($project_id, $report_id);
+// The charts are drawn from the fields they use, exactly as on view_dash.php
+$chart_fields = $module->getDashboardFields($dashboard['body']);
+[$report, $data_dictionary, $report_fields_by_reapeat_instrument] = $module->getChartData($project_id, $report_id, $chart_fields);
 
 $js_module = $module->initializeJavascriptModuleObject();
 $module->tt_transferToJavascriptModuleObject();

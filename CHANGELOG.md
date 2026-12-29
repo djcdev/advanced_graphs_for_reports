@@ -17,6 +17,7 @@
 
 ### Faster
 - Pages load a smaller version of the module's script (1.1 MB instead of 3 MB).
+- Viewing a dashboard or editing its layout loads only the fields its charts use, not the whole report.
 
 ### Security
 - Public links carry a random token, which is cancelled when the dashboard is made private or deleted.

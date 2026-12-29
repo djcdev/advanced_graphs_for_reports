@@ -70,14 +70,9 @@ if (!$module->canViewReport($project_id, $report_id)) {
     exit;
 }
 
-// Get the report
-$report = $module->getReport($project_id, $report_id);
-
-// Get the data dictionary
-$data_dictionary = $module->getDataDictionary($project_id);
-
-// Get the report fields by the repeating instruments
-$report_fields_by_reapeat_instrument = $module->getReportFieldsByRepeatInstrument($project_id, $report_id);
+// Only the fields the charts use are sent to the browser, so that large reports load faster
+$chart_fields = $module->getDashboardFields($dashboard['body'] ?? null);
+[$report, $data_dictionary, $report_fields_by_reapeat_instrument] = $module->getChartData($project_id, $report_id, $chart_fields);
 
 $js_module = $module->initializeJavascriptModuleObject();
 

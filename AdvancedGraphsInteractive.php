@@ -393,6 +393,17 @@ class AdvancedGraphsInteractive extends \ExternalModules\AbstractExternalModule
 		return array_values(array_unique($fields));
 	}
 
+	// Returns what a page needs to draw a dashboard's charts, limited to $chart_fields (see getDashboardFields):
+	// [report rows, data dictionary, report fields by repeating instrument].
+	// The chart editor needs every field, so it doesn't use this.
+	public function getChartData($project_id, $report_id, $chart_fields) {
+		return [
+			$this->restrictReportToFields($this->getReport($project_id, $report_id), $chart_fields),
+			array_intersect_key($this->getDataDictionary($project_id), array_flip($chart_fields)),
+			$this->restrictReportFieldsToFields($this->getReportFieldsByRepeatInstrument($project_id, $report_id), $chart_fields),
+		];
+	}
+
 	// Returns those of $fields that the data dictionary marks as identifiers
 	public function getIdentifierFields($project_id, $fields) {
 		$data_dictionary = $this->getDataDictionary($project_id);
